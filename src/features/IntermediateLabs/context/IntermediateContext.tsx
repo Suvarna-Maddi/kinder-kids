@@ -24,8 +24,8 @@ const STORAGE_KEYS = {
   SELECTION: "kks_inter_selection_v1",
   PROGRESS: "kks_inter_progress_v1",
   CUSTOM_BOARDS: "kks_inter_admin_boards_v1",
-  CUSTOM_EXPERIMENTS: "kks_inter_admin_exps_v3",
-  CUSTOM_MAPPINGS: "kks_inter_admin_maps_v3",
+  CUSTOM_EXPERIMENTS: "kks_inter_admin_exps_v4",
+  CUSTOM_MAPPINGS: "kks_inter_admin_maps_v4",
 };
 
 interface IntermediateContextValue {

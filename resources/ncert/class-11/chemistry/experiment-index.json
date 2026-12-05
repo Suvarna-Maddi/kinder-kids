@@ -1,0 +1,35 @@
+{
+  "syllabus": "CBSE Chemistry Code 043 — Class XI (Session 2026-27)",
+  "sourceDocuments": {
+    "syllabus": "resources/cbse/chemistry/Chemistry_SecP2_2026-27.pdf (pp. 4-6)",
+    "manuals": ["kelm201.pdf", "kelm202.pdf", "kelm203.pdf", "kelm204.pdf", "kelm205.pdf", "kelm206.pdf", "kelm207.pdf", "kelm208.pdf"]
+  },
+  "prescribedExperiments": [
+    { "id": "chem-11-e01-basic-lab-techniques", "code": "C11-E01", "cbseSection": "A.1-A.4 & E.1", "ncertRef": "kelm202.pdf pp. 1-18", "title": "Basic Laboratory Techniques (Cutting/Bending Glass, Drawing Jet, Cork Boring & Weighing)", "category": "prescribed" },
+    { "id": "chem-11-e02-melting-point", "code": "C11-E02", "cbseSection": "B.1", "ncertRef": "kelm203.pdf Exp 3.2 (p. 3)", "title": "Determination of Melting Point of an Organic Compound", "category": "prescribed" },
+    { "id": "chem-11-e03-boiling-point", "code": "C11-E03", "cbseSection": "B.2", "ncertRef": "kelm203.pdf Exp 3.3 (p. 6)", "title": "Determination of Boiling Point of an Organic Compound", "category": "prescribed" },
+    { "id": "chem-11-e04-crystallisation", "code": "C11-E04", "cbseSection": "B.3", "ncertRef": "kelm203.pdf Exp 3.1 (p. 1)", "title": "Crystallisation of Impure Sample of Potash Alum, Copper Sulphate or Benzoic Acid", "category": "prescribed" },
+    { "id": "chem-11-ph-indicators", "code": "C11-E05", "cbseSection": "C.1(a)", "ncertRef": "kelm205.pdf Exp 5.1, 5.2, 5.5 (pp. 2-5, 11)", "title": "Determination of pH of Fruit Juices, Acids, Bases and Salt Solutions Using pH Paper / Universal Indicator", "category": "prescribed" },
+    { "id": "chem-11-e06-strong-vs-weak-acid-ph", "code": "C11-E06", "cbseSection": "C.1(b)", "ncertRef": "kelm205.pdf Exp 5.2 (p. 4-6)", "title": "Comparing the pH of Solutions of Strong and Weak Acids of Same Concentration", "category": "prescribed" },
+    { "id": "chem-11-e07-ph-titration-curve", "code": "C11-E07", "cbseSection": "C.1(c)", "ncertRef": "kelm205.pdf Exp 5.4 (p. 9)", "title": "Study of pH Change in the Titration of Strong Acid with Strong Base Using Universal Indicator", "category": "prescribed" },
+    { "id": "chem-11-e08-common-ion-ph", "code": "C11-E08", "cbseSection": "C.2", "ncertRef": "kelm205.pdf Exp 5.3 (p. 6)", "title": "Study of pH Change by Common-Ion Effect in Weak Acids and Weak Bases", "category": "prescribed" },
+    { "id": "chem-11-e09-fe-scn-equilibrium", "code": "C11-E09", "cbseSection": "D.1", "ncertRef": "kelm204.pdf Exp 4.1 (p. 2)", "title": "Study of Shift in Equilibrium Between Ferric Ions (Fe3+) and Thiocyanate Ions (SCN-)", "category": "prescribed" },
+    { "id": "chem-11-e10-cobalt-chloride-equilibrium", "code": "C11-E10", "cbseSection": "D.2", "ncertRef": "kelm204.pdf Exp 4.2 (p. 5)", "title": "Study of Shift in Equilibrium Between [Co(H2O)6]2+ and Chloride Ions (Cl-)", "category": "prescribed" },
+    { "id": "chem-11-oxalic-acid-std-solution", "code": "C11-E11", "cbseSection": "E.2", "ncertRef": "kelm202.pdf Exp 2.1 (p. 19)", "title": "Preparation of Standard Solution of Oxalic Acid (250 mL of 0.1 M)", "category": "prescribed" },
+    { "id": "chem-11-naoh-oxalic-titration", "code": "C11-E12", "cbseSection": "E.3", "ncertRef": "kelm206.pdf Exp 6.1 (p. 5)", "title": "Determination of Strength of Given NaOH Solution by Titrating Against Standard Oxalic Acid", "category": "prescribed" },
+    { "id": "chem-11-e13-na2co3-std-solution", "code": "C11-E13", "cbseSection": "E.4", "ncertRef": "kelm206.pdf Exp 6.2 (p. 10)", "title": "Preparation of Standard Solution of Sodium Carbonate (250 mL of 0.1 M)", "category": "prescribed" },
+    { "id": "chem-11-e14-hcl-na2co3-titration", "code": "C11-E14", "cbseSection": "E.5", "ncertRef": "kelm206.pdf Exp 6.3 (p. 11)", "title": "Determination of Strength of Given Hydrochloric Acid by Titrating Against Standard Sodium Carbonate", "category": "prescribed" },
+    { "id": "chem-11-salt-analysis-basic", "code": "C11-E15", "cbseSection": "F.1", "ncertRef": "kelm207.pdf Exp 7.1 (pp. 2-37)", "title": "Systematic Qualitative Analysis of an Inorganic Salt (One Cation & One Anion)", "category": "prescribed" },
+    { "id": "chem-11-e16-lassaigne-elements", "code": "C11-E16", "cbseSection": "F.2", "ncertRef": "kelm207.pdf Exp 7.2 (p. 38)", "title": "Detection of Nitrogen, Sulphur and Chlorine in Organic Compounds (Lassaigne's Test)", "category": "prescribed" }
+  ],
+  "supplementaryProjects": [
+    "Project 1: Checking bacterial contamination in drinking water by testing sulphide ion (kelm208.pdf p. 4)",
+    "Project 2: Study of methods of purification of water (kelm208.pdf p. 5)",
+    "Project 3: Testing hardness, Iron, Fluoride, Chloride in drinking water (kelm208.pdf p. 5)",
+    "Project 4: Foaming capacity of washing soaps & effect of Na2CO3 (kelm208.pdf p. 6)",
+    "Project 5: Acidity of different samples of tea leaves (kelm208.pdf p. 7)",
+    "Project 6: Rate of evaporation of different liquids (kelm208.pdf p. 8)",
+    "Project 7: Effect of acids and bases on tensile strength of fibers (kelm208.pdf p. 9)",
+    "Project 8: Acidity and mineral contents of fruit and vegetable juices (kelm208.pdf p. 9)"
+  ]
+}

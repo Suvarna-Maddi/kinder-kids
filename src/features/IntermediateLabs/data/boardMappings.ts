@@ -31,6 +31,15 @@ function formatPracticalNumber(boardCode: string, subjectKey: BoardSubjectKey, s
 
 function resolveExamGrouping(boardCode: string, exp: MasterExperiment, seq: number): string {
   if (boardCode === "CBSE") {
+    if (exp.subjectTag === "chemistry") {
+      if (exp.simulationStyle === "titration" || exp.id.includes("std-solution")) {
+        return "Volumetric Analysis (8M)";
+      }
+      if (exp.simulationStyle === "salt_analysis") {
+        return "Salt Analysis (8M)";
+      }
+      return "Content-Based Experiment (6M)";
+    }
     if (exp.subjectTag === "botany" || exp.subjectTag === "zoology") {
       return exp.simulationStyle === "specimen_microscope" ? "Part B: Spotting" : "Part A: Major/Minor";
     }

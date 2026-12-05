@@ -1,0 +1,39 @@
+{
+  "syllabus": "CBSE Chemistry Code 043 — Class XII (Session 2026-27)",
+  "sourceDocuments": {
+    "syllabus": "resources/cbse/chemistry/Chemistry_SecP2_2026-27.pdf (pp. 10-12)",
+    "manuals": ["lelm101.pdf", "lelm102.pdf", "lelm103.pdf", "lelm104.pdf", "lelm105.pdf", "lelm106.pdf", "lelm107.pdf", "lelm108.pdf", "lelm109.pdf", "lelm110.pdf", "lelm111.pdf", "lelm1pr.pdf"]
+  },
+  "prescribedExperiments": [
+    { "id": "chem-12-e01-lyophilic-lyophobic-sol", "code": "C12-E01", "cbseSection": "A.1", "ncertRef": "lelm101.pdf Exp 1.1 (p. 1)", "title": "Preparation of One Lyophilic Sol (Starch/Egg Albumin/Gum) and One Lyophobic Sol (Fe(OH)3/Al(OH)3)", "category": "prescribed" },
+    { "id": "chem-12-e02-dialysis-of-sol", "code": "C12-E02", "cbseSection": "A.2", "ncertRef": "lelm101.pdf Exp 1.2 (p. 4)", "title": "Purification of Prepared Colloidal Sol by Dialysis", "category": "prescribed" },
+    { "id": "chem-12-e03-emulsifying-agents", "code": "C12-E03", "cbseSection": "A.3", "ncertRef": "lelm101.pdf Exp 1.3 (p. 5)", "title": "Study of the Role of Emulsifying Agents in Stabilising Emulsions of Different Oils", "category": "prescribed" },
+    { "id": "chem-12-e04-thiosulphate-hcl-kinetics", "code": "C12-E04", "cbseSection": "B.1", "ncertRef": "lelm102.pdf Exp 2.1 (p. 1)", "title": "Effect of Concentration and Temperature on Rate of Reaction Between Sodium Thiosulphate and HCl", "category": "prescribed" },
+    { "id": "chem-12-e05-iodide-h2o2-kinetics", "code": "C12-E05", "cbseSection": "B.2(a)", "ncertRef": "lelm102.pdf Exp 2.2 (p. 5)", "title": "Effect of Concentration of Iodide Ions on Rate of Reaction with Hydrogen Peroxide", "category": "prescribed" },
+    { "id": "chem-12-e06-iodate-sulphite-clock", "code": "C12-E06", "cbseSection": "B.2(b)", "ncertRef": "lelm102.pdf Exp 2.3 (p. 8)", "title": "Clock Reaction Between Potassium Iodate (KIO3) and Sodium Sulphite (Na2SO3) Using Starch Indicator", "category": "prescribed" },
+    { "id": "chem-12-e07-enthalpy-dissolution", "code": "C12-E07", "cbseSection": "C.1", "ncertRef": "lelm103.pdf Exp 3.1 (p. 2)", "title": "Determination of Enthalpy of Dissolution of Copper Sulphate or Potassium Nitrate", "category": "prescribed" },
+    { "id": "chem-12-e08-enthalpy-neutralisation", "code": "C12-E08", "cbseSection": "C.2", "ncertRef": "lelm103.pdf Exp 3.2 (p. 6)", "title": "Determination of Enthalpy of Neutralisation of Strong Acid (HCl) and Strong Base (NaOH)", "category": "prescribed" },
+    { "id": "chem-12-e09-enthalpy-acetone-chloroform", "code": "C12-E09", "cbseSection": "C.3", "ncertRef": "lelm103.pdf Exp 3.3 (p. 8)", "title": "Determination of Enthalpy Change During Hydrogen Bond Interaction Between Acetone and Chloroform", "category": "prescribed" },
+    { "id": "chem-12-e10-daniell-cell-potential", "code": "C12-E10", "cbseSection": "D", "ncertRef": "lelm104.pdf Exp 4.1 (p. 2)", "title": "Variation of Cell Potential in Zn/Zn2+ || Cu2+/Cu with Change in Concentration of Electrolytes", "category": "prescribed" },
+    { "id": "chem-12-paper-chromatography", "code": "C12-E11", "cbseSection": "E.1", "ncertRef": "lelm105.pdf Exp 5.1 (p. 1)", "title": "Separation of Pigments from Extracts of Leaves and Flowers by Paper Chromatography & Rf Values", "category": "prescribed" },
+    { "id": "chem-12-e12-inorganic-chromatography", "code": "C12-E12", "cbseSection": "E.2", "ncertRef": "lelm105.pdf Exp 5.2 (p. 4)", "title": "Separation of Constituents in an Inorganic Mixture Containing Two Cations by Paper Chromatography", "category": "prescribed" },
+    { "id": "chem-12-e13-double-salt-preparation", "code": "C12-E13", "cbseSection": "F.1", "ncertRef": "lelm109.pdf Exp 9.1 (p. 1)", "title": "Preparation of Double Salt of Ferrous Ammonium Sulphate (Mohr's Salt) or Potash Alum", "category": "prescribed" },
+    { "id": "chem-12-e14-potassium-ferric-oxalate", "code": "C12-E14", "cbseSection": "F.2", "ncertRef": "lelm109.pdf Exp 9.2 (p. 3)", "title": "Preparation of Potassium Trioxalatoferrate(III) (Potassium Ferric Oxalate)", "category": "prescribed" },
+    { "id": "chem-12-e15-organic-preparations", "code": "C12-E15", "cbseSection": "G.1-G.4", "ncertRef": "lelm110.pdf Exp 10.1-10.5 (pp. 1-10)", "title": "Preparation of Organic Compounds (Acetanilide, Dibenzalacetone, p-Nitroacetanilide, Aniline Yellow / 2-Naphthol Dye)", "category": "prescribed" },
+    { "id": "chem-12-functional-groups", "code": "C12-E16", "cbseSection": "H", "ncertRef": "lelm108.pdf Exp 8.1 (pp. 1-14)", "title": "Tests for Functional Groups Present in Organic Compounds", "category": "prescribed" },
+    { "id": "chem-12-e17-biomolecules-tests", "code": "C12-E17", "cbseSection": "I", "ncertRef": "lelm111.pdf Exp 11.1 (pp. 1-11)", "title": "Characteristic Tests of Carbohydrates, Fats and Proteins in Pure Samples and Foodstuffs", "category": "prescribed" },
+    { "id": "chem-12-kmno4-oxalic-acid", "code": "C12-E18", "cbseSection": "J.1", "ncertRef": "lelm106.pdf Exp 6.1 (p. 1)", "title": "Determination of Concentration/Molarity of KMnO4 Solution by Titrating Against Standard Oxalic Acid", "category": "prescribed" },
+    { "id": "chem-12-kmno4-mohrs-salt", "code": "C12-E19", "cbseSection": "J.2", "ncertRef": "lelm106.pdf Exp 6.2 (p. 6)", "title": "Determination of Concentration/Molarity of KMnO4 Solution by Titrating Against Standard Mohr's Salt", "category": "prescribed" },
+    { "id": "chem-12-e20-salt-analysis", "code": "C12-E20", "cbseSection": "K", "ncertRef": "lelm107.pdf Exp 7.1 (pp. 2-37)", "title": "Systematic Qualitative Analysis of an Inorganic Salt (13 CBSE Cations & 12 Anions incl. Oxalate)", "category": "prescribed" }
+  ],
+  "supplementaryProjects": [
+    "Project 1: Variation of oxalate ions in guava fruit at different stages of ripening (lelm1pr.pdf p. 1)",
+    "Project 2: Quantity of casein in different samples of milk (lelm1pr.pdf p. 1)",
+    "Project 3: Preparation of soyabean milk and comparison with natural milk (lelm1pr.pdf p. 2)",
+    "Project 4: Effect of Potassium Bisulphate as food preservative (lelm1pr.pdf p. 2)",
+    "Project 5: Digestion of starch by salivary amylase & effect of pH/temperature (lelm1pr.pdf p. 3)",
+    "Project 6: Rate of fermentation of wheat flour, gram flour, potato juice, carrot juice (lelm1pr.pdf p. 4)",
+    "Project 7: Extraction of essential oils from Saunf, Ajwain, Illaichi (lelm1pr.pdf p. 5)",
+    "Project 8: Study of common food adulterants in fat, oil, butter, sugar, turmeric, chili, pepper (lelm1pr.pdf p. 5)"
+  ]
+}

@@ -22,6 +22,8 @@ import { StudentDashboard } from "./StudentDashboard";
 import { AdminDashboard } from "./AdminDashboard";
 import { PHYSICS_11_LAB_REGISTRY } from "../experiments/physics11/physics11Registry";
 import { PHYSICS_12_LAB_REGISTRY } from "../experiments/physics12/physics12Registry";
+import { CHEMISTRY_11_LAB_REGISTRY } from "../experiments/chemistry11/chemistry11Registry";
+import { CHEMISTRY_12_LAB_REGISTRY } from "../experiments/chemistry12/chemistry12Registry";
 
 interface IntermediateLabsRootProps {
   onBackToLabsLanding: () => void;
@@ -50,20 +52,25 @@ const IntermediateLabsShell: React.FC<IntermediateLabsRootProps> = ({
 
   const RegisteredInteractiveLab = activeExperimentEntry
     ? PHYSICS_11_LAB_REGISTRY[activeExperimentEntry.experiment.id] ||
-      PHYSICS_12_LAB_REGISTRY[activeExperimentEntry.experiment.id]
+      PHYSICS_12_LAB_REGISTRY[activeExperimentEntry.experiment.id] ||
+      CHEMISTRY_11_LAB_REGISTRY[activeExperimentEntry.experiment.id] ||
+      CHEMISTRY_12_LAB_REGISTRY[activeExperimentEntry.experiment.id]
     : undefined;
 
   // Determine active step in Explore Journey
   const renderExploreContent = () => {
     if (activeExperimentEntry) {
       if (RegisteredInteractiveLab) {
+        const isChem = activeExperimentEntry.experiment.subjectTag === "chemistry";
         return (
           <Suspense
             fallback={
               <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-2">
-                <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                <div className={`w-8 h-8 border-4 ${isChem ? "border-emerald-600" : "border-blue-600"} border-t-transparent rounded-full animate-spin mx-auto`} />
                 <div className="text-sm font-black text-slate-800">
-                  Loading 3D Virtual Physics Laboratory...
+                  {isChem
+                    ? "Loading 3D Virtual Chemistry Laboratory..."
+                    : "Loading 3D Virtual Physics Laboratory..."}
                 </div>
               </div>
             }
