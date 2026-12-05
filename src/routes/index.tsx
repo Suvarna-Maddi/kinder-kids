@@ -53,7 +53,6 @@ export const Route = createFileRoute("/")({
           }),
         },
       ],
-      links: [{ rel: "canonical", href: canonicalUrl }],
     };
   },
 });

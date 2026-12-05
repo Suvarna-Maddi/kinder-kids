@@ -1,0 +1,127 @@
+{
+  "experiment_number": 7,
+  "experiment_code": "E7",
+  "slug": "limiting-friction-and-normal-reaction",
+  "title": "Study of Relation Between Force of Limiting Friction and Normal Reaction and Coefficient of Friction",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm103.pdf",
+    "pdf_pages": [
+      9,
+      14
+    ],
+    "manual_pages": [
+      68,
+      73
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "To study the relation between force of limiting friction and normal\nreaction and to find the coefficient of friction between surface of a\nmoving block and that of a horizontal surface."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "A wooden block with a hook, a horizontal plane with a glass or\nlaminated table top (the table top itself may be used as a horizontal\nplane), a frictionless pulley which can be fixed at the edge of the\nhorizontal table/plane, spirit level, a scale, pan, thread or string, spring\nbalance, weight box and five masses of 100 g each.\nTERMS AND DEFINITIONS\nFriction: The tendency to oppose the relative motion between two\nsurfaces in contact is called friction.\nStatic Friction: It is the frictional force acting between two solid\nsurfaces in contact at rest but having a tendency to move (slide) with\nrespect to each other.\nLimiting Friction: It is the maximum value of force of static friction\nwhen one body is at the verge of sliding with respect to the other body\nin contact.\nKinetic (or Dynamic) Friction: It is the frictional force acting between\ntwo solid surfaces in contact when they are in relative motion."
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        9,
+        10
+      ],
+      "text": "The maximum force of\nstatic friction, i.e., limiting\nfriction, FL, between two\ndry, clean and unlubricated\nsolid surfaces is found to\nobey the following empirical\nlaws:\n(i) The limiting friction is\nFig. E 7.1: The body is at rest due to\nstatic friction\nUNIT NAME\ndirectly proportional to the normal reaction, R, which is given by\nthe total weight W of the body (Fig. E 7.1). The line of action is\nsame for both W and R for horizontal surface,\nFL ∝ R ⇒  FL = µLR\ni.e.   µL =\nL\nF\nR\nThus, the ratio of the magnitude of the limiting friction, FL, to the\nmagnitude of the normal force, R, is a constant known as the\ncoefficient of limiting friction (µL) for the given pair of surfaces in\ncontact.\n(ii) The limiting friction depends upon the nature of surfaces in contact\nand is nearly independent of the surface area of contact over wide\nlimits so long as normal reaction remains constant.\nNote that FL= µLR is\nan equation of a\nstraight line passing\nthrough the origin.\nThus, the slope of the\nstraight-line graph\nbetween Fl (along Y-\naxis) and R (along X-\naxis) will give the\nvalue of coefficient of\nlimiting friction µL.\nIn this experiment,\nthe\nrelationship\nbetween the limiting\nfriction and normal\nreaction is studied for a wooden block. The wooden block is made\nto slide over a horizontal surface (say glass or a laminated surface)\n(Fig. E 7.2)."
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "F_limiting = mu_s * R",
+      "Coefficient of Limiting Friction mu_s = F_limiting / R = slope of F vs R graph"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        10,
+        11
+      ],
+      "text": "1. Find the range and least count of the spring balance.\n2. Measure the mass (M) of the given wooden block with hooks on its\nsides and the scale pan (m) with the help of the spring balance.\n3. Place the glass (or a laminated sheet) on a table and make it\nhorizontal, if required, by inserting a few sheets of paper or\ncardboard below it. To ensure that the table-top surface is\nhorizontal use a spirit level. Take care that the top surface must\nbe clean and dry.\nFig. E 7.2:  Experimental set up to study limiting friction\n(\n)\nm+q g\nq\nPulley\nClear glass (or\nwood mica) top\nPan\nR\nM  p g\n= (\n+ )\nF\n(\n)\nM+p g\n4. Fix a frictionless pulley on one edge of table-top as shown in Fig.\nE 7.2. Lubricate the pulley if need be.\n5. Tie one end of a string of suitable length (in accordance with the\nsize and the height of the table) to a scale pan and tie its other end\nto the hook of the wooden block.\n6. Place the wooden block on the horizontal plane and pass the string\nover the pulley (Fig. E7.2). Ensure that the portion of the string\nbetween pulley and the wooden block is horizontal. This can be\ndone by adjusting the height of the pulley to the level of hook of\nblock.\n7. Put some mass (q) on the scale pan. Tap the table-top gently with\nyour finger. Check whether the wooden block starts moving.\n8. Keep on increasing the mass (q) on the scale pan till the wooden\nblock just starts moving on gently tapping the glass top. Record\nthe total mass kept on the scale pan in Table E 7.1.\n9. Place some known mass (say p ) on the top of wooden block and\nadjust the mass (q′) on the scale pan so that the wooden block\nalongwith mass p just begins to slide on gently tapping the table\ntop. Record the values of p′ and q′ in Table E 7.1.\n10.Repeat step 9 for three or four more values of p and record the\ncorresponding values of q in Table E 7.1. A minimum of five\nobservations may be required for plotting a graph between FL and R."
+    },
+    "observations": {
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "text": "1. Range of spring balance\n= ... to ... g\n2. Least count of spring balance\n= ... g\n3. Mass of the scale pan, (m)\n= ... g\n4. Mass of the wooden block (M)\n= ... g\n5. Acceleration due to gravity (g) at the place of experiment= ... m/s2\nTable E 7.1: Variation of Limiting Friction with Normal Reaction\nS.\nNo.\nMass on the\nwooden block\n(p) (g)\nNormal\nforce R due\nto mass\n(M+p)\nMass on\nthe pan\n(q) g\nForce of\nlimiting\nfriction FL\nCoefficient\nof friction\nL\nL\nF\nR\nµ\n=\n(g)\n(kg)\nMean L\nN\n(g)\n(kg)\n(N)\nUNIT NAME"
+    },
+    "calculations": null,
+    "graph_requirements": {
+      "pdf_pages": [
+        12
+      ],
+      "text": "Plot a graph between the limiting friction (FL) and normal force (R)\nbetween the wooden block and the horizontal surface, taking the\nlimiting friction FL along the  y-axis and normal force\nR along the x-axis. Draw a line to join all the points\nmarked on it (Fig. E 7.3). Some points may not lie\non the straight-line graph and may be on either\nside of it. Extend the straight line backwards to\ncheck whether the graph passes through the origin.\nThe slope of this straight-line graph gives the\ncoefficient of limiting friction (µL) between the wooden\nblock and the horizontal surface. To find the slope\nof straight line, choose two points A and B that are\nfar apart from each other on the straight line as\nshown in Fig. E 7.3. Draw a line parallel to x-axis\nthrough point A and another line parallel to y-axis\nthrough point B. Let point Z be the point of\nintersection of these two lines. Then, the slope µL of\nstraight line graph AB would be\nL\nL\nF\nBZ\n=\n=\nR\nAZ\nµ"
+    },
+    "result": {
+      "pdf_pages": [
+        12
+      ],
+      "text": "The value of coefficient of limiting friction µL between surface of wooden\nblock and the table-top (laminated sheet/glass) is:\n(i)\nFrom calculation (Table E 7.1)\n= ...\n(ii)\nFrom graph\n= ..."
+    },
+    "precautions": {
+      "pdf_pages": [
+        12
+      ],
+      "text": "1.\nSurface of the table should be horizontal and dust free.\n2.\nThread connecting wooden block and pulley should be horizontal.\n3.\nFriction of the pulley should be reduced by proper oiling.\n4.\nTable top should always be tapped gently."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "text": "1.\nAlways put the mass at the centre of wooden block.\n2.\nSurface must be dust free and dry.\n3.\nThe thread must be unstretchable and unspun.\nFig. E 7.3:  Graph between force of\nlimiting friction FL and\nnormal reaction, R"
+    },
+    "discussion": {
+      "pdf_pages": [
+        13,
+        14
+      ],
+      "text": "1. The friction depends on the roughness of the surfaces in contact.\nIf the surfaces in contact are ideally (perfactly) smooth, there\nwould be no friction between the two surfaces. However, there\ncannot be an ideally smooth surface as the distribution of atoms\nor molecules on solid surface results in an inherent roughness.\n2. In this experimental set up and calculations, friction at the pulley\nhas been neglected, therefore, as far as possible, the pulley, should\nhave minimum friction as it cannot be frictionless.\n3. The presence of dust particles between the wooden block and\nhorizontal plane surface may affect friction and therefore lead\nto errors in observations. Therefore, the surface of the\nhorizontal plane and wooden block in contact must be clean\nand dust free.\n4. The presence of water or moisture between the wooden block\nand the plane horizontal surface would change the nature of\nthe surface. Thus, while studying the friction between the surface\nof the moving body and horizontal plane these must be kept\ndry.\n5. Elasticity of the string may cause some error in the observation.\nTherefore, a thin, light, strong and unspun cotton thread must\nbe used as a string to join the scale pan and the moving block.\n6. The portion of string between the pulley and wooden block must\nbe horizontal otherwise only a component of tension in the string\nwould act as the force to move the block.\n7. It is important to make a judicious choice of the size of the block\nand set of masses for this experiment. If the block is too light, its\nforce of limiting friction may be even less than the weight of empty\npan and in this situation, the observation cannot be taken with\nthe block alone. Similarly, the maximum mass on the block, which\ncan be obtained by putting separate masses on it, should not be\nvery large otherwise it would require a large force to make the\nblock move.\n8. The additional mass, p, should always be put at the centre of\nwooden block.\n9. The permissible error in measurements of coefficient of friction\n=\nL\nL\nF\nR\n...\nF\nR\n∆\n∆\n+\n=\nUNIT NAME"
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        14
+      ],
+      "text": "1. On the basis of your observations, find the relation between\nlimiting friction and the mass of sliding body.\n2. Why do we not choose a spherical body to study the limiting\nfriction between the two surfaces?\n3. Why should the horizontal surfaces be clean and dry?\n4. Why should the portion of thread between the moving body and\npulley be horizontal?\n5. Why is it essential in this experiment to ensure that the surface\non which the block moves should be horizontal?\n6. Comment on the statement: “The friction between two surfaces\ncan never be zero”.\n7. In this experiment, usually unpolished surfaces are preferred,\nwhy?\n8. What do you understand by self-adjusting nature of force of\nfriction?\n9. In an experiment to study the relation between  force of limiting\nfriction and normal reaction, a body just starts sliding on applying\na force of 3 N. What will be the magnitude of force of friction\nacting on the body when the applied forces on it are 0.5 N, 1.0 N,\n2.5 N, 3.5 N, respectively."
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        14
+      ],
+      "text": "1.\nTo study the effect of the nature of sliding surface. [Hint: Repeat\nthe same experiment for different types of surfaces say, plywood,\ncarpet etc. Or repeat the experiment after putting oil or powder on\nthe surface.]\n2.\nTo study the effect of changing the area of the surfaces in contact.\n[Hint: Place the wooden block vertically and repeat the experiment.\nDiscuss whether the readings and result of the experiment are same.]\n3.\nTo find the coefficient of limiting friction by sliding the block on an\ninclined plane."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "discussion",
+    "graph_requirements",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "3d_threejs",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 7"
+  }
+}

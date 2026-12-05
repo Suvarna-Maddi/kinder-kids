@@ -1,0 +1,131 @@
+{
+  "experiment_number": 12,
+  "experiment_code": "E12",
+  "slug": "surface-tension-capillary-rise",
+  "title": "Determination of Surface Tension of Water by Capillary Rise Method",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm106.pdf",
+    "pdf_pages": [
+      7,
+      10
+    ],
+    "manual_pages": [
+      95,
+      98
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        7
+      ],
+      "text": "To determine the surface tension of water by capillary rise method."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        7
+      ],
+      "text": "A glass/plastic capillary tube, travelling microscope, beaker, cork with\npin, clamps and stand, thermometer, dilute nitric acid solution, dilute\ncaustic soda solution, water, plumb line."
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        7
+      ],
+      "text": "When a liquid rises in a capillary tube\n[Fig. E 12.1], the weight of the column of the\nliquid of density ρ  below the meniscus, is\nsupported by the upward force of surface\ntension acting around the circumference of the\npoints  of contact. Therefore\n2 rT\nr h g\nρ\nπ\n= π\n(approx) for water\nor\nh gr\nT\nρ\n=\nwhere\nT = surface tension of the liquid,\nh = height of the liquid column and\nr = inner radius of the capillary tube"
+    },
+    "theory": null,
+    "formulae_in_manual": {
+      "pdf_pages": [
+        10
+      ],
+      "text": "r\nT\ngr h\nρ\n\n\n=\n+\n\n\n\n\n3 . More\nprecise calculation of surface tension can be done using this\n2.\nIf the capillary is dry from inside the water that rises to a certain\nheight in it will not fall back, so the capillary should be wet from\ninside. To wet the inside of the capillary tube thoroughly, it is first\ndipped well down in the water and raised and clamped.\nAlternatively, the beaker may be lifted up and placed down."
+    },
+    "formulae_reference_summary": [
+      "Surface Tension S = (r * (h + r/3) * rho * g) / (2 * cos(theta))",
+      "For pure water in clean glass (theta approx 0 deg): S = r * (h + r/3) * rho * g / 2"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "text": "1. Do the experiment in a well-lit place for example, near a window\nor use an incandescent bulb.\n2. Clean the capillary tube and beaker successively in caustic soda\nand nitric acid and finally rinse thoroughly with water.\n3. Fill the beaker with water and measure its temperature.\n4. Clamp the capillary tube near its upper end, keeping it above the\nbeaker. Set it vertical with the help of a plumbline held near it.\nMove down the tube so that its lower end dips into the water in\nthe beaker.\n5. Push a pin P through a cork C, and fix it on another clamp such\nthat the tip of the pin is just above the water surface as shown in\nFig. E 12.1. Ensure that the pin does not touch the capillary\ntube. Slowly lower the pin till its tip just touches the water\nsurface. This can be done by coinciding the tip of the pin with its\nimage in water.\n6. Now focus the travelling microscope M on the meniscus of\nthe water in capillary A, and move the microscope until the\nhorizontal crosswire is tangential to the lowest point of the\nmeniscus, which is seen inverted in M. If there is any\ndifficulty in focussing the meniscus, hold a piece of paper\nat the lowest point of the meniscus outside the capillary tube\nand focus it first, as a guide. Note the reading of travelling\nmicroscope.\n7. Mark the position of the meniscus on the capillary with a pen.\nNow carefully remove the capillary tube from the beaker, and then\nthe beaker without disturbing the pin.\n8. Focus the microscope on the tip of the pin and note the microscope\nreading.\n9. Cut the capillary tube carefully at the point marked on it. Fix the\ncapillary tube horizontally on a stand. Focus the microscope on\nthe transverse cross section of the tube and take readings to\nmeasure the internal diameter of the tube in two mutually\nperpendicular directions."
+    },
+    "observations": {
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "text": "Determination of h\nLeast count (L.C.) of the microscope = ... mm\nTable E 12.1 : Measurement of capillary rise\nS.\nNo.\nReading of meniscus h1\n(cm)\nReading of tip of pin touching\nsurface of water h2 (cm)\nh = h1 – h2\nM.S.R.\nS (cm)\nV.S.R.\nn\nh1 = (S +\nn  × L.C.)\nM.S.R.\nS ′ (cm)\nV.S.R.\nn ′\nh2 = (S ′ +n′ ×L.C.)\n(cm)\nUNIT NAME\nTable E 12.2 : Measurement of diameter of the capillary tube\nS.\nNo.\nReading along a\ndiameter (cm)\nDiameter\nd1 (x2– x1)\nMean\ndiameter\nd\nReading along\nperpendicular\ndiameter (cm)\nDiameter\nd2 (y2– y1)\nOne\nend\nother\nend\nOne\nend\nother\nend\n(cm)\n(cm)\nx1\nx2\ny1\ny2\nMean radius r = ... cm; Temperature of water θ = ... °C;\nDensity of water at 0° C = ... g cm–3"
+    },
+    "calculations": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "Substitute the value of h and r and ρ g in the formula for T and calculate\nthe surface tension."
+    },
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "The surface tension of water at ... °C = ... ± ... Nm–1"
+    },
+    "precautions": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "1.\nTo make capillary tube free of contamination, it must be rinsed\nfirst in a solution of caustic soda then with dilute nitric acid and\nfinally cleaned with water thoroughly.\n2.\nThe capillary tube must be kept vertical while dipping it in water.\n3.\nTo ensure that capillary tube is sufficiently wet, raise and lower\nwater level in container by lifting or lowering the beaker. It should\nhave no effect on height of liquid level in the capillary tube.\n4.\nWater level in the capillary tube should be slightly above the edge\nof the beaker/dish so that the edge does not obstruct observations.\n5.\nTemperature should be recorded before and after the experiment.\n6.\nHeight of liquid column should be measured from lowest point of\nconcave meniscus."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        9,
+        10
+      ],
+      "text": "1.\nInserting dry capillary tube in the liquid can cause gross error in\nthe measurement of surface tension as liquid level in capillary tube\nmay not fall back when the level in container is lowered.\n(cm)\n+\n=\nd\nd"
+    },
+    "discussion": {
+      "pdf_pages": [
+        10
+      ],
+      "text": "1.\nIn a fine capillary tube, the meniscus surface may be considered\nto be semispherical and the weight of the liquid above the lowest\npoint of the meniscus as\nr\ng\nρ\nπ\n. Taking this into account, the"
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        10
+      ],
+      "text": "1. Suppose the length of capillary tube taken is less than the height\nupto which liquid could rise. What do you expect if such a tube is\ninserted inside the liquid? Explain your answer.\n2. Two match sticks are floating parallel and quite close to each other.\nWhat would happen if a drop of soap solution or a drop of hot\nwater falls between the two sticks? Explain your answer."
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        10
+      ],
+      "text": "1.\nExperiment can be performed at different temperatures and effect\nof temperature on surface tension can be studied.\n2.\nExperiment can be performed by adding some impurities and effect\nof change in impurity concentration (like adding NaCl or sugar) on\nsurface tension can be studied.\n3.\nStudy the effect of inclination of capillary tube on height of liquid\nrise in the capillary tube.\n2.\nSurface tension changes with impurities and temperature of the\nliquid.\n3.\nNon-vertical placement of the capillary tube may introduce error\nin the measurement of height of the liquid column in the tube.\n4.\nImproper focussing of meniscus in microscope could cause an\nerror in measurement of the height of liquid column in the\ncapillary tube."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "calculations",
+    "discussion",
+    "formulae_section",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_interactive",
+    "requires_graph": false,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 12"
+  }
+}

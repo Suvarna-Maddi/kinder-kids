@@ -1,0 +1,117 @@
+{
+  "experiment_number": 10,
+  "experiment_code": "E10",
+  "slug": "helical-spring-oscillation-t2-m",
+  "title": "Force Constant and Effective Mass of a Helical Spring by Plotting T^2 vs m Graph Using Method of Oscillation",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm105.pdf",
+    "pdf_pages": [
+      1,
+      6
+    ],
+    "manual_pages": [
+      83,
+      88
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "To find the force constant and effective mass of a helical spring by\nplotting T 2 - m graph using method of oscillation."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "Light weight helical spring with a pointer attached at the lower\nend and a hook/ring for suspending it from a hanger, (diameter\nof the spring may be about 1-1.5 cm inside or same as that in a\nspring balance of 100 g); a rigid support, hanger and five slotted\nweights of 10 g each (in case the spring constant is of high value\none may use slotted weight of 20 g), clamp stand, a balance, a\nmeasuring scale (15-30 cm) and a stop-watch (with least count\nof 0.1s)."
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "text": "Spring constant (or force constant) of a spring is given by\nSpring constant, K =\nRestoring Force\nExtension\nThus, spring constant is the restoring force per unit extension in the\nspring.  Its value is determined by the elastic properties of the spring.\nA given object is attached to the free end of a spring which is suspended\nfrom a rigid point support (a nail, fixed to a wall).  If the object is\npulled down and then released, it executes simple harmonic\noscillations.\nThe time period (T ) of oscillations of a helical spring of spring constant\nK is given by the relation T,\n=\nπ\nm\nT\nK\nwhere m is the load that is the mass of the object. If the\nspring has a large mass of its own, the expression changes to\n+\nπ\no\nm\nm\nT =\nK\n(E 10.1)\n(E 10.2)\n1. Suspend the helical spring SA (having pointer\nP and the hanger H at its free end A), from a\nrigid support, as shown in Fig. E 10.1.\n2. Set the measuring scale, close to the spring\nvertically. Take care that the pointer P moves\nfreely over the scale without touching it.\n3. Find out the least count of the measuring  scale\n(It is usually 1mm or 0.1 cm).\n4. Familiarise yourself with the working of the\nstop-watch and find its least count.\n5. Suspend the load or slotted weight with mass\nm1 on the hanger gently. Wait till the pointer\ncomes to rest. This is the equilibrium position\nfor the given load.  Pull the load slightly\ndownwards and then release it gently so that\nit is set into oscillations in a vertical plane\nwhere mo and m define the effective  mass of the spring system (the\nspring along with the pointer and the hanger) and the suspended\nobject (load) respectively.  The time period of a stiff spring (having\nlarge spring constant) is small.\nOne can easily eliminate the term mo of the spring system appearing\nin Eq. (E 10.2) by suspending two different objects (loads) of masses\nm1 and m2 and measuring their respective periods of oscillations T1\nand T2.  Then,\n0\nm\nm\nT =\nK\n+\nπ\nand\n0\nm\nm\nT\nK\n+\n=\nπ\nEliminating mo from  Eqs. (E 2.3) and (E 2.4), we get\n(\n)\n(\n)\nm – m\nK\nT\n– T\nπ\n=\nUsing Eq. (E 10.5), and knowing the values of m1, m2, T1 and T2, the\nspring constant K of the spring system can be determined."
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "T = 2 * pi * sqrt((m + m') / K)",
+      "T^2 = (4 * pi^2 / K) * m + (4 * pi^2 / K) * m'",
+      "Force Constant K = 4 * pi^2 / slope(T^2 vs m)",
+      "Effective Mass m' = negative x-intercept of T^2 vs m graph"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        2,
+        3
+      ],
+      "text": "Fig. E 10.1: Experimental arrangement for\nstudying spring constant of a\nhelical spring\n(E 10.3)\n(E 10.4)\n(E 10.5)\nUNIT NAME\nabout its rest (or equilibrium) position. The rest position (x) of\nthe pointer P on the scale is the reference or mean position for\nthe given load. Start the stop-watch as the pointer P just crosses\nits mean position (say, from upwards to downwards) and\nsimultaneously begin to count the oscillations.\n6. Keep on counting the oscillations as the pointer crosses the\nmean position (x) in the same direction. Stop the watch after\nn (say, 5 to 10) oscillations are complete. Note the time (t)\ntaken by the oscillating load for n oscillations.\n7. Repeat this observation alteast thrice and in each occasion\nnote the time taken for the same number (n) of oscillations.\nFind the mean time (t1), for n oscillations and compute the\ntime for one oscillation, i.e., the time period T1 (= t1/n) of\noscillating helical spring with a load m1.\n8. Repeat steps 5 and 6 for two more slotted weights.\n9. Calculate time period of oscillation\nt\nT\nn\n=\nfor each weight and\ntabulate your observations.\n10.Compute the value of spring constant (K1, K2, K3) for each load\nand find out the mean value of spring constant K of the given\nhelical spring.\n11.The value of K can also be determined by plotting a graph of T 2 vs\nm with T 2 on y-axis and m on x-axis.\n[Note: The number of oscillations, n, should be large enough to\nkeep the error minimum in measurement of time. One convenient\nmethod to decide on the number n is based on the least count of\nthe stop-watch. If the least count of the stop-watch is 0.1 s. Then\nto have 1% error in measurement, the minimum time measured\nshould be 10.0 s. Hence, the number n for oscillations should be\nso chosen that oscillating mass takes more than 10.0 s to\ncomplete them.]"
+    },
+    "observations": {
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "text": "Least count of the measuring scale = ... mm = ... cm\nLeast count of the stop-watch = ... s\nMass of load 1, m1 = ... g = ... kg\nMass of load 2, m2 = ... g = ... kg\nMass of load 3, m3 = ... g = ... kg\nTable E 10.1: Measuring the time period T of oscillations of\nhelical spring with load"
+    },
+    "calculations": {
+      "pdf_pages": [
+        4
+      ],
+      "text": "Substitute the values of m1, m2, m3 and T1, T2,\nT3, in Eq. (E 10.5):\nK1 = 4π2 (m1 – m2)/(T1\n2 – T2\n2);\nK2 = 4π2 (m2 – m3)/(T2\n2 – T3\n2);\nK3 = 4π2 (m1 – m3) / (T1\n2 – T3\n2)\nCompute the values of K1, K2 and K3 and find\nthe mean value of spring constant K of the given\nhelical spring.  Express the result in proper SI\nunits and significant figures.\nAlternately one can also find the spring constant\nand effective mass of the spring from the graph\nbetween T 2 and m, which is expected to be a\nstraight line as shown in Fig. E 10.2.\nThe value of spring constant K ( = 4π2/m′ ) of the\nhelical spring can be calculated from the slope\nm′ of the straight line graph.\nFrom the knowledge of intercept c on y-axis and the slope m, the\nvalue of effective mass mo (= c/m′ ) of the helical spring can be\ncomputed.  Alternatively, the effective mass mo (= –c′  ) of the helical\nspring can be directly computed from the knowledge of the\nintercept c′ made by the straight line on x-axis."
+    },
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        4,
+        5
+      ],
+      "text": "Spring constant of the given helical spring = ... N/m-1\nEffective mass of helical spring = ... g = ... kg\nError in K, can be calculated from the error in slope\nK\nslope\nK\nslope\n∆\n∆\n=\nFig. E 10.2: Expected graph between T 2  and m\nfor a helical spring\nMean\nt (s)\nS.\nNo.\nMass of\nthe load,\nm (kg)\nMean\nposition of\npointer, x\n(cm)\nNo. of oscilla-\ntions, (n)\nTime for (n)\noscillations,\nt (s)\nTime period,\nT = t/n (s)\nUNIT NAME\nThe error in effective mass m0 will be equal to the error in intercept\nand the error in slope. Once the error is calculated the result may be\nstated indicating the error."
+    },
+    "precautions": null,
+    "sources_of_error": null,
+    "discussion": {
+      "pdf_pages": [
+        5
+      ],
+      "text": "1. The accuracy in determination of the spring constant depends\nmainly on the accuracy in measurement of the time period T\nof oscillation of the spring. As the time period appears as T 2 in\nEq. (E 10.5), a small uncertainty in the measurement of T would\nresult in appreciable error in T  2, thereby significantly affecting\nthe result. A stop-watch with accuracy of 0.1s may be\npreferred.\n2. Some personal error is always likely to occur in measurement of\ntime due to delay in starting or stopping the watch.\n3. Sometimes air currents may affect the oscillations thereby affecting\nthe time period. The time period of oscillation may also get affected\nif the load is released with a jerk. Take special care that the load\nwhile being taken to one side (upwards or downwards) of the rest\n(or mean) position, is released very gently.\n4. The load attached to the spring executes to and fro motion (in\nSHM) about the mean, equilibrium position.  Eqs. (E 10.1)\nand (E 10.2) hold true for small amplitude of oscillations or\nsmall extensions of the spring within the elastic limit (Hook’s\nlaw). Take care that initially the load is pulled only through a\nsmall distance before being released gently to let it oscillate\nvertically.\n5. Oscillations of the helical spring are not likely to be absolutely\nundamped. Buoyancy of air and viscous drag due to it may slightly\nincrease the time period of the oscillations.  The effect can be greatly\nreduced by taking a small and stiff spring of high density material\n(such as steel/brass).\n6. A rigid support is required for suspending the helical spring. The\nslotted weights may not have exactly the same mass as engraved\non them.  Some error in the time period of its oscillation is likely to\ncreep in due to yielding (sometimes) of the support and inaccuracy\nin the accepted value of mass of load."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "text": "1. Two springs A (soft) and B (stiff), loaded with the same mass on\ntheir hangers, are suspended one by one from the same rigid\nsupport.  They are set into vertical oscillations at different times,\nand the time period of their oscillations are noted.  In which spring\nwill the oscillations be slower?\nFig. E 10.3:  Springs joined in series\nFig. E 10.4: Springs joined in parallel"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "1.\nTake three springs with different spring constants K1, K2, K3 and join them in series\nas shown in Fig. E. 10.3. Determine the time period of oscillation of combined spring\nand check the relation between individual spring constant and combined system.\n2.\nRepeat the above activity with the set up shown in Fig. E. 10.4 and find out\nwhether there is  any difference in the time period and spring constant between\nthe two set ups?\n3.\nWhat is the physical significance of spring constant 20.5 Nm–1?\n4.\nIf possible, measure the mass of the spring. Is this related to the effective mass mo?\n2. You are given six known masses (m1, m2 ..., m6), a helical\nspring and a stop-watch. You are asked to measure time\nperiods (T1, T2, ..., T6) of oscillations corresponding to each\nmass when it is suspended from the given helical spring.\n(a)\nWhat is the shape of the curve you would expect by using\nEq. (E 10.2) and plotting a graph between load of mass m\nalong x-axis and T 2 on y-axis?\n(b)\nInterpret the slope, the x-and y-intercepts of the above graph,\nand hence find  (i) spring constant K of the helical spring, and\n(ii) its effective mass mo.\n[Hint: (a) Eq. (E 10.2), rewritten as: T 2 =(4π2/K) m + (4π2/K) mo, is\nsimilar to the equation of a straight line:  y = mx + c, with m as the\nslope of the straight line and c the intercept on y–axis.  The graph\nbetween m and T 2 is expected to be a straight line AB, as shown in\nFig. E 10.2. From the above equations given in (a):\nIntercept on y–axis (OD), c = (4π2/K) mo; (x = 0, y = c)\nIntercept on x-axis (OE), c′ =-c/m′ =  –mo; (y = 0, x = –c/m′ )\nSlope, m′ = tan θ = OD/OE = c/c′ = –c/mo = (4π2/K)]"
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "calculations",
+    "discussion",
+    "observations",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "3d_threejs",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 10"
+  }
+}

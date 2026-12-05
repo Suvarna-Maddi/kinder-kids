@@ -129,6 +129,15 @@ const SIDEBAR_ITEMS = [
     bgColor: "bg-[#FFEDD5]",
   },
   {
+    id: "virtuallabs",
+    label: "3D Labs",
+    image: imgSpace,
+    scale: "scale-[1.6]",
+    path: "/virtuallabs",
+    color: "text-[#06B6D4]",
+    bgColor: "bg-[#CFFAFE]",
+  },
+  {
     id: "space",
     label: "Space",
     image: imgSpace,
@@ -211,6 +220,15 @@ const ACTIVITIES = [
     path: "/shapes",
     color: "text-[#EA580C]",
     bg: "bg-[#FFEDD5]",
+  },
+  {
+    id: "virtuallabs",
+    label: "3D Virtual Labs",
+    image: imgSpace,
+    scale: "scale-[1.4]",
+    path: "/virtuallabs",
+    color: "text-[#0891B2]",
+    bg: "bg-[#CFFAFE]",
   },
   {
     id: "space",

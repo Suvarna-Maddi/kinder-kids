@@ -1,0 +1,127 @@
+{
+  "experiment_number": 3,
+  "experiment_code": "E3",
+  "slug": "spherometer-radius-of-curvature",
+  "title": "Determination of Radius of Curvature of a Given Spherical Surface by a Spherometer",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm102.pdf",
+    "pdf_pages": [
+      20,
+      25
+    ],
+    "manual_pages": [
+      42,
+      47
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        20
+      ],
+      "text": "To determine the radius of curvature of a given spherical surface by a\nspherometer."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        20
+      ],
+      "text": "A spherometer, a spherical surface such as a watch glass or a convex\nmirror and a plane glass plate of about 6 cm × 6 cm size."
+    },
+    "apparatus_description": {
+      "pdf_pages": [
+        20,
+        21
+      ],
+      "text": "A spherometer consists of a metallic triangular frame F supported on\nthree legs of equal length A, B and C (Fig. E 3.1). The lower tips of the\nlegs form three corners of an equilateral triangle ABC\nand lie on the periphery of a base circle of known radius,\nr. The spherometer also consists of a central leg OS (an\naccurately cut screw), which can be raised or lowered\nthrough a threaded hole V (nut) at the centre of the frame\nF. The lower tip of the central screw, when lowered to\nthe plane (formed by the tips of legs A, B and C) touches\nthe centre of triangle ABC. The central screw also carries\na circular disc D at its top having a circular scale divided\ninto 100 or 200 equal parts. A small vertical scale P\nmarked in millimetres or half-millimetres, called main\nscale is also fixed parallel to the central screw, at one end\nof the frame F. This scale P is kept very close to the rim of\ndisc D but it does not touch the disc D. This scale reads\nthe vertical distance which the central leg moves through\nthe hole V. This scale is also known as pitch scale.\nTERMS AND DEFINITIONS\nPitch: It is the vertical distance moved by the central screw in one\ncomplete rotation of the circular disc scale.\nCommonly used spherometers in school laboratories have\ngraduations in millimetres on pitch scale and may have100 equal\ndivisions on circular disc scale. In one rotation of the circular scale,\nthe central screw advances or recedes by 1 mm. Thus, the pitch of\nthe screw is 1 mm.\nUNIT NAME\nLeast Count: Least count of  a spherometer is the distance moved by\nthe spherometer screw when it is turned through one division on the\ncircular scale, i.e.,\nLeast count of the spherometer =\nPitchof the spherometer screw\nNumber of divisionson the circular scale\nThe least count of commonly used spherometers is 0.01 mm.\nHowever, some spherometers have least count as small as\n0.005 mm or 0.001 mm."
+    },
+    "principle": null,
+    "theory": null,
+    "formulae_in_manual": {
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "text": "SURFACE\nLet the circle AOBXZY (Fig. E 3.2) represent the vertical section of\nsphere of radius R with E as its centre (The given spherical surface is\na part of this sphere). Length OZ is the diameter (= 2R ) of this vertical\nsection, which bisects the chord AB. Points A and B are the  positions\nof the two spherometer legs on the given spherical surface. The position\nof the third spherometer leg is not shown in Fig. E 3.2. The point O is\nthe point of contact of the tip of central screw with the spherical surface.\nFig. E 3.3 shows\nthe base circle and\nequilateral triangle\nABC formed by the\ntips of the three\nspherometer legs.\nFrom this figure, it\ncan be noted that the\npoint M is not only\nthe mid point of line\nAB but it is the\ncentre of base circle\nand centre of the\nequilateral triangle\nABC formed by the\nlower tips of the legs of\nthe spherometer (Fig.\nE 3.1).\nIn Fig. E 3.2 the\ndistance OM is the\nheight of central\nscrew above the plane\nof the circular section\nABC when its lower\nFig. E 3.2: Measurement of radius\nof curvature of a spheri-\ncal surface\nFig. E 3.3: The base circle of\nthe spherometer\ntip just touches the spherical surface. This distance OM is also called\nsagitta. Let this be h. It is known that if two chords of a circle, such\nas AB and OZ, intersect at a point M then the areas of the rectangles\ndescribed by the two parts of chords are equal. Then\nAM.MB = OM.MZ\n(AM)2 = OM (OZ – OM) as AM = MB\nLet EZ (= OZ/2) = R, the radius of curvature of the given spherical\nsurface and AM = r, the radius of base circle of the spherometer.\nr2 = h (2R – h)\nThus,\n=\nr\nh\nR\n+\nh\nNow, let l be the distance between any two legs of the spherometer or\nthe side of the equilateral triangle ABC (Fig. E 3.3), then from geometry\nwe have\nThus,\nl\nr =\n, the radius of curvature (R) of the given spherical surface\ncan be given by\nl\nh\nR =\n+\nh"
+    },
+    "formulae_reference_summary": [
+      "Least Count (LC) = Pitch / Number of divisions on circular scale",
+      "Radius of Curvature R = (l^2 / (6 * h)) + (h / 2)"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "text": "1. Note the value of one division on pitch scale of the given\nspherometer.\n2. Note the number of divisions on circular scale.\n3. Determine the pitch and least count (L.C.) of the spherometer. Place\nthe given flat glass plate on a horizontal plane and keep the\nspherometer on it so that its three legs rest on the plate.\n4. Place the spherometer on a sheet of paper (or on a page in practical\nnote book) and press it lightly and take the impressions of the tips\nof its three legs. Join the three impressions to make an equilateral\ntriangle ABC and measure all the sides of ∆ABC. Calculate the\nmean distance between two spherometer legs, l.\nIn the determination of radius of curvature R of the given spherical\nsurface, the term l 2 is used (see formula used). Therefore, great\ncare must be taken in the measurement of length, l.\nUNIT NAME\n5. Place the given spherical surface on the plane glass plate and then\nplace the spherometer on it by raising or lowering the central screw\nsufficiently upwards or downwards so that the three spherometer\nlegs may rest on the spherical surface (Fig. E 3.4).\n6. Rotate the central screw till it gently touches the spherical surface.\nTo be sure that the  screw touches the surface one can observe its\nimage formed due to\nreflection from the surface\nbeneath it.\n7. Take the spherometer\nreading h1 by taking the\nreading of the pitch scale.\nAlso read the divisions of\nthe circular scale that is in\nline with the pitch scale.\nRecord the readings in\nTable E 3.1.\n8. Remove the spherical\nsurface and place the spherometer on plane glass plate. Turn the\ncentral screw till its tip gently touches the glass plate. Take the\nspherometer reading h2  and  record it in Table E 3.1. The difference\nbetween  h1 and h2\nis equal to the value of sagitta (h).\n9. Repeat steps (5) to (8) three more times by rotating the spherical\nsurface leaving its centre undisturbed. Find the mean value of h."
+    },
+    "observations": {
+      "pdf_pages": [
+        23,
+        24
+      ],
+      "text": "A. Pitch of the screw:\n(i)\nValue of smallest division on the vertical pitch scale = ... mm\n(ii)\nDistance q moved by the screw for p complete rotations of the\ncircular disc = ... mm\n(iii) Pitch of the screw ( = q / p ) = ... mm\nB. Least Count (L.C.) of the spherometer:\n(i)\nTotal no. of divisions on the circular scale (N ) = ...\n(ii)\nLeast count (L.C.) of the spherometer\n=\nPitch of the spherometer screw\nNumber of divisionson the circular scale\nL.C.= Pitch of the screw\nN\n= ... cm\nFig.E 3.4: Measurement of sagitta h\nC. Determination of length l (from equilateral triangle ABC)\n(i)\nDistance AB = ... cm\n(ii)\nDistance BC = ... cm\n(iii)\nDistance CA = ... cm\nMean l = AB+ BC+CA\n= ... cm\nTable E 3.1 Measurement of sagitta h\nMean h = ... cm"
+    },
+    "calculations": {
+      "pdf_pages": [
+        24
+      ],
+      "text": "A. Using the values of l and h, calculate the radius of curvature R\nfrom the formula:\nR = l\nh\n+\nh\n;\nthe term h/2 may safely be dropped in case of surfaces of large radii\nof curvature (In this situation error in\nl\nh\n\n\n\n\n\n is of the order of h/2)."
+    },
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        24,
+        25
+      ],
+      "text": "The radius of curvature R of the given spherical surface is ... cm.\nS.\nNo.\nSpherometer  readings\nSpherometer\nreading with\nspherical\nsurface\nh1 = x + z\n(cm)\nPitch\nScale\nreading\nx (cm)\n(h1 – h2)\nWith Spherical Surface\nCircular\nscale\ndivision\ncoinciding\nwith pitch\nscale y\nCircular\nscale\nreading\nz =y × L.C.\n(cm)\nHorizontal Plane Surface\nSpherometer\nreading with\nspherical\nsurface\nh2=x′ + z′\n(cm)\nPitch\nScale\nreading\nx′ (cm)\nCircular\nscale\ndivision\ncoinciding\nwith pitch\nscale y ′\nCircular\nscale\nreading\nz′=y ×L.C.\n(cm)\nUNIT NAME"
+    },
+    "precautions": {
+      "pdf_pages": [
+        25
+      ],
+      "text": "1. The screw may have friction.\n2. Spherometer may have backlash error."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        25
+      ],
+      "text": "1. Parallax error while reading the pitch scale corresponding to the\nlevel of the circular scale.\n2. Backlash error of the spherometer.\n3. Non-uniformity of the divisions in the circular scale.\n4. While setting the spherometer, screw may or may not be touching\nthe horizontal plane surface or the spherical surface."
+    },
+    "discussion": {
+      "pdf_pages": [
+        25
+      ],
+      "text": "Does a given object, say concave mirror or a convex mirror, have the\nsame radius of curvature for its two surfaces? [Hint: Does the thickness\nof the material of object make any difference?]"
+    },
+    "self_assessment": null,
+    "suggested_additional": {
+      "pdf_pages": [
+        25
+      ],
+      "text": "1.\nDetermine the focal length of a convex/concave spherical mirror\nusing a spherometer.\n2.\n(a) Using spherometer measure the thickness of a small piece of\nthin sheet of metal/glass.\n(b)  Which instrument would be precise for measuring thickness of\na card sheet – a screw gauge or a spherometer?"
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "apparatus_description",
+    "calculations",
+    "discussion",
+    "formulae_section",
+    "observations",
+    "precautions",
+    "procedure",
+    "result",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_precision_instrument",
+    "requires_graph": false,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 3"
+  }
+}

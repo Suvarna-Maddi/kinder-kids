@@ -1,0 +1,125 @@
+{
+  "experiment_number": 8,
+  "experiment_code": "E8",
+  "slug": "inclined-plane-downward-force",
+  "title": "Downward Force Along an Inclined Plane Acting on a Roller and Its Relation with sin(theta)",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm104.pdf",
+    "pdf_pages": [
+      1,
+      4
+    ],
+    "manual_pages": [
+      74,
+      77
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "To find the downward force, along an inclined plane, acting on a roller\ndue to gravity and study its relationship with the angle of inclination\nby plotting graph between force and sin θ."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "Inclined plane with protractor and pulley, roller, weight box, spring\nbalance, spirit level, pan and thread.\nFig. E 8.1: Experimental set up to find the downward\nforce along an inclined plane\nPulley\nPan, M2\nMass, M3\nW\nM\nM\n= (\n+\n)\nM1\nRoller\nConstant v\nProtractor\nv\nFig. E 8.2: Free body diagram"
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "text": "Consider the set up shown in Fig. E 8.1. Here a roller of\nmass M1 has been placed on an inclined plane making\nan angle θ with the horizontal. An upward force, along\nthe inclined plane, could be applied on the mass M1 by\nadjusting the weights on the pan suspended with a string\nwhile its other end is attached to the mass through a\npulley fixed at the top of the inclined plane. The force on\nthe the mass M1 when it is moving with a constant velocity\nv will be\nW = M1g sin θ – fr\nwhere fr  is the force of friction due to rolling, M1 is\nmass of roller and W is the total tension in the string\nUNIT NAME\n(W = weight suspended). Assuming there is no friction between\nthe pulley and the string."
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Downward Force W = m * g * sin(theta)",
+      "Slope of W vs sin(theta) graph = m * g"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        2
+      ],
+      "text": "1. Arrange the inclined plane, roller and the masses in the pan as\nshown in Fig. E. 8.1. Ensure that the pulley is frictionless. Lubricate\nit using machine oil, if necessary.\n2. To start with, let the value of W be adjusted so as to permit the\nroller to stay at the top of the inclined plane at rest.\n3. Start decreasing the masses in small steps in the pan until the\nroller just starts moving down the plane with a constant velocity.\nNote W and also the angle θ. Fig. E 8.2 shows the free body diagram\nfor the situation when the roller just begins to move downwards.\n4. Repeat steps 2 and 3 for different values of θ. Tabulate your\nobservations."
+    },
+    "observations": {
+      "pdf_pages": [
+        2
+      ],
+      "text": "Acceleration due to gravity, g\n= ... ms–2\nMass of roller, m\n= (M1) g\nMass of the pan\n= (M2) g\nTable E 8.1"
+    },
+    "calculations": null,
+    "graph_requirements": {
+      "pdf_pages": [
+        2,
+        3
+      ],
+      "text": "Plot graph between sin θ and\nthe force W (Fig. E 8.3). It\nshould be a straight line.\nFig. E 8.3: Graph between W\nand sin \nS. No.\n °\nsin \nMass added to pan\nM3\nForce\nW = (M2 + M3 ) g (N)"
+    },
+    "result": {
+      "pdf_pages": [
+        3
+      ],
+      "text": "Therefore, within experimental error, downward force along inclined\nplane is directly proportional to sin θ, where θ  is the angle of inclination\nof the plane."
+    },
+    "precautions": {
+      "pdf_pages": [
+        3
+      ],
+      "text": "1. Ensure that the inclined plane is placed on a horizontal surface\nusing the spirit level.\n2. Pulley must be frictionless.\n3. The weight should suspend freely without touching the table or\nother objects.\n4. Roller should roll smoothly, that is, without slipping.\n5. Weight, W should be decreased in small steps."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        3
+      ],
+      "text": "1. Error may creep in due to poor judgement of constant velocity.\n2. Pulley may not be frictionless.\n3. It may be difficult to determine the exact point when the roller\nbegins to slide with constant velocity.\n4. The inclined surface may not be of uniform smoothness/roughness.\n5. Weights in the weight box may not be standardised."
+    },
+    "discussion": {
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "text": "As the inclination of the plane is increased, starting from zero,\nthe value of mg sin θ increases and frictional force also increases\naccordingly. Therefore, till limiting friction W = 0, we need not apply\nany tension in the string.\nWhen we increase the angle still further, net tension in the string is\nrequired to balance (mg sin θ – fr ) or otherwise the roller will accelerate\ndownwards.\nIt is difficult to determine exact value of W. What we can do is we find\ntension W1 (< W) at which the roller is just at the verge of rolling\ndown and W2 (> W) at which the roller is just at the verge of moving\nup. Then we can take\n(\n)\n= W + W\nW\nUNIT NAME"
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        4
+      ],
+      "text": "1. Give an example where the force of friction is in the same direction\nas the direction of motion.\n2. How will you use the graph to find the co-efficient of rolling friction\nbetween the roller and the inclined plane?\n3. What is the relation between downward force and angle of\ninclination of the plane?\n4. How will you ensure that the roller moves upward/downward with\nconstant velocity?"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        4
+      ],
+      "text": "1.\nFrom the graph, find the intercept and the slope. Interpret them\nusing the given equation.\n2.\nAllow the roller to move up the inclined plane by adjusting the mass\nin the pan. Interpret the graph between W′ and sin θ where W′  is\nthe mass in pan added to the mass of the pan required to allow the\nroller to move upward with constant velocity."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "discussion",
+    "graph_requirements",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "3d_threejs",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 8"
+  }
+}

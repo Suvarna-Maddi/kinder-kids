@@ -9,85 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TeluguRouteImport } from './routes/telugu'
-import { Route as TablesRouteImport } from './routes/tables'
-import { Route as SpellingRouteImport } from './routes/spelling'
-import { Route as SolarsystemRouteImport } from './routes/solarsystem'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as ShapesRouteImport } from './routes/shapes'
-import { Route as RewardsRouteImport } from './routes/rewards'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as PlayzoneRouteImport } from './routes/playzone'
-import { Route as NumbersRouteImport } from './routes/numbers'
-import { Route as MathRouteImport } from './routes/math'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AlphabetsRouteImport } from './routes/alphabets'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlphabetsRouteImport } from './routes/alphabets'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MathRouteImport } from './routes/math'
+import { Route as NumbersRouteImport } from './routes/numbers'
+import { Route as PlayzoneRouteImport } from './routes/playzone'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RewardsRouteImport } from './routes/rewards'
+import { Route as ShapesRouteImport } from './routes/shapes'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SolarsystemRouteImport } from './routes/solarsystem'
+import { Route as SpellingRouteImport } from './routes/spelling'
+import { Route as TablesRouteImport } from './routes/tables'
+import { Route as TeluguRouteImport } from './routes/telugu'
+import { Route as VirtuallabsRouteImport } from './routes/virtuallabs'
 
-const TeluguRoute = TeluguRouteImport.update({
-  id: '/telugu',
-  path: '/telugu',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TablesRoute = TablesRouteImport.update({
-  id: '/tables',
-  path: '/tables',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpellingRoute = SpellingRouteImport.update({
-  id: '/spelling',
-  path: '/spelling',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SolarsystemRoute = SolarsystemRouteImport.update({
-  id: '/solarsystem',
-  path: '/solarsystem',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShapesRoute = ShapesRouteImport.update({
-  id: '/shapes',
-  path: '/shapes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RewardsRoute = RewardsRouteImport.update({
-  id: '/rewards',
-  path: '/rewards',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlayzoneRoute = PlayzoneRouteImport.update({
-  id: '/playzone',
-  path: '/playzone',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NumbersRoute = NumbersRouteImport.update({
-  id: '/numbers',
-  path: '/numbers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MathRoute = MathRouteImport.update({
-  id: '/math',
-  path: '/math',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlphabetsRoute = AlphabetsRouteImport.update({
@@ -95,9 +36,74 @@ const AlphabetsRoute = AlphabetsRouteImport.update({
   path: '/alphabets',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MathRoute = MathRouteImport.update({
+  id: '/math',
+  path: '/math',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NumbersRoute = NumbersRouteImport.update({
+  id: '/numbers',
+  path: '/numbers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayzoneRoute = PlayzoneRouteImport.update({
+  id: '/playzone',
+  path: '/playzone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RewardsRoute = RewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShapesRoute = ShapesRouteImport.update({
+  id: '/shapes',
+  path: '/shapes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolarsystemRoute = SolarsystemRouteImport.update({
+  id: '/solarsystem',
+  path: '/solarsystem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpellingRoute = SpellingRouteImport.update({
+  id: '/spelling',
+  path: '/spelling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TablesRoute = TablesRouteImport.update({
+  id: '/tables',
+  path: '/tables',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeluguRoute = TeluguRouteImport.update({
+  id: '/telugu',
+  path: '/telugu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VirtuallabsRoute = VirtuallabsRouteImport.update({
+  id: '/virtuallabs',
+  path: '/virtuallabs',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/spelling': typeof SpellingRoute
   '/tables': typeof TablesRoute
   '/telugu': typeof TeluguRoute
+  '/virtuallabs': typeof VirtuallabsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/spelling': typeof SpellingRoute
   '/tables': typeof TablesRoute
   '/telugu': typeof TeluguRoute
+  '/virtuallabs': typeof VirtuallabsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/spelling': typeof SpellingRoute
   '/tables': typeof TablesRoute
   '/telugu': typeof TeluguRoute
+  '/virtuallabs': typeof VirtuallabsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/spelling'
     | '/tables'
     | '/telugu'
+    | '/virtuallabs'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/spelling'
     | '/tables'
     | '/telugu'
+    | '/virtuallabs'
   id:
     | '__root__'
     | '/'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/spelling'
     | '/tables'
     | '/telugu'
+    | '/virtuallabs'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -223,99 +235,16 @@ export interface RootRouteChildren {
   SpellingRoute: typeof SpellingRoute
   TablesRoute: typeof TablesRoute
   TeluguRoute: typeof TeluguRoute
+  VirtuallabsRoute: typeof VirtuallabsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/telugu': {
-      id: '/telugu'
-      path: '/telugu'
-      fullPath: '/telugu'
-      preLoaderRoute: typeof TeluguRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tables': {
-      id: '/tables'
-      path: '/tables'
-      fullPath: '/tables'
-      preLoaderRoute: typeof TablesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/spelling': {
-      id: '/spelling'
-      path: '/spelling'
-      fullPath: '/spelling'
-      preLoaderRoute: typeof SpellingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/solarsystem': {
-      id: '/solarsystem'
-      path: '/solarsystem'
-      fullPath: '/solarsystem'
-      preLoaderRoute: typeof SolarsystemRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shapes': {
-      id: '/shapes'
-      path: '/shapes'
-      fullPath: '/shapes'
-      preLoaderRoute: typeof ShapesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rewards': {
-      id: '/rewards'
-      path: '/rewards'
-      fullPath: '/rewards'
-      preLoaderRoute: typeof RewardsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/playzone': {
-      id: '/playzone'
-      path: '/playzone'
-      fullPath: '/playzone'
-      preLoaderRoute: typeof PlayzoneRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/numbers': {
-      id: '/numbers'
-      path: '/numbers'
-      fullPath: '/numbers'
-      preLoaderRoute: typeof NumbersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/math': {
-      id: '/math'
-      path: '/math'
-      fullPath: '/math'
-      preLoaderRoute: typeof MathRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/alphabets': {
@@ -325,11 +254,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AlphabetsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/math': {
+      id: '/math'
+      path: '/math'
+      fullPath: '/math'
+      preLoaderRoute: typeof MathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/numbers': {
+      id: '/numbers'
+      path: '/numbers'
+      fullPath: '/numbers'
+      preLoaderRoute: typeof NumbersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playzone': {
+      id: '/playzone'
+      path: '/playzone'
+      fullPath: '/playzone'
+      preLoaderRoute: typeof PlayzoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rewards': {
+      id: '/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof RewardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shapes': {
+      id: '/shapes'
+      path: '/shapes'
+      fullPath: '/shapes'
+      preLoaderRoute: typeof ShapesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solarsystem': {
+      id: '/solarsystem'
+      path: '/solarsystem'
+      fullPath: '/solarsystem'
+      preLoaderRoute: typeof SolarsystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spelling': {
+      id: '/spelling'
+      path: '/spelling'
+      fullPath: '/spelling'
+      preLoaderRoute: typeof SpellingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tables': {
+      id: '/tables'
+      path: '/tables'
+      fullPath: '/tables'
+      preLoaderRoute: typeof TablesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/telugu': {
+      id: '/telugu'
+      path: '/telugu'
+      fullPath: '/telugu'
+      preLoaderRoute: typeof TeluguRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/virtuallabs': {
+      id: '/virtuallabs'
+      path: '/virtuallabs'
+      fullPath: '/virtuallabs'
+      preLoaderRoute: typeof VirtuallabsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -351,6 +371,7 @@ const rootRouteChildren: RootRouteChildren = {
   SpellingRoute: SpellingRoute,
   TablesRoute: TablesRoute,
   TeluguRoute: TeluguRoute,
+  VirtuallabsRoute: VirtuallabsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

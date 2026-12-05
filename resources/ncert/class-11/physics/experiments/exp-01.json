@@ -1,0 +1,146 @@
+{
+  "experiment_number": 1,
+  "experiment_code": "E1",
+  "slug": "vernier-callipers",
+  "title": "Use of Vernier Callipers to Measure Diameter, Dimensions, Density, Internal Diameter, Depth and Volume",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm102.pdf",
+    "pdf_pages": [
+      1,
+      10
+    ],
+    "manual_pages": [
+      23,
+      32
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "Use of Vernier Callipers to\n(i) measure diameter of a small spherical/cylindrical body,\n(ii) measure the dimensions of a given regular body of known mass\nand hence to determine its density; and\n(iii) measure the internal diameter and depth of a given cylindrical object\nlike beaker/glass/calorimeter and hence to calculate its volume."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "Vernier Callipers, Spherical body, such as a pendulum bob or a glass\nmarble, rectangular block of known mass and cylindrical object like\na beaker/glass/calorimeter"
+    },
+    "apparatus_description": {
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "text": "1. A Vernier Calliper has two scales–one main scale and a Vernier\nscale, which slides along the main scale. The main scale and Vernier\nscale are divided into small divisions though of different\nmagnitudes.\nThe main scale is graduated in cm and mm. It has two fixed jaws,  A\nand C, projected at right angles to the scale. The sliding Vernier scale\nhas jaws (B, D) projecting at right angles to it and also the main scale\nand a metallic strip (N). The zero of\nmain scale and Vernier scale coincide\nwhen the jaws are made to touch each\nother. The jaws and metallic strip are\ndesigned to measure the distance/\ndiameter of objects. Knob P is used to\nslide the vernier scale on the main\nscale. Screw S is used to fix the vernier\nscale at a desired position.\n2. The least count of a common scale\nis 1mm. It is difficult to further\nsubdivide it to improve the least\ncount of the scale. A vernier scale\nenables this to be achieved.\nFig. E 1.1 Vernier Calliper"
+    },
+    "principle": {
+      "pdf_pages": [
+        2
+      ],
+      "text": "The difference in the magnitude of one main scale division (M.S.D.)\nand one vernier scale division (V.S.D.) is called the least count of the\ninstrument, as it is the smallest distance that can be measured using\nthe instrument.\nn V.S.D. = (n – 1) M.S.D."
+    },
+    "theory": null,
+    "formulae_in_manual": {
+      "pdf_pages": [
+        2
+      ],
+      "text": "(a)\nLeast count of vernier callipers\nthe magnitude of the smallest division on the main scale\nthe total number of small divisions on the vernier scale\n=\n(b)\nDensity of a rectangular body =\nmass\nm\nm\nvolume\nV\nl.b.h\n=\n=\nwhere m is\nits mass, l its length, b its breadth and h the height.\n(c)\nThe volume of a cylindrical (hollow) object V = πr2h' = π\n′2\nD\n.h'\nwhere h' is its internal depth, D' is its internal diameter and r is\nits internal radius."
+    },
+    "formulae_reference_summary": [
+      "Least Count (LC) = 1 MSD - 1 VSD",
+      "Total Reading = MSR + (VSR * LC)",
+      "Corrected Reading = Observed Reading - Zero Error",
+      "Volume of Sphere V = (4/3) * pi * r^3 = (1/6) * pi * D^3",
+      "Density rho = m / (l * b * h)",
+      "Internal Volume of Cylinder V = pi * (D_i / 2)^2 * d"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        2,
+        3,
+        4
+      ],
+      "text": "(a) Measuring the diameter  of a small spherical or cylindrical\nbody.\n1. Keep the jaws of Vernier Callipers closed. Observe the zero mark of\nthe main scale. It must perfectly coincide with that of the vernier\nscale. If this is not so, account for the zero error for all observations to\nbe made while using the instrument as explained on pages 26-27.\n2. Look for the division on the vernier scale that coincides with a\ndivision of main scale. Use a magnifying glass, if available and\nnote the number of division on the Vernier scale that coincides\nwith the one on the main scale. Position your eye directly over the\ndivision mark so as to avoid any parallax error.\n3. Gently loosen the screw to release the movable jaw. Slide it enough\nto hold the sphere/cylindrical body gently (without any undue\npressure) in between the lower jaws AB. The jaws should be perfectly\nperpendicular to the diameter of the body. Now, gently tighten the\nscrew so as to clamp the instrument in this position to the body.\n4. Carefully note the position of the zero mark of the vernier scale\nagainst the main scale. Usually, it will not perfectly coincide with\nUNIT NAME\nany of the small divisions on the main scale. Record the main scale\ndivision just to the left of the zero mark of the vernier scale.\n5. Start looking for exact coincidence of a vernier scale division with\nthat of a main scale division in the vernier window from left end\n(zero) to the right. Note its number (say) N, carefully.\n6. Multiply 'N' by least count of the instrument and add the product\nto the main scale reading noted in step 4. Ensure that the product\nis converted into proper units (usually cm) for addition to be valid.\n7. Repeat steps 3-6 to obtain the diameter of the body at different\npositions on its curved surface. Take three sets of reading in\neach case.\n8. Record the observations in the tabular form [Table E 1.1(a)] with\nproper units. Apply zero correction, if need be.\n9. Find the arithmetic mean of the corrected readings of the diameter\nof the body. Express the results in suitable units with appropriate\nnumber of significant figures.\n(b) Measuring the dimensions of a regular rectangular body to\ndetermine its density.\n1. Measure the length of the rectangular block (if beyond the limits\nof the extended jaws of Vernier Callipers) using a suitable ruler.\nOtherwise repeat steps 3-6 described in (a) after holding the block\nlengthwise between the jaws of the Vernier Callipers.\n2. Repeat steps 3-6 stated in (a) to determine the other dimensions\n(breadth b  and height h) by holding the rectangular block in proper\npositions.\n3. Record the observations for length, breadth and height of the\nrectangular block in tabular form [Table E 1.1 (b)] with proper\nunits and significant figures. Apply zero corrections wherever\nnecessary.\n4. Find out the arithmetic mean of readings taken for length, breadth\nand height separately.\n[c] Measuring the internal diameter and depth of the given beaker\n(or similar cylindrical object) to find its internal volume.\n1.\nAdjust the upper jaws CD of the Vernier Callipers so as to touch\nthe wall of the beaker from inside without exerting undue pressure\non it. Tighten the screw gently to keep the Vernier Callipers in this\nposition.\n2.\nRepeat the steps 3-6 as in (a) to obtain the value of internal diameter\nof the beaker/calorimeter. Do this for two different (angular)\npositions of the beaker.\n3.\nKeep the edge of the main scale of Vernier Callipers, to determine\nthe depth of the beaker, on its peripheral edge. This should be\ndone in such a way that the tip of the strip is able to go freely\ninside the beaker along its depth.\n4.\nKeep sliding the moving jaw of the Vernier Callipers until the strip\njust touches the bottom of the beaker. Take care that it does so\nwhile being perfectly perpendicular to the bottom surface. Now\ntighten the screw of the Vernier Callipers.\n5.\nRepeat steps 4 to 6 of part (a) of the experiment to obtain depth of\nthe given beaker. Take the readings for depth at different positions\nof the breaker.\n6.\nRecord the observations in tabular form [Table E 1.1 (c)] with\nproper units and significant figures. Apply zero corrections, if\nrequired.\n7.\nFind out the mean of the corrected readings of the internal diameter\nand  depth of the given beaker. Express the result in suitable units\nand proper significant figures."
+    },
+    "observations": {
+      "pdf_pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "(i)\nLeast count of Vernier Callipers (Vernier Constant)\n1 main scale division (MSD) = 1 mm = 0.1 cm\nNumber of vernier scale divisions, N = 10\n10 vernier scale divisions = 9 main scale divisions\n1 vernier scale division = 0.9 main scale division\nVernier constant = 1 main scale division – 1 vernier scale division\n= (1– 0.9) main scale divisions\n= 0.1 main scale division\nVernier constant (VC)\n= 0.1 mm = 0.01 cm\nAlternatively,\n1MSD\nVernier constant =\nN\n1 mm\n=\nVernier constant (VC) = 0.1 mm = 0.01 cm\n(ii) Zero error and its correction\nWhen the jaws A and B touch each other, the zero of the Vernier\nshould coincide with the zero of the main scale. If it is not so, the\ninstrument is said to possess zero error (e). Zero error may be\nUNIT NAME\npositive or negative, depending upon whether the zero of vernier\nscale lies to the right or to the left of the zero of the main scale. This\nis shown by the Fig. E1.2 (ii) and (iii). In this situation, a correction\nis required to the observed readings.\n(iii) Positive zero error\nFig E 1.2 (ii) shows an example of positive zero error. From the\nfigure, one can see that when both jaws are touching each other,\nzero of the vernier scale is shifted to the right of zero of the main\nscale (This might have happened due to manufacturing defect or\ndue to rough handling). This situation makes it obvious that while\ntaking measurements, the reading taken will be more than the\nactual reading. Hence, a correction needs to be applied which is\nproportional to the right shift of zero of vernier scale.\nIn ideal case, zero of vernier scale should coincide with zero of\nmain scale. But in Fig. E 1.2 (ii), 5th vernier division is coinciding\nwith a main scale reading.\n∴ Zero Error = + 5 × Least Count = + 0.05 cm\nHence, the zero error is positive in this case. For any measurements\ndone, the zero error (+ 0.05 cm in this example) should be\n‘subtracted’ from the observed reading.\n∴ True Reading = Observed reading – (+ Zero error)\n(iv) Negative zero error\nFig. E 1.2 (iii) shows an example of negative zero error. From this\nfigure, one can see that when both the jaws are touching each\nother, zero of the vernier scale is shifted to the left of zero of the\nmain scale. This situation makes it obvious that while taking\nmeasurements, the reading taken will be less than the actual\nreading. Hence, a correction needs to be applied which is\nproportional to the left shift of zero of vernier scale.\nIn Fig. E 1.2 (iii), 5th vernier scale division is coinciding with a\nmain scale reading.\n∴ Zero Error = – 5 × Least Count\n= – 0.05 cm\nFig. E 1.2:\nZero error (i) no zero error (ii) positive zero error\n(iii) negative zero error\nNote that the zero error in this case is considered to be negative.\nFor any measurements done, the negative zero error, ( –0.05 cm in\nthis example) is also substracted ‘from the observed reading’,\nthough it gets added to the observed value.\n∴ True Reading = Observed Reading – (– Zero error)\nTable E 1.1 (a): Measuring the diameter of a small spherical/\ncylindrical body\nZero error, e = ± ... cm\nMean observed diameter = ... cm\nCorrected diameter = Mean observed diameter – Zero Error\nTable E 1.1 (b) : Measuring dimensions of a given regular body\n(rectangular block)\nS.\nNo.\nMain Scale\nreading, M\n(cm/mm)\nNumber of\ncoinciding\nvernier\ndivision, N\nVernier scale reading,\nV = N × VC (cm/mm)\nMeasured\ndimension\nM + V (cm/mm)\nDimension\nLength (l)\nBreadth (b)\nHeight (h)\nS.\nNo.\nMain Scale\nreading, M\n(cm/mm)\nNumber of\ncoinciding\nvernier\ndivision, N\nVernier scale\nreading, V = N × VC\n(cm/mm)\nMeasured\ndiameter, M + V\n(cm/mm)\nZero error = ± ... mm/cm\nMean observed length  = ... cm, Mean observed breadth = ... cm\nMean observed height = ... cm\nCorrected length = ... cm;\nCorrected breath = ... cm;\nCorrected height = ...cm\nUNIT NAME\nTable E 1.1 (c) : Measuring internal diameter and depth of a\ngiven beaker/ calorimeter/ cylindrical glass\nMean diameter = ... cm\nMean depth= ... cm\nCorrected diameter = ... cm\nCorrected depth = ... cm"
+    },
+    "calculations": {
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "text": "(a) Measurement of diameter of the sphere/ cylindrical body\nMean measured diameter,\no\nD\nD\n...\nD\nD\n+\n+\n+\n=\ncm\nDo = ... cm = ... × 10–2 m\nCorrected diameter of the given body, D = Do – ( ± e ) = ... × 10–2 m\n(b) Measurement of length, breadth and height of the rectangular\nblock\nMean measured length,\no\nl\nl\nl\nl\n+\n+\n=\ncm\nlo = ... cm = ... × 10–2 m\nCorrected length of the block, l = lo – ( ± e ) = ... cm\nMean observed breadth,\no\nb\nb\nb\nb\n+\n+\n=\nMean measured breadth of the block, b0 = ... cm = ... × 10–2 m\nCorrected breadth of the block,\nb = bO – ( ± e ) cm = ... × 10–2 m\nS.\nNo.\nMain Scale\nreading, M\n(cm/mm)\nNumber of\ncoinciding\nvernier\ndivision, N\nVernier scale reading,\nV = N × VC (cm/mm)\nMeasured\ndiameter/depth,\nM + V (cm/mm)\nDimension\nInternal\ndiameter\n(D′)\nDepth (h′)\nMean measured height of block\no\nh\nh\nh\nh\n+\n+\n=\nCorrected height of block h = ho – ( ± e ) = ... cm\nVolume of the rectangular block,\nV = lbh =  ... cm3 =  ...  × 10–6 m3\nDensity ρ of the block,\nm\n=\n=...\nV\nρ\n–3\nkg m\n(c) Measurement of internal diameter of the beaker/glass\nMean measured internal diameter,\no\nD\nD\nD\nD\n+\n+\n=\nDo = ... cm = ... × 10–2 m\nCorrected internal diameter,\nD = Do – ( ± e ) = ... cm = ... × 10–2 m\nMean measured depth of the beaker,\no\nh\nh\nh\nh\n+\n+\n=\n= ... cm = ... × 10–2 m\nCorrected measured depth of the beaker\nh = ho – ( ± e ) ... cm = ... × 10–2 m\nInternal volume of the beaker\nπ\nV\n–6\nD h\n=\n=...×10\nm"
+    },
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "text": "(a) Diameter of the spherical/ cylindrical body,\nD = ... × 10–2m\n(b) Density of the given rectangular block,\nρ = ... kg m–3\n(c) Internal volume of the given beaker\nV'= ... m3\nUNIT NAME"
+    },
+    "precautions": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "1.\nIf the vernier scale is not sliding smoothly over the main scale,\napply machine oil/grease.\n2.\nScrew the vernier tightly without exerting undue pressure to avoid\nany damage to the threads of the screw.\n3.\nKeep the eye directly over the division mark to avoid any error\ndue to parallax.\n4.\nNote down each observation with correct significant figures\nand units."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "Any measurement made using Vernier Callipers is likely to be\nincorrect if-\n(i) the zero error in the instrument placed is not accounted for; and\n(ii) the Vernier Callipers is not in a proper position with respect to the\nbody, avoiding gaps or undue pressure  or both."
+    },
+    "discussion": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "1.\nA Vernier Callipers is necessary and suitable only for certain\ntypes of measurement where the required dimension of the object\nis freely accessible. It cannot be used in many situations. e.g.\nsuppose a hole of diameter 'd' is to be drilled into a metal block.\nIf the diameter d is small - say 2 mm, neither the diameter nor\nthe depth of the hole can be measured with a Vernier Callipers.\n2.\nIt is also important to realise that use of Vernier Callipers for\nmeasuring length/width/thickness etc. is essential only when\nthe desired degree of precision in the result (say determination\nof the volume of a wire) is high. It is meaningless to use it where\nprecision in measurement is not going to affect the result much.\nFor example, in a simple pendulum experiment, to measure\nthe diameter of the bob, since  L >> d."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "1.\nOne can undertake an exercise to know the level of skills developed\nin making measurements using Vernier Callipers. Objects, such\nas bangles/kangan, marbles whose dimensions can be measured\nindirectly using a thread can be used to judge the skill acquired\nthrough comparison of results obtained using both the methods.\n2.\nHow does a vernier decrease the least count of a scale."
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        10
+      ],
+      "text": "1.\nDetermine the density of glass/metal of a (given) cylindrical vessel.\n2.\nMeasure thickness of doors and boards.\n3.\nMeasure outer diameter of a water pipe.\nADDITIONAL EXERCISE\n1.\nIn the vernier scale normally used in a Fortin's barometer, 20 VSD\ncoincide with 19 MSD (each division of length 1 mm). Find the least\ncount of the vernier.\n2.\nIn vernier scale (angular) normally provided in spectrometers/sextant,\n60 VSD coincide with 59 MSD (each division of angle 1°). Find the least\ncount of the vernier.\n3.\nHow would the precision of the measurement by Vernier Callipers be\naffected by increasing the number of divisions on its vernier scale?\n4.\nHow can you find the value of π using a given cylinder and a pair of\nVernier Callipers?\n[Hint : Using the Vernier Callipers, - Measure the diameter D and find\nthe circumference of the cylinder using a thread. Ratio of circumference\nto the diameter (D) gives π.]\n5.\nHow can you find the thickness of the sheet used for making of a steel\ntumbler using Vernier Callipers?\n[Hint: Measure the internal diameter (Di) and external diameter (Do) of\nthe tumbler. Then, thickness of the sheet Dt = (Do – Di)/2.]"
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "apparatus_description",
+    "calculations",
+    "discussion",
+    "formulae_section",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_precision_instrument",
+    "requires_graph": false,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 1"
+  }
+}

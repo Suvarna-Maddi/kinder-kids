@@ -1,0 +1,38 @@
+{
+  "board": "NCERT",
+  "class": "12",
+  "subject": "Physics",
+  "total_experiments": 18,
+  "access_policy": "private_reference_only_not_for_public_static_serving",
+  "source_documents": [
+    { "filename": "Experiments 1_2.pmd.pdf", "pdf_pages": 13, "experiments": [1, 2] },
+    { "filename": "Experiments_3.pmd.pdf", "pdf_pages": 6, "experiments": [3] },
+    { "filename": "Experiments_4.pmd.pdf", "pdf_pages": 7, "experiments": [4] },
+    { "filename": "Experiments_5.pmd.pdf", "pdf_pages": 4, "experiments": [5] },
+    { "filename": "E-6-7.pmd.pdf", "pdf_pages": 12, "experiments": [6, 7] },
+    { "filename": "E-8-9.pmd.pdf", "pdf_pages": 12, "experiments": [8, 9] },
+    { "filename": "E-10.pmd.pdf", "pdf_pages": 9, "experiments": [10] },
+    { "filename": "Experiments 11-13.pmd.pdf", "pdf_pages": 19, "experiments": [11, 12, 13] },
+    { "filename": "Experiments 14-18.pmd.pdf", "pdf_pages": 34, "experiments": [14, 15, 16, 17, 18] }
+  ],
+  "experiments": [
+    { "number": 1, "code": "E1", "id": "phy-12-ohms-law-resistivity", "source_pdf": "Experiments 1_2.pmd.pdf", "pdf_pages": [1, 5], "manual_pages": [23, 27], "requires_graph": true, "title": "Resistance Per Unit Length of a Given Wire by Plotting Potential Difference vs Current (Ohm's Law)" },
+    { "number": 2, "code": "E2", "id": "phy-12-metre-bridge-resistivity", "source_pdf": "Experiments 1_2.pmd.pdf", "pdf_pages": [6, 13], "manual_pages": [28, 35], "requires_graph": false, "title": "Resistance and Resistivity of a Given Wire Using a Metre Bridge" },
+    { "number": 3, "code": "E3", "id": "phy-12-metre-bridge-combination", "source_pdf": "Experiments_3.pmd.pdf", "pdf_pages": [1, 6], "manual_pages": [36, 41], "requires_graph": false, "title": "Verification of Laws of Combination of Resistances (Series and Parallel) Using a Metre Bridge" },
+    { "number": 4, "code": "E4", "id": "phy-12-potentiometer-emf", "source_pdf": "Experiments_4.pmd.pdf", "pdf_pages": [1, 7], "manual_pages": [42, 48], "requires_graph": false, "title": "Comparison of EMF of Two Given Primary Cells (Daniell and Leclanché) Using a Potentiometer" },
+    { "number": 5, "code": "E5", "id": "phy-12-potentiometer-internal-r", "source_pdf": "Experiments_5.pmd.pdf", "pdf_pages": [1, 4], "manual_pages": [49, 52], "requires_graph": false, "title": "Determination of Internal Resistance of a Given Primary Cell Using a Potentiometer" },
+    { "number": 6, "code": "E6", "id": "phy-12-galvanometer-half-deflection", "source_pdf": "E-6-7.pmd.pdf", "pdf_pages": [1, 6], "manual_pages": [53, 58], "requires_graph": false, "title": "Determination of Resistance of a Galvanometer by Half-Deflection Method and Its Figure of Merit" },
+    { "number": 7, "code": "E7", "id": "phy-12-galvanometer-conversion", "source_pdf": "E-6-7.pmd.pdf", "pdf_pages": [7, 12], "manual_pages": [59, 64], "requires_graph": false, "title": "Conversion of a Galvanometer into (i) an Ammeter (0–30 mA) and (ii) a Voltmeter (0–3 V)" },
+    { "number": 8, "code": "E8", "id": "phy-12-ac-sonometer", "source_pdf": "E-8-9.pmd.pdf", "pdf_pages": [1, 4], "manual_pages": [65, 68], "requires_graph": false, "title": "Determination of Frequency of Alternating Current Using a Sonometer and an Electromagnet" },
+    { "number": 9, "code": "E9", "id": "phy-12-concave-mirror-uv", "source_pdf": "E-8-9.pmd.pdf", "pdf_pages": [5, 12], "manual_pages": [69, 76], "requires_graph": true, "title": "Value of v for Different Values of u for a Concave Mirror and Determination of Focal Length" },
+    { "number": 10, "code": "E10", "id": "phy-12-convex-lens-uv", "source_pdf": "E-10.pmd.pdf", "pdf_pages": [1, 9], "manual_pages": [77, 85], "requires_graph": true, "title": "Focal Length of a Convex Lens by Plotting u–v and 1/u–1/v Graphs" },
+    { "number": 11, "code": "E11", "id": "phy-12-convex-mirror-focal", "source_pdf": "Experiments 11-13.pmd.pdf", "pdf_pages": [1, 6], "manual_pages": [86, 91], "requires_graph": false, "title": "Determination of Focal Length of a Convex Mirror Using a Convex Lens" },
+    { "number": 12, "code": "E12", "id": "phy-12-concave-lens-focal", "source_pdf": "Experiments 11-13.pmd.pdf", "pdf_pages": [7, 13], "manual_pages": [92, 98], "requires_graph": false, "title": "Determination of Focal Length of a Concave Lens With the Help of a Convex Lens" },
+    { "number": 13, "code": "E13", "id": "phy-12-glass-prism-deviation", "source_pdf": "Experiments 11-13.pmd.pdf", "pdf_pages": [14, 19], "manual_pages": [99, 104], "requires_graph": true, "title": "Angle of Minimum Deviation for a Glass Prism by Plotting i–δ Graph and Refractive Index" },
+    { "number": 14, "code": "E14", "id": "phy-12-glass-slab-microscope", "source_pdf": "Experiments 14-18.pmd.pdf", "pdf_pages": [1, 5], "manual_pages": [105, 109], "requires_graph": false, "title": "Determination of Refractive Index of a Glass Slab Using a Travelling Microscope" },
+    { "number": 15, "code": "E15", "id": "phy-12-liquid-refractive-index", "source_pdf": "Experiments 14-18.pmd.pdf", "pdf_pages": [6, 15], "manual_pages": [110, 119], "requires_graph": false, "title": "Refractive Index of a Liquid (Water) Using (i) Concave Mirror and (ii) Convex Lens and Plane Mirror" },
+    { "number": 16, "code": "E16", "id": "phy-12-pn-junction-diode", "source_pdf": "Experiments 14-18.pmd.pdf", "pdf_pages": [16, 20], "manual_pages": [120, 124], "requires_graph": true, "title": "I–V Characteristic Curves of a p-n Junction Diode in Forward Bias and Reverse Bias" },
+    { "number": 17, "code": "E17", "id": "phy-12-zener-diode", "source_pdf": "Experiments 14-18.pmd.pdf", "pdf_pages": [21, 25], "manual_pages": [125, 129], "requires_graph": true, "title": "Characteristic Curve of a Zener Diode and Determination of Reverse Breakdown Voltage" },
+    { "number": 18, "code": "E18", "id": "phy-12-npn-transistor", "source_pdf": "Experiments 14-18.pmd.pdf", "pdf_pages": [26, 34], "manual_pages": [130, 138], "requires_graph": true, "title": "Characteristics of a Common-Emitter n-p-n Transistor and Current & Voltage Gains" }
+  ]
+}

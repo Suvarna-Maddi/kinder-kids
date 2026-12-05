@@ -1,0 +1,126 @@
+{
+  "experiment_number": 13,
+  "experiment_code": "E13",
+  "slug": "viscosity-terminal-velocity-stokes-law",
+  "title": "Determination of Coefficient of Viscosity of a Liquid by Measuring Terminal Velocity of a Spherical Body",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm106.pdf",
+    "pdf_pages": [
+      11,
+      15
+    ],
+    "manual_pages": [
+      99,
+      103
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        11
+      ],
+      "text": "To determine the coefficient of viscosity of a given  liquid by measuring\nthe terminal velocity of a spherical body."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        11
+      ],
+      "text": "A wide bore tube of transparent glass/acrylic (approximately 1.25 m\nlong and 4 cm diameter), a short inlet tube of about 10 cm length and\n1 cm diameter (or a funnel with an opening of 1 cm), steel balls of known\ndiameters between 1.0 mm to 3 mm, transparent viscous liquid (castor\noil/glycerine), laboratory stand, forceps, rubber bands, two rubber\nstoppers (one with a hole), a thermometer (0-50 °C), and metre scale."
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "text": "When a spherical body of radius r and density σ  falls freely through\na viscous liquid of density ρ  and viscosity η, with terminal velocity v,\nthen the sum of the upward buoyant force and viscous drag, force F,\nis balanced by the downward weight of the ball (Fig. E13.1).\n= Buoyant force on the ball + viscous force\nr\ng\nr\ng\nrv\nσ\nρ\nη\nπ\n=\nπ\n+\nπ\nor\n(\n)\n(\n)\nr\ng\nr\ng\nr\nq\nσ\nρ\nσ\nρ\nυ\nη\nη\nπ\n−\n−\n=\n=\nπ\nwhere v is the terminal velocity, the constant\nvelocity acquired by a body while moving\nthrough viscous fluid under application of\nconstant force.\nThe terminal velocity depends directly on the\nsquare of the size (diameter) of the spherical\nball. Therefore, if several spherical balls of\ndifferent radii are made to fall freely through\nthe viscous liquid then a plot of v vs r2 would\nbe a straight line as illustrated in Fig. E 13.2.\nFig.E 13.1: Forces acting on a\nspherical body falling\nthrough a viscous\nliquid with terminal\nvelocity\nThe shape of this line will give an average value of υ\nr\nwhich may be\nused to find the coefficient of viscosity η of the given liquid. Thus\n(\n)\n(\n)\n(\n)\n9 slope of line\ng\nr\ng\n. v\nσ\nρ\nη\nσ\nρ\n−\n=\n−\n=\n=  ... Nsm–2   (poise)\nThe relation given by Eq. (E 13.3) holds good if\nthe liquid through which the spherical body falls\nfreely is in a cylindrical vessel of radius R >> r\nand the height of the cylinder is sufficient enough\nto let the ball attain terminal velocity. At the same\ntime the ball should not come in contact with\nthe walls of the vessel."
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Stokes' Law: F_v = 6 * pi * eta * r * v",
+      "Terminal Velocity v = (2 / 9) * (r^2 * (rho - sigma) * g) / eta",
+      "Coefficient of Viscosity eta = (2 / 9) * ((rho - sigma) * g) * (r^2 / v)"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "text": "1. Find the least count of the stop-watch.\n2. Note the room temperature, using a thermometer.\n3. Take a wide bore tube of transparent glass/acrylic (of diameter\nabout 4 cm and of length approximately1.25 m). Fit a rubber\nstopper at one end of the wide tube and ensure that it is airtight.\nFill it with the given transparent viscous liquid (say glycerine).\nFix the tube vertically in the clamp stand as shown in Fig. E\n13.3. Ensure that there is no air bubble inside the viscous liquid\nin the wide bore tube.\n4. Put three rubber bands A, B, and C around the wide bore tube\ndividing it into four portions (Fig. E 13.3), such that AB = BC,\neach about 30 cm. The rubber band A should be around 40 cm\nbelow the mouth of the wide bore tube (length sufficient to allow\nthe ball to attain terminal velocity).\n5. Separate a set of clean and dry steel balls of different radii. The\nset should include four or five identical steel balls of same known\nradii (r1). Rinse these balls thoroughly with the experimental\nviscous liquid (glycerine) in a petridish or a watch glass. Otherwise\nFig.E 13.2: Graph between terminal velocity v, and\nsquare of radius of ball, r2\n(E 13.3)\nUNIT NAME\nthese balls may develop air bubble(s) on\ntheir surfaces as they enter the liquid\ncolumn.\n6. Fix a short inlet tube vertically at the\nopen end of the wide tube through a\nrubber stopper fixed to it. Alternately one\ncan also use a glass funnel instead of an\ninlet tube as shown in Fig. E 13.3. With\nthe help of forceps hold one of the balls\nof radius r1 near the top of tube. Allow\nthe ball to fall freely. The ball, after\npassing through the inlet tube, will fall\nalong the axis of the liquid column.\n7. Take two stop watches and start both of\nthem simultaneously as the spherical\nball passes through the rubber band A.\nStop one the watches as the ball passes\nthrough the band B. Allow the second\nstop-watch to continue and stop it when\nthe ball crosses the band C.\n8. Note the times t1 and t2 as indicated by\nthe two stop watches, t1 is then the time\ntaken by the falling ball to travel from A\nto B and t2 is the time taken by it in falling from A to C. If terminal\nvelocity had been attained before the ball crosses A, then t2 = 2 t1.\nIf it is not so, repeat the experiment with steel ball of same radii\nafter adjusting the positions of rubber bands.\n9. Repeat the experiment for other balls of different diameters.\n10. Obtain terminal velocity for each ball.\n11. Plot a graph between terminal velocity, v and square of the radius\nof spherical ball, r2. It should be a straight line. Find the slope of\nthe  line and hence determine the coefficient of viscosity of the\nliquid using the relation given by Eq. (E 13.3)."
+    },
+    "observations": {
+      "pdf_pages": [
+        13,
+        14
+      ],
+      "text": "1. Temperature of experimental liquid (glycerine) θ  = ...°C.\n2. Density of material of steel balls σ = ... kg m-3\n3. Density of the viscous liquid used in the tube = ... kgm–3\n4. Density of experimental viscous liquid ρ = ... kg m-3\nFig.E 13.3: Steel ball falling along the\naxis of the tube filled with\na viscous liquid.\n5. Internal diameter of the wide bore tube =... cm = ... m\n6. Length of wide bore tube = ... cm = ... m\n7. Distance between A and B = ... cm = ... m\n8. Distance between B and C = ... cm = ... m\nAverage distance h between two consecutive rubber bands\n= ... cm = ... m\n9. Acceleration due to gravity at the place of experiment, = ... gms–2\n10.Least count of stop-watch = ... s\nTable E 13.1: Measurement of time of fall of steel balls"
+    },
+    "calculations": null,
+    "graph_requirements": {
+      "pdf_pages": [
+        14
+      ],
+      "text": "Plot a graph between r2 and v taking r2 along x-axis and v along\ny-axis. This graph will be similar to that shown in Fig. E 13.2.\nSlope of line\nRT\nST\nv\nr\n=\nSo\n(\n)\n(\n)\n9 slope of line\nr\ng\nσ\nρ\nη\n−\n=\nError\nslope\nslope\nr\nr\nη\nη\n∆\n∆\n∆\n=\n+\nStandard value of η = ... Nsm–2\n% error in η = ... %"
+    },
+    "result": {
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "text": "The coefficient of viscosity of the given viscous liquid at temperature\nθ  °C = ... ± ... Nsm–2\nS.\nNo.\nDiameter\nand radio of\nspherical\nballs\nTime taken for covering distance\nh = ... cm between rubber bands\nSquare of\nthe\nradius of\nthe balls\nr 2\n(m2)\nTerminal\nVelocity\nh\nv\nt\n=\n(m–1)\nd\nr =d/2\n(cm)\n(m)\nA and B\nt1\nA and C\nt2\nB and C\nt3=  t2– t1\nMean time\nt\nt\nt\n+\n=\n(s)\n(s)\n(s)\n(s)\nUNIT NAME"
+    },
+    "precautions": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1. In order to minimise the effects, although small, on the value of\nterminal velocity (more precisely on the value of viscous drag, force\nF), the radius of the wide bore tube containing the experimental\nviscous liquid should be much larger than the radius of the falling\nspherical balls.\n2. The steel balls should fall without touching the sides of the tube.\n3. The ball should be dropped gently in the tube containing viscous/\nliquid."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1. In order to minimise the effects, although small, on the value of\nterminal velocity (more precisely on the value of viscous drag, force\nF), the radius of the wide bore tube containing the experimental\nviscous liquid should be much larger than the radius of the falling\nspherical balls.\n2. The steel balls should fall without touching the sides of the tube.\n3. The ball should be dropped gently in the tube containing viscous/\nliquid."
+    },
+    "discussion": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1.\nEnsure that the ball is spherical. Otherwise formula used for\nterminal velocity will not be valid.\n2.\nMotion of falling ball must be translational.\n3.\nDiameter of the wide bore tube should be much larger than that\nof the spherical ball."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1.\nDo all the raindrops strike the ground with the same velocity\nirrespective of their size?\n2.\nIs Stokes’ law applicable to body of shapes other than spherical?\n3.\nWhat is the effect of temperature on coefficient of viscosity of\na liquid?"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1.\nValue of η can be calculated for steel balls of different radii\nand compared with that obtained from the experiment.\n2.\nTo find viscosity of mustard oil [Hint: Set up the apparatus\nand use mustard oil instead of glycerine in the wide bore\ntube].\n3.\nTo check purity of milk [Hint: Use mustard oil in  the tall\ntube. Take an eye dropper, fill milk in it. Drop one drop of\nmilk  in the oil at the top of the wide bore tube and find its\nterminal velocity. Use the knowledge of coefficient of viscosity\nof mustard oil to calculate the density of milk].\n4.\nStudy the effect of viscosity of water on the time of rise of air\nbubble [Hint: Use the bubble maker used in an aquarium.\nPlace it in the wide bore tube. Find the terminal velocity of\nrising air bubble]."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "discussion",
+    "graph_requirements",
+    "observations",
+    "precautions_and_sources_of_error",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "3d_threejs",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 13"
+  }
+}

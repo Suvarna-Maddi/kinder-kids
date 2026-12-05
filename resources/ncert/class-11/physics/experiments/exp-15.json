@@ -1,0 +1,137 @@
+{
+  "experiment_number": 15,
+  "experiment_code": "E15",
+  "slug": "sonometer-frequency-length-tension",
+  "title": "Sonometer: Relation Between Frequency and Length (Constant Tension) and Length and Tension (Constant Frequency)",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm107.pdf",
+    "pdf_pages": [
+      6,
+      10
+    ],
+    "manual_pages": [
+      109,
+      113
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "(i)\nTo study the relation between frequency and length of a given\nwire under constant tension using a sonometer.\n(ii) To study the relation between the length of a given wire and tension\nfor constant frequency using a sonometer."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "Sonometer, six tuning forks\nof known frequencies, metre\nscale, rubber pad, paper\nrider, hanger with half-\nkilogram weights, wooden\nbridges.\nSONOMETER\nIt consists of a long\nsounding board or a hollow\nwooden box W with a peg G\nat one end and a pulley at\nthe other end as shown in Fig E 15.1. One end of a metal wire S is\nattached to the peg and the other end passes over the pulley P. A\nhanger H is suspended from the free end of the wire. By placing slotted\nweights on the hanger tension is applied to the wire. By placing two\nbridges A and B under the wire, the length of the vibrating wire can be\nfixed. Position of one of the bridges, say bridge A is kept fixed so that\nby  varying the position of other bridge, say bridge B, the vibrating\nlength can be altered."
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        6,
+        7
+      ],
+      "text": "The frequency n of the fundamental mode of vibration of a string is\ngiven by\nT\nn = l\nm\nwhere m = mass per unit length of the string\nl = length of the string between the wedges\nT = Tension in the string (including the weight of the\nhanger) = Mg\nM = mass suspended, including the mass of the hanger\n(a) For a given m and fixed T,\nn\nl\nα\nor\nn l = constant.\n(b) If frequency n is constant, for a given wire (m is\nconstant),\nT\nl\nis constant. That is l 2 ∝ T.\nFig. E 15.2: Variation of resonant length\nwith frequency of tuning  fork\n(i) Variation of frequency with length"
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Fundamental Frequency nu = (1 / (2 * l)) * sqrt(T / m)",
+      "At constant T: nu * l = constant (graph of nu vs 1/l is a straight line)",
+      "At constant nu: l^2 / T = constant (graph of l^2 vs T is a straight line)"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "text": "1. Set up the sonometer on the table and clean the groove on the\npully to ensure that it has minimum friction. Stretch the wire by\nplacing a suitable load on the hanger.\n2. Set a tuning fork of frequency n1 into vibrations by striking it\nagainst the rubber pad and hold it near one of your ears. Pluck\nthe sonometer wire and compare the two sounds, one produced\nby the tuning fork and the other by the plucked wire. Make a note\nof difference between the two sounds.\n3. Adjust the vibrating length of the wire by sliding the bridge B till\nthe two sounds appear alike.\n4. For final adjustment, place a small paper rider R in\nthe middle of wire AB. Sound the tuning fork and\nplace its shank stem on the bridge A or on the\nsonometer box. Slowly adjust the position of bridge\nB till the paper rider is agitated violently, which\nindicates resonance.\nThe length of the wire between A and B is the resonant\nlength such that its frequency of vibration of the\nfundamental mode equals the frequency of the tuning\nfork. Measure this length with the help of a metre scale.\n5. Repeat the above procedures for other five tuning\nforks keeping the load on the hanger unchanged. Plot\na graph between n and l (Fig. E 15.2)\n6. After calculating frequency, n of each tuning fork, plot\na graph between n and 1/l where l is the resonating\nlength as shown in Fig. E 15.3.\nFig. E 15.3: Variation of 1/l with n\nUNIT NAME"
+    },
+    "observations": {
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "text": "Tension (constant) on the wire (weight suspended from the hanger\nincluding its own weight) T = ... N\nTable E 15.1: Variation of frequency with length\nFrequency of the tuning fork = ... Hz\nTable E 15.2: Variation of resonant length with tension\nFig. E 15.4: Graph between l2\nand T"
+    },
+    "calculations": {
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "text": "Calculate the product nl for each fork. and, calculate the reciprocals,\nl\nof the resonating lengths l. Plot\nl vs n, taking n along x axis and\nl\nalong y axis,  starting from zero on both axes. See whether a straight\nline can be drawn from the origin to lie evenly between the plotted points.\nCalculate the value of\nT\nl\nfor the tension applied in each case.\nAlternatively, plot a graph of l 2 vs T  taking l 2 along y-axis and T\nalong the x-axis."
+    },
+    "graph_requirements": {
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "text": "Calculate the product nl for each fork. and, calculate the reciprocals,\nl\nof the resonating lengths l. Plot\nl vs n, taking n along x axis and\nl\nalong y axis,  starting from zero on both axes. See whether a straight\nline can be drawn from the origin to lie evenly between the plotted points.\nCalculate the value of\nT\nl\nfor the tension applied in each case.\nAlternatively, plot a graph of l 2 vs T  taking l 2 along y-axis and T\nalong the x-axis."
+    },
+    "result": {
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "text": "Check if the product n l is found to be constant and the graph of 1\nl vs n\nis also a straight line. Therefore, for a given tension, the resonant length\nof a given stretched string varies as reciprocal of the frequency.\nIt is found that value of T/l 2 is constant within experimental error.\nThe graph of l 2 vs T is found to be a straight line. This shows that\nl 2 α T or\nl\nT\nα\n.\nThus, the resonating length varies as square root of tension for a\ngiven frequency of vibration of a stretched string."
+    },
+    "precautions": {
+      "pdf_pages": [
+        9,
+        10
+      ],
+      "text": "1. Pulley should be frictionless ideally. In practice friction at the pulley\nshould be minimised by applying grease or oil on it.\n2. Wire should be free from kinks and of uniform cross section,\nideally. If there are kinks, they should be removed by stretching\nas far as possible.\nTension applied T\n(including weight of\nthe hanger) (N)\nResonating length l\nof the wire\nT/l2 (N cm–2)\nl2 (cm2)\nUNIT NAME\n3. Bridges should be perpendicular to the wire, its height should  be\nadjustes so that a node is formed at the bridge.\n4. Tuning fork should be vibrated by striking its prongs against a\nsoft rubber pad.\n5. Load should be removed after the experiment."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        10
+      ],
+      "text": "1. Pulley may not be frictionless.\n2. Wire may not be rigid and of uniform cross section.\n3. Bridges may not be sharp."
+    },
+    "discussion": {
+      "pdf_pages": [
+        8,
+        9,
+        10
+      ],
+      "text": "1. Error may occur in measurement of length l. There is always an\nuncertainty in setting the bridge in the final adjustment.\n2. Some friction might be present at the pulley and hence the tension\nmay be less than that actually applied.\n3. The wire may not be of uniform cross section.\n(ii) Variation of resonant length with tension for constant\nfrequency\n1. Select a tuning fork of a certain frequency (say 256 Hz) and hang\na load of 1kg from the hanger. Find the resonant length as before.\nn1\nFrequency n of\ntuning fork (Hz)\nR e s o n a t i n g\nlength l (cm)\nnl (Hz cm)\nl\n–1\n1(cm\n)\nn2\nn3\nn4\nn5\nn6\n2. Increase the load on the hanger in steps of 0.5 kg and each\ntime find the resonating length with the same tuning fork.\nDo it for at least four loads.\n3. Record your observations.\n4. Plot graph between l 2 and T as shown in Fig. E 15.4.\n1. Error may occur in measurement of length l. There is always an\nuncertainty in setting the bridge in the final adjustment.\n2. Some friction might be present at the pulley and hence the tension\nmay be less than that actually applied.\n3. The wire may not be of uniform cross section.\n4. Care should be taken to hold the tuning fork by the shank only."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        10
+      ],
+      "text": "1. What is the principle of superposition of waves?\n2. What are stationary waves?\n3. Under what circumstances are stationary waves formed?\n4. Identify the nodes and antinodes in the string of your sonometer.\n5. What is the ratio of the first three harmonics produced in a stretched\nstring fixed at two ends?\n6. Keeping material of wire and tension fixed, how will the resonant\nlength change if the diameter of the wire is increased?"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        10
+      ],
+      "text": "1.\nTake wires of the same material but of three different diameters\nand find the value of l for each of these for a given frequency, n\nand tension, T.\n2.\nPlot a graph between the value of m and\n2l\nobtained, in 1 above,\nwith m along X axis.\n3.\nPluck the string of an stringed musical instrument like a sitar, voilin\nor guitar with different lengths of string for same tension or same\nlength of string with different tension. Observe how the frequency\nof the sound changes."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "calculations_and_graph",
+    "discussion",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "3d_threejs",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 15"
+  }
+}

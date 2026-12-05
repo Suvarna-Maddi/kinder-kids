@@ -38,19 +38,24 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
+function ErrorComponent({ error, reset }: { error: any; reset: () => void }) {
+  console.error("Route Error Caught:", error);
   const router = useRouter();
-  // Lovable error reporting removed
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
+      <div className="max-w-xl text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong. You can try again or head back home.
         </p>
+        {error && (
+          <div className="mt-4 p-4 bg-red-50 border border-red-200 text-red-800 text-xs text-left overflow-auto max-h-60 rounded-2xl font-mono shadow-xs">
+            <div className="font-bold text-red-900 mb-1">{error.message || String(error)}</div>
+            {error.stack && <pre className="text-[10px] text-red-700 whitespace-pre-wrap">{error.stack}</pre>}
+          </div>
+        )}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {

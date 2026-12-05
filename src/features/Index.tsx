@@ -84,6 +84,15 @@ const exploreCards = [
     bg: "from-pink-100 to-rose-100",
   },
   {
+    id: "virtuallabs",
+    title: "3D Virtual Science Labs",
+    desc: "Enter futuristic 3D labs! Mix chemicals, build circuits, and launch rockets.",
+    img: spaceImg,
+    link: "/virtuallabs",
+    btn: "Enter 3D Labs 🚀",
+    bg: "from-cyan-100 to-teal-100",
+  },
+  {
     id: "space",
     title: "Space Exploration",
     desc: "Travel through galaxies and discover our solar system.",
@@ -206,11 +215,11 @@ const Index = () => {
       {/* 2. STORY ABOUT KINDERKIDS */}
       <section
         id="about"
-        className="px-6 md:px-16 pb-20 -mt-24 md:-mt-64 max-w-[1400px] mx-auto relative z-20"
+        className="px-4 sm:px-6 md:px-12 lg:px-16 pb-16 sm:pb-20 -mt-8 md:-mt-28 lg:-mt-48 max-w-[1400px] mx-auto relative z-20"
       >
-        <div className="flex flex-col md:flex-row items-start gap-12">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
           {/* Left: Dragon Image */}
-          <div className="hidden md:block w-full md:w-1/2 p-4 mt-16 md:mt-64">
+          <div className="hidden md:block w-full md:w-1/2 p-4 mt-12 lg:mt-48">
             <img
               src={storyImg}
               alt="Dragon Story Educational Reading"
@@ -224,14 +233,14 @@ const Index = () => {
 
           {/* Right: Parchment Paper Style Card */}
           <div className="w-full md:w-1/2 relative flex items-center justify-center bg-[#FCF9EE]">
-            {/* The Parchment Background Image - Normal height now that text is short */}
+            {/* The Parchment Background Image */}
             <img
               src={parchmentImg}
               alt="Parchment Background for Text"
               width="700"
               height="950"
               loading="lazy"
-              className="w-full h-[550px] md:h-[950px] block object-fill mix-blend-multiply"
+              className="w-full h-[460px] sm:h-[540px] md:h-[680px] lg:h-[820px] block object-fill mix-blend-multiply"
             />
 
             {/* The Text Overlay Safe Area */}

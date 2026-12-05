@@ -36,8 +36,8 @@ interface RazorpayFailedResponse {
 export const initiatePayment = async (
   amount: number,
   userDetails: { id?: string; name?: string; email?: string; contact?: string },
-  onSuccess: (data: { success: boolean; paymentId: string; expiryDate: string }) => void,
-  onError: (error: Error | unknown) => void,
+  onSuccess: (data: { success: boolean; paymentId: string; expiryDate: string; order_id?: string }) => void,
+  onError: (error: any) => void,
 ) => {
   const isLoaded = await loadRazorpayScript();
   if (!isLoaded) {

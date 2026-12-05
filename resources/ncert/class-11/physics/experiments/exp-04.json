@@ -1,0 +1,127 @@
+{
+  "experiment_number": 4,
+  "experiment_code": "E4",
+  "slug": "beam-balance-mass",
+  "title": "Determination of Mass of Two Different Objects Using a Beam Balance",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm102.pdf",
+    "pdf_pages": [
+      26,
+      32
+    ],
+    "manual_pages": [
+      48,
+      54
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        26
+      ],
+      "text": "To determine mass of two different objects using a beam balance."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        26
+      ],
+      "text": "Physical balance, weight box with a set of milligram masses and\nforceps, spirit level and two objects whose masses are to be determined."
+    },
+    "apparatus_description": {
+      "pdf_pages": [
+        26,
+        27,
+        28
+      ],
+      "text": "A physical balance is a device that measures the weight (or gravitational\nmass) of an object by comparing it with a standard weight (or standard\ngravitational mass).\nThe most commonly used two-pan beam\nbalance is an application of a lever. It consists\nof a rigid uniform bar (beam), two pans\nsuspended from each end, and a pivotal point\nin the centre of the bar (Fig. E 4.1). At this pivotal\npoint, a support (called fulcrum) is set at right\nangles to the beam. This beam balance works\non the principle of moments.\nFor high precision measurements, a physical\nbalance (Fig. E 4.2) is often used in laboratories.\nLike a common beam balance, a physical\nbalance too consists of a pair of scale pans P1\nand P2, one at each end of a rigid beam B. The\npans P1 and P2 are suspended through stirrups\nS1 and S2 respectively, on inverted knife-edges\nE1 and E2, respectively, provided symmetrically\nnear the end of the beam B. The beam is also\nprovided with a hard material (like agate) knife-\nedge (E) fixed at the centre pointing downwards\nand is supported on a vertical pillar (V) fixed on a wooden baseboard\n(W). The baseboard is provided with three levelling screws W1, W2 and\nW3. In most balances, screws W1 and W2 are of adjustable heights and\nthrough these the baseboard W is levelled horizontally. The third screw\nW3, not visible in Fig. E 4.2, is not of adjustable height and is fixed in\nthe middle at the back of board W. When the balance is in use, the\nUNIT NAME\nknife-edge E rests on a\nplane horizontal plate\nfixed at the top of pillar\nV. Thus, the central\nedge E acts as a pivot\nor fulcrum for the beam\nB. When the balance is\nnot in use, the beam\nrests on the supports\nX1 and X2, These\nsupports, X1 and X2,\nare fixed to another\nhorizontal bar attached\nwith the central pillar V.\nAlso, the pans P1 and\nP2 rest on supports A1\nand A2, respectively,\nfixed on the wooden\nbaseboard. In some\nbalances, supports Al and A2 are not fixed and in that case the pans\nrest on board W, when the balance is not in use.\nAt the centre of beam B, a pointer P is also fixed at right angles to it. A\nknob K, connected by a horizontal rod to the vertical pillar V, is also\nattached from outside with the board W. With the help of this knob,\nthe vertical pillar V and supports A1 and A2 can be raised or lowered\nsimultaneously. Thus, at the 'ON' position of the knob K, the beam\nB also gets raised and is then suspended only by the knife-edge E\nand oscillates freely. Along with the beam, the pans P1 and P2 also\nbegin to swing up and down. This oscillatory motion of the beam\ncan be observed by the motion of the pointer P with reference to a\nscale (G) provided at the base of the pillar V. When the knob K is\nturned back to 'OFF' position, the beam rests on supports X1 and X2\nkeeping the knife-edge E and plate T slightly separated; and the\npans P1 and P2 rest on supports A1 and A2 respectively. In the 'OFF'\nposition of the knob K, the entire balance is said to be arrested.\nSuch an arresting arrangement protects the knife-edges from undue\nwear and tear and injury during transfer of masses (unknown and\nstandards) from the pan.\nOn turning the knob K slowly to its ‘ON’ position, when there are no\nmasses in the two pans, the oscillatory motion (or swing) of the\npointer P with reference to the scale G must be same on either side\nof the zero mark on G. And the pointer must stop its oscillatory\nmotion at the zero mark. It represents the vertical position of the\npointer P and horizontal position of the beam B. However, if the\nswing is not the same on either side of the zero mark, the two\nbalancing screws B1 and B2 at the two ends of the beam are adjusted.\nThe baseboard W is levelled horizontal1y to make the pillar V vertical.\nFig. E 4.2: A physical balance and a weight box\nThis setting is checked with the help of plumb line (R) suspended by\nthe side of pillar V. The appartus is placed in a glass case with two\ndoors.\nFor measuring the gravitational  mass of an object using a physical\nbalance, it is compared with a standard mass. A set of standard\nmasses (100 g, 50 g, 20 g, 10g, 5 g, 2 g, and 1 g) along with a pair of\nforceps is contained in a wooden box called Weight  Box. The masses\nare arranged in circular grooves as shown in Fig. E 4.2. A set of\nmilligram masses (500 mg, 200 mg, 100 mg, 50 mg, 20 mg 10 mg,\n5 mg, 2 mg, and 1 mg) is also kept separately in the weight box. A\nphysical balance is usually designed to measure masses of bodies\nup to 250 g."
+    },
+    "principle": {
+      "pdf_pages": [
+        28
+      ],
+      "text": "The working of a physical balance is based on the principle of\nmoments. In a balance, the two arms are of equal length and the two\npans are also of equal masses. When the pans are empty, the beam\nremains horizontal on raising the beam base by using the lower knob.\nWhen an object to be weighed is placed in the left pan, the beam\nturns in the anticlockwise direction. Equilibrium can be obtained\nby placing suitable known standard weights on the right hand pan.\nSince, the force arms are equal, the weight (i.e., forces) on the two\npans have to be equal.\nA physical balance compares forces. The forces are the weights (mass\n× acceleration due to gravity) of the objects placed in the two pans of\nthe physical balance. Since the weights are directly proportional to\nthe masses if weighed at the same place, therefore, a physical balance\nis used for the comparison of gravitational masses. Thus, if an object\nO having  gravitational mass m is placed in one pan of the physical\nbalance and a standard mass O′ of  known gravitational mass ms is\nput in the other pan to keep the beam the horizontal, then\nWeight of body O in one pan = Weight of body O′ in other pan\nOr,\nmg = msg\nwhere g is the acceleration due to gravity, which is constant. Thus,\nm = ms\nThat is,\nthe mass of object O in one pan = standard mass in the other pan"
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Principle of Moments (equal beam arms): m_object = m_standard"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "text": "1. Examine the physical balance and recognise all of its parts. Check\nthat every part is at its proper place.\nUNIT NAME\n2. Check that set of the weight, both in gram and milligram, in the\nweight box are complete.\n3. Ensure that the pans are clean and dry.\n4. Check the functioning of arresting mechanism of the beam B by\nmeans of the knob K.\n5. Level the wooden baseboard W of the physical balance\nhorizontally with the help of the levelling screws W1 and W2. In\nlevelled position, the lower tip of the plumb line R should be\nexactly above the fixed needle point N. Use a spirit level for this\npurpose.\n6. Close the shutters of the glass case provided for covering the\nbalance and slowly raise the beam B using the knob K.\n7. Observe the oscillatory motion of the pointer P with reference to\nthe small scale G fixed at the foot of the vertical pillar V. In case,\nthe pointer does not start swinging, give a small gentle jerk to\none of the pans. Fix your eye perpendicular to the scale to avoid\nparallax. Caution: Do not touch the pointer.\n8. See the position of the pointer P. Check that it either stops at the\ncentral zero mark or moves equally on both sides of the central\nzero mark on scale G. If not, adjust the two balancing screws B1\nand B2 placed at the two ends of the beam B so that the pointer\nswings equally  on either side of the central zero mark or stops at\nthe central  zero mark. Caution: Arrest the balance before\nadjusting the balancing screws.\n9. Open the shutter of the glass case of the balance. Put the\nobject whose mass (M) is to be measured in the left hand\npan and add a suitable standard mass say M1, (which may\nbe more than the rough estimate of the mass of the object)\nin the right hand pan of the balance in its rest (or arrested)\nposition, i.e., when the beam B is lowered and allowed to\nrest on stoppers Xl and X2. Always use forceps for taking\nout the standard mass from the weight box and for putting\nthem back.\nThe choice of putting object on left hand pan and standard\nmasses on right hand pan is arbitrary and chosen due to the\nease in handling the standard masses. A left handed person may\nprefer to keep the object on right hand pan and standard masses\non left hand pan. It is also advised to keep the weight box near\nthe end of board W on the side of the pan being used for putting\nthe standard masses.\n10. Using the knob K, gently raise the beam (now the beam’s knife\nedge E will rest on plate T fixed on the top of the pillar V) and\nobserve the motion of the pointer P. It might rest on one side of\nthe scale or might oscillate more in one direction with reference\nto the central zero mark on the scale G.\nNote: Pans should not swing while taking the observations. The\nswinging of pans may be stopped by carefully touching the pan\nwith the finger in the arresting position of the balance.\n11. Check whether M1 is more than M or less. For this purpose, the\nbeam need to be raised to the full extent.\n12. Arrest the physical balance. Using forceps, replace the standard\nmasses kept in the right pan by another mass (say M2). It should\nbe lighter if M1 is more than the mass M and vice versa.\n13. Raise the beam and observe the motion of the pointer P and check\nwhether the standard mass kept on right hand pan is still heavier\n(or lighter) than the mass M so that the pointer oscillates more in\none direction. If so, repeat step 12 using standard masses in gram\ntill the pointer swings nearly equal on both sides of the central\nzero mark on scale G. Make the standard masses kept on right\nhand pan to be slightly lesser than the mass of object. This would\nresult in the measurement of mass M of object with a precision of\n1 g. Lower the beam B.\n14. For fine measurement of mass add extra milligram masses\nin the right hand pan in descending order until the pointer\nswings nearly equal number of divisions on either side of the\ncentral zero mark on scale G (use forceps to pick the milligram\nor fractional masses by their turned-up edge). In the\nequilibrium position (i.e., when the masses kept on both the\npans are equal), the pointer  will rest at the centre zero mark.\nClose the door of the glass cover to prevent disturbances due\nto air draughts.\nNote:  The beam B of the balance should not be raised to the full\nextent until milligram masses are being added or removed.\nPointer’s position can be seen by lifting the beam very gently and\nfor a short moment.\n15. Arrest the balance and take out masses from the right hand pan\none by one and note total mass in notebook. Replace them in\ntheir proper slot in the weight box. Also remove the object from\nthe left hand pan.\n16. Repeat the step 9 to step 15 two more times for the same object.\n17. Repeat steps 9 to 15 and determine the mass of the second given\nobject.\nRecord the observations for the second object in the table similar to\nTable E 4.1.\nUNIT NAME"
+    },
+    "observations": {
+      "pdf_pages": [
+        31
+      ],
+      "text": "TABLE E 4.1: Mass of First Object\nMean mass of the first object = ... g\nTABLE E 4.2: Mass of Second Object\nS.\nNo.\nStandard mass\nMass of the object (x + y)\nGram weights, x\nMilligram weights, y\n(mg)\n(g)\n(g)\nMean mass of the second object = ... g"
+    },
+    "calculations": null,
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        31
+      ],
+      "text": "The mass of the first given object is ... g and that of the second\nobject is ... g."
+    },
+    "precautions": {
+      "pdf_pages": [
+        31,
+        32
+      ],
+      "text": "1. The correctness of mass determined by a physical balance depends\non minimising the errors, which may arise due to the friction between\nthe knife-edge E and plate T. Friction cannot be removed completely.\nHowever, it can be minimised when the knife-edge is sharp and\nplate is smooth. The friction between other parts of the balance may\nbe minimised by keeping all the parts of balance dry and clean.\n2. Masses should always be added in the descending order of\nmagnitude. Masses should be placed in the centre of the pan.\n3. The balance should not be loaded with masses more than\ncapacity. Usually a physical balance is designed to measure\nmasses upto 250 g.\nS.\nNo.\nStandard mass\nMass of the object (x + y)\nGram weights, x\nMilligram weights, y\n(mg)\n(g)\n(g)\n4. Weighing of  hot and coId bodies using a physical balance should\nbe avoided. Similarly, active substances like chemicals, liquids\nand powders should not be kept directly on the pan."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        32
+      ],
+      "text": "1. There is always some error due to friction at various parts of the\nbalance.\n2. The accuracy of the physical balance is 1 mg. This limits the\npossible instrumental error."
+    },
+    "discussion": {
+      "pdf_pages": [
+        32
+      ],
+      "text": "The deviation of experimental value from the given value may be due\nto many factors.\n1.\nThe forceps used to load/unload the weights  might contain dust\nparticles sticking to it which may get transferred to the weight.\n2.\nOften there is a general tendancy to avoid use of levelling and\nbalancing screws to level the beam/physical balance just before\nusing it."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        32
+      ],
+      "text": "1.\nWhy is it necessary to close the shutters of the glass case for an\naccurate measurement?\n2.\nThere are two physical balances: one with equal arms and other\nwith unequal arms. Which one should be preferred? What\nadditional steps do you need to take to use a physical balance\nwith unequal arms.\n3.\nThe minimum mass that can be used from the weight box is 10 g.\nFind the possible instrumental error.\n4.\nInstead of placing the mass (say a steel block) on the pan, suppose\nit is hanged from the same hook S1 on which the pan P1 is hanging.\nWill the value of measured mass be same or different?"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        32
+      ],
+      "text": "1.\nDetermination of density of material of a non-porous block and\nverification of Archimedes principle:\nHint: First hang the small block (say steel block) from hook S1 and\ndetermine its mass in air. Now put the hanging block in a half water-\nfilled measuring cylinder. Measure the mass of block in water. Will it\nbe same, more or less? Also detemine the volume of steel block.\nFind the density of the material of the block. From the measured\nmasses of the steel block in air and water, verify Archimedes principle."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "apparatus_description",
+    "discussion",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_interactive",
+    "requires_graph": false,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 4"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "experiment_number": 6,
+  "experiment_code": "E6",
+  "slug": "simple-pendulum-l-t-graphs",
+  "title": "Simple Pendulum: Plot L-T and L-T^2 Graphs and Find Effective Length of Second's Pendulum",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm103.pdf",
+    "pdf_pages": [
+      1,
+      8
+    ],
+    "manual_pages": [
+      60,
+      67
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "Using a Simple Pendulum plot L – T and L – T2 graphs, hence find the\neffective length of second's pendulum using appropriate graph."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "Clamp stand; a split cork; a heavy metallic (brass/iron) spherical bob\nwith a hook; a long, fine, strong cotton thread/string (about 2.0 m);\nstop-watch; metre scale, graph paper, pencil, eraser."
+    },
+    "apparatus_description": {
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "text": "The most common device used for measuring time in a school\nlaboratory is a stop-watch or a stop-clock (analog). As the names\nsuggest, these have the provision to start or stop their working as\ndesired by the experimenter.\n(a) Stop-Watch\nAnalog\nA stop-watch is a special kind of watch. It has a multipurpose knob\nor button (B) for start/stop/back to zero position [Fig. E 6.1(b)]. It has\ntwo circular dials, the bigger one for a longer second’s hand\nand the other smaller one for a shorter minute’s hand.  The\nsecond’s dial has 30 equal divisions, each division repre-\nsenting 0.1 second. Before using a stop-watch you should\nfind its least count. In one rotation, the seconds hand covers\n30 seconds (marked by black colour) then in the second\nrotation another 30 seconds are covered (marked by red\ncolour), therefore, the least count is 0.1 second.\n(b) Stop-Clock\nThe least count of a stop-watch is generally about 0.1s [Fig.\nE 6.1(b)] while that of a stop-clock is 1s, so for more accurate\nmeasurement of time intervals in a school laboratory, a\nstop-watch is preferred. Digital stop-watches are also\navailable now. These watches may be started by pressing\nthe button and can be stopped by pressing the same button\nFig.E 6.1(a): Stop - Watch\nUNIT NAME\nonce again. The lapsed time interval is directly\ndisplayed by the watch.\nTERMS AND DEFINITIONS\n1. Second's pendulum: It is a pendulum which\ntakes precisely one second to move from one\nextreme position to other. Thus, its times period\nis precisely 2 seconds.\n2. Simple pendulum: A point mass suspended by\nan inextensible, mass less string from a rigid\npoint support. In practice a small heavy\nspherical bob of high density material of radius\nr, much smaller than the length of the suspension, is  suspended\nby a light, flexible and strong string/thread supported at the other\nend firmly with a clamp stand. Fig. E 6.2 is a good approximation\nto an ideal simple pendulum.\n3. Effective length of the pendulum: The distance L between the\npoint of suspension and the centre of spherical bob (centre of\ngravity), L = l + r + e, is also called the effective length where l is the\nlength of the string from the top of the bob to the hook, e, the\nlength of the hook and r the radius of the bob."
+    },
+    "principle": {
+      "pdf_pages": [
+        2
+      ],
+      "text": "The simple pendulum executes Simple Harmonic Motion (SHM)\nas the acceleration of the pendulum bob is directly proportional to\nits displacement from the mean position and is always directed\ntowards it.\nThe time period (T) of a simple pendulum for oscillations of small\namplitude, is given by the relation\nT\nL / g\n= π\nwhere L is the length of the pendulum, and g is the acceleration due\nto gravity at the place of experiment.\nEq. (6.1) may be rewritten as\nL\nT\ng\nπ\n="
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Time Period T = 2 * pi * sqrt(L / g)",
+      "L = (g / (4 * pi^2)) * T^2",
+      "Effective Length of Second's Pendulum (at T = 2 s, T^2 = 4 s^2): L = g / pi^2"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        2,
+        3,
+        4
+      ],
+      "text": "1. Place the clamp stand on the table. Tie the hook, attached to\nthe pendulum bob, to one end of the string of about 150 cm in\nlength.  Pass the other end of the string through two half-pieces\nof a split cork.\nFig.E 6.1(b): Stop - Clock\n(E 6.1)\n(E 6.2)\n2. Clamp the split cork firmly in the clamp stand such that the line of\nseparation of the two pieces of the split cork is at right angles to\nthe line OA along which the pendulum oscillates [Fig. E 6.2(a)].\nMark, with a piece of chalk or ink, on the edge of the table a vertical\nline parallel to and just behind the vertical thread OA, the position\nof the bob at rest.  Take care that the bob hangs vertically (about\n2 cm above the floor) beyond the edge of the table so that it is free\nto oscillate.\n3. Measure the effective length of simple pendulum as shown\nin Fig. E 6.2(b).\nFig.E 6.2 (a): A simple pendulum; B and C show\nthe extreme positions\n4. Displace the bob to one side, not more than 15 degrees angular\ndisplacement, from the vertical position OA and then release it  gently.\nIn case you find that the stand is shaky, put some heavy object on\nits base. Make sure that the bob starts oscillating in a vertical plane\nabout its rest (or mean) position OA and does not (i) spin about its\nown axis, or (ii) move up and down while oscillating, or (iii) revolve\nin an elliptic path around its mean position.\n5. Keep the pendulum oscillating for some time.  After completion of\na few oscillations, start the stop-watch/clock as the thread attached\nto the pendulum bob just crosses its mean position (say, from left\nto right). Count it as zero oscillation.\n6. Keep on counting oscillations 1,2,3,…, n, everytime the bob crosses\nthe mean position OA in the same direction (from left to right).\nFig.E 6.2 (b): Effective length of a\nsimple pendulum\nUNIT NAME\nStop the stop-watch/clock, at the count n (say, 20 or 25) of\noscillations, i.e., just when n oscillations are complete. For better\nresults, n should be chosen such that the time taken for n\noscillations is 50 s or more. Read, the total time (t) taken by the\nbob for n oscillations. Repeat this observation a few times by noting\nthe time for same number (n) of oscillations. Take the mean of\nthese readings.  Compute the time for one oscillation, i.e., the time\nperiod T ( = t/n) of the pendulum.\n7. Change the length of the pendulum, by about 10 cm. Repeat the\nstep 6 again for finding the time (t) for about 20 oscillations or\nmore for the new length and find the mean time period. Take 5 or\n6 more observations for different lengths of penduLum and find\nmean time period in each case.\n8. Record observations in the tabular form with proper units and\nsignificant figures.\n9. Take effective length L along x-axis and T 2 (or T) along y-axis,\nusing the observed values from Table E 6.1. Choose suitable scales\non these axes to represent L and T 2 (or T ).  Plot a graph between\nL and T 2 (as shown in Fig. E 6.4) and also between L and T (as\nshown in Fig. E 6.3).  What are the shapes of L –T 2 graph and L –T\ngraph? Identify these shapes."
+    },
+    "observations": {
+      "pdf_pages": [
+        4,
+        5
+      ],
+      "text": "(i)\nRadius (r) of the pendulum bob (given)\n= ... cm\nLength of the hook (given) (e)\n= ... cm\nLeast count of the metre scale\n= ... mm = ... cm\nLeast count of the stop-watch/clock\n= ... s\nTable E 6.1: Measuring the time period T and effective length\nL of the simple pendulum\nS.\nNo.\nLength of the\nstring from the\ntop of the bob to\nthe point of\nsuspension l\nEffective\nlength, L =\n(l+r+e)\nNumber of\noscillations\ncounted, n\nTime for n oscillations\nt (s)\nTime\nperiod T\n(= t/n)\n(cm)\nm\n(i)...\n(ii)\n(iii)\nMean\nt (s)\ns\ncm"
+    },
+    "calculations": null,
+    "graph_requirements": {
+      "pdf_pages": [
+        5
+      ],
+      "text": "(i)\nL vs T graphs\nPlot a graph between L versus T from observations recorded in\nTable E 6.1, taking L along x-axis and T along y-axis. You will\nfind that this graph is a curve, which is part of a parabola as\nshown in Fig. E 6.3.\n(ii)\nL vs T 2 graph\nPlot a graph between L versus T 2 from observations recorded in\nTable E 6.1, taking L along x-axis and T 2 along y-axis. You will\nfind that the graph is a straight line passing through origin as shown\nin Fig. E. 6.4.\n(iii) From the T 2 versus L graph locate the effective length of second's\npendulum for T 2 = 4s2.\nFig. E 6.3: Graph of L vs T\nFig. E 6.4: Graph L vs T 2"
+    },
+    "result": {
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "text": "1. The graph L  versus T  is curved, convex upwards.\n2. The graph L  versus T 2  is a straight line.\n3. The effective length of second's pendulum from L  versus T 2  graph\nis ... cm.\nNote : The radius of bob may be found from its measured\ndiameter with the help of callipers by placing the pendulum bob\nbetween the two jaws of (a) ordinary callipers, or (b) Vernier\nCallipers, as described in Experiment E 1.1 (a). It can also be\nfound by placing the spherical bob between two parallel card\nboards and measuring the spacing (diameter) or distance between\nthem with a metre scale.\nUNIT NAME"
+    },
+    "precautions": null,
+    "sources_of_error": null,
+    "discussion": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "1. The accuracy of the result for the length of second's pendulum\ndepends mainly on the accuracy in measurement of effective length\n(using metre scale) and the time period T of the pendulum (using\nstop-watch). As the time period appears as T 2 in Eq. E 6.2, a small\nuncertainty in the measurement of T would result in appreciable\nerror in T 2, thereby significantly affecting the result. A stop-watch\nwith accuracy of 0.1s may be preferred over a less accurate\nstop-watch/clock.\n2. Some personal error is always likely to be involved due to stop-watch\nnot being started or stopped exactly at the instant the bob crosses\nthe mean position. Take special care that you start and stop the\nstop-watch at the instant when pendulum bob just crosses the\nmean position in the same direction.\n3. Sometimes air currents may not be completely eliminated. This\nmay result in conical motion of the bob, instead of its motion in\nvertical plane. The spin or conical motion of the bob may cause a\ntwist in the thread, thereby affecting the time period.  Take special\ncare that the bob, when it is taken to one side of the rest position,\nis released very gently.\n4. To suspend the bob from the rigid support, use a thin, light, strong,\nunspun cotton thread instead of nylon string.  Elasticity of the\nstring is likely to cause some error in the effective length of the\npendulum.\n5. The simple pendulum swings to and fro in SHM about the mean,\nequilibrium position.  Eq. (E 6.1) that expresses the relation\nbetween T and L as T =\nL\ng\nπ\n/\n, holds strictly true for small\namplitude or swing θ of the pendulum.\nRemember that this relation is based on the assumption that sin\nθ  ≈ θ, (expressed in radian) holds only for small angular\ndisplacement θ.\n6. Buoyancy of air and viscous drag due to air slightly increase the\ntime period of the pendulum.  The effect can be greatly reduced to\na large extent by taking a small, heavy bob of high density material\n(such as iron/ steel/brass)."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        6,
+        7
+      ],
+      "text": "1. Interpret the graphs between L and T 2, and also between L and T\nthat you have drawn for a simple pendulum.\n2. Examine, using Table E 6.1, how the time period T changes as the"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "text": "1.\nTo determine 'g', the acceleration due to gravity, at a given place,\nfrom the L – T 2 graph, for a simple pendulum.\n2.\nStudying the effect of size of the bob on the time period of the\nsimple pendulum.\n[Hint: With the same experimental set-up, take a few spherical\nbobs of same material (density) but of different sizes (diameters).\nKeep the length of the pendulum the same for each case.  Clamp\nthe bobs one by one, and starting from a small angular displacement\nof about 10o, each time measure the time for 50 oscillations.  Find\nout the time period of the pendulum using bobs of different sizes.\nCompensate for difference in diameter of the bob by adjusting the\nlength of the thread.\nDoes the time period depend on the size of the pendulum bob? If\nyes, see the order in which the change occurs.]\n3.\nStudying the effect of material (density) of the bob on the time\nperiod of the simple pendulum.\n[Hint: With the same experimental set-up, take a few spherical\nbobs (balls) of different materials, but of same size.  Keep the\nlength of the pendulum the same for each case.  Find out, in each\ncase starting from a small angular displacement of about 10°, the\ntime period of the pendulum using bobs of different materials,\nDoes the time period depend on the material (density) of the\npendulum bob?  If yes, see the order in which the change occurs.\nIf not, then do you see an additional reason to use the pendulum\nfor time measurement.]\n4.\nStudying the effect of mass of the bob on the time period of the\nsimple pendulum.\n[Hint:  With the same experimental set-up, take a few bobs of\ndifferent materials (different masses) but of same size.  Keep the\nlength of the pendulum same for each case. Starting from a small\nangular displacement of about 10° find out, in each case, the time\nperiod of the pendulum, using bobs of different masses.\nDoes the time period depend on the mass of the pendulum bob? If\nyes, then see the order in which the change occurs.  If not, then\ndo you see an additional reason to use the pendulum as a time\nmeasuring device.]\n5.\nStudying the effect of amplitude of oscillation on the time period of\nthe simple pendulum.\n[Hint: With the same experimental set-up, keep the mass of the\nbob and length of the pendulum fixed.  For measuring the angular\namplitude, make a large protractor on the cardboard and have a\nscale marked on an arc from 0° to 90° in units of 5°. Fix it on the\nedge of a table by two drawing pins such that its 0°- line coincides\neffective length L of a simple pendulum; becomes 2-fold, 4-fold,\nand so on.\n3. How can you determine the value of  'g', acceleration due to gravity,\nfrom the T 2 vs L graph?\nUNIT NAME\nwith the suspension thread of the pendulum at rest. Start the\npendulum oscillating with a very large angular amplitude (say 70°)\nand find the time period T of the pendulum.  Change the amplitude\nof oscillation of the bob in small steps of 5° or 10° and determine\nthe time period in each case till the amplitude becomes small (say\n5°).  Draw a graph between angular amplitude and T.  How does\nthe time period of the pendulum change with the amplitude of\noscillation?\nHow much does the value of T for A = 10° differ from that for A=\n50° from the graph you have drawn?\nFind at what amplitude of oscillation , the time period begins to vary?\nDetermine the limit for the pendulum when it ceases to be a simple\npendulum.]\n6.\nStudying the effect on time period of a pendulum having a bob of\nvarying mass (e.g. by filling the hollow bob with sand, sand being\ndrained out in steps)\n[Hint: The change in T, if any, in this experiment will be so small\nthat it will not be possible to measure it due to the following reasons:\nThe centre of gravity (CG) of a hollow sphere is at the centre of the\nsphere. The length of this simple pendulum will be same as that of\na solid sphere (same size) or that of the hollow sphere filled\ncompletely with sand (solid sphere).\nDrain out some sand from the sphere. The situation is as shown in\nFig. E. 6.5. The CG of bob now goes down to point say A. The\neffective length of the pendulum increases and therefore the TA\nincreases (TA > TO), some more sand is drained out, the CG goes\ndown  further to a point B. The effective length further increases,\nincreasing T.\nThe process continues and L and T change in the same direction\n(increasing), until finally the entire sand is drained out. The bob is\nnow a hollow sphere with CG shifting back to centre C. The time\nperiod will now become T0 again.]\nFig. E 6.5: Variation of centre of gravity of sand filled\nhollow bob on time period of the pendulum;\nsand being drained out of the bob in steps.\nSand\nA\nB\nC"
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "apparatus_description",
+    "discussion",
+    "graph_requirements",
+    "observations",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "3d_threejs",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 6"
+  }
+}

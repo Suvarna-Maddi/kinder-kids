@@ -6,6 +6,8 @@ import { auth, db } from "./firebase";
 export function useAuth() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [userId, setUserId] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [username, setUsername] = useState<string | null>(null);
   const [gender, setGender] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -16,13 +18,17 @@ export function useAuth() {
       if (user && (user.emailVerified || isAdminEmail)) {
         setIsAuthenticated(true);
         setUserId(user.uid);
+        setEmail(user.email || null);
+        setIsAdmin(isAdminEmail);
 
         try {
           const userDocRef = doc(db, "users", user.uid);
           const userDoc = await getDoc(userDocRef);
           if (userDoc.exists()) {
-            setUsername(userDoc.data().name);
-            setGender(userDoc.data().gender || null);
+            const data = userDoc.data();
+            setUsername(data.name);
+            setGender(data.gender || null);
+            if (data.role === "admin") setIsAdmin(true);
           } else {
             setUsername(user.displayName || "Champion");
             setGender(null);
@@ -40,12 +46,12 @@ export function useAuth() {
         }
       } else {
         if (user && !user.emailVerified) {
-          // If they happen to be logged in but not verified, we can sign them out or just keep them unauthenticated
-          // However, keeping them signed in Firebase allows them to resend verification without re-entering password.
-          // We just don't grant them app access (isAuthenticated = false)
+          // Keep signed in Firebase so verification resend works without re-entering password
         }
         setIsAuthenticated(false);
         setUserId(null);
+        setEmail(null);
+        setIsAdmin(false);
         setUsername(null);
         setGender(null);
       }
@@ -70,5 +76,5 @@ export function useAuth() {
     }
   };
 
-  return { isAuthenticated, userId, username, gender, isLoading, login, logout };
+  return { isAuthenticated, userId, email, isAdmin, username, gender, isLoading, login, logout };
 }

@@ -1,0 +1,132 @@
+{
+  "experiment_number": 9,
+  "experiment_code": "E9",
+  "slug": "youngs-modulus-searles-apparatus",
+  "title": "Determination of Young's Modulus of the Material of a Given Wire Using Searle's Apparatus",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm104.pdf",
+    "pdf_pages": [
+      5,
+      9
+    ],
+    "manual_pages": [
+      78,
+      82
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        5
+      ],
+      "text": "To determine Young's modulus of the material of a given wire by using\nSearle's apparatus."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "text": "Searle's apparatus, slotted weights, experimental\nwire, screw gauge and spirit level.\nSEARLE'S APPARATUS\nIt consists of two metal frames P and Q hinged\ntogether such that they can move relative to each\nother in vertical direction (Fig. E9.1).\nA spirit level is supported on a rigid crossbar\nframe which rests on the tip of a micrometer\nscrew C at one end and a fixed knife edge K at\nthe other. Screw C can be moved vertically. The\nmicrometer screw has a disc having 100 equal\ndivisions along its circumference. On the side of\nit is a linear scale S, attached vertically. If there\nis any relative displacement between the two\nframes, P and Q, the spirit level no longer remains\nhorizontal and the bubble of the spirit level is\ndisplaced from its centre. The crossbar can again\nbe set horizontal with the help of micrometer\nscrew and the spirit level. The distance through\nwhich the screw has to be moved gives the\nrelative displacement between the two frames.\nThe frames are suspended by two identical long\nwires of the same material, from the same rigid\nhorizontal support. Wire B is called the\nexperimental wire and wire A acts as a reference\nwire. The frames, P and Q, are provided with\nhooks H1 and H2 at their lower ends from which\nweights are suspended. The hook H1 attached\nto the reference wire carries a constant weight\nW to keep the wire taut.\nUNIT NAME\nTo the hook H2 is attached a hanger on which slotted weights can\nbe placed to apply force on the experimental wire."
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "The apparatus works on the principle of Hookes’ Law. If l is the\nextension in a wire of length L and radius r due to force F (=Mg), the\nYoung's modulus of the material of the given wire, Y, is\n= π\nMgL\nY\nr l"
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Young's Modulus Y = (M * g * L) / (pi * r^2 * l)",
+      "From Load (M) vs Extension (l) graph: Y = (g * L / (pi * r^2)) * (Delta M / Delta l)"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "1. Suspend weights from both the hooks so that the two wires are\nstretched and become free from any kinks. Attach only the constant\nweight W on the reference wire to keep it taut.\n2. Measure the length of the experimental wire from the point of its\nsupport to the point where it is attached to the frame.\n3. Find the least count of the screw gauge. Determine the diameter of\nthe experimental wire at about 5 places and at each place in two\nmutually perpendicular directions. Find the mean diameter and\nhence the radius of the wire.\n4. Find the pitch and the least count of the miocrometer screw\nattached to the frame. Adjust it such  that the bubble in the\nspirit level is exactly in the centre. Take the reading of the\nmicrometer.\n5. Place a load on the hanger attached to the experimental wire and\nincrease it in steps of 0.5 kg. For each load, bring the bubble of the\nspirit level to the centre by adjusting the micrometer screw and\nthen note its reading. Take precautions to avoid backlash error.\n6. Take about 8 observations for increasing load.\n7. Decrease the load in steps of 0.5 kg and each time take reading on\nmicrometer screw as in step 5."
+    },
+    "observations": {
+      "pdf_pages": [
+        6,
+        7,
+        8
+      ],
+      "text": "Length of the wire (L) = ...\nPitch of the screw gauge = ...\nNo. of divisions on the circular scale of the screw gauge = ...\nLeast count (L.C.) of screw gauge = ...\nZero error of screw gauge = ...\nTable E 9.1: Measurement of diameter of wire\nMean diameter (corrected for zero error) = ...\nMean radius = ...\nMEASUREMENT OF EXTENSION l\nPitch of the micrometer screw = ...\nNo. of divisions on the circular scale = ...\nLeast count (L.C.) of the micrometer screw = ...\nAcceleration due to gravity, g = ...\nTable E 9.2: Measurement of extension with load\nS.\nNo.\nReading along any\ndirection\nMean diameter\n+\n= d\nd\nd\n(cm)\nReading along perpen-\ndicular direction\nMain\nscale\nread-\ning S\n(cm)\nCircu-\nlar\nscale\nread-\ning n\nDiameter\nd1 =\nS + n × L.C.\nMain\nscale\nread-\ning S\n(cm)\nCircu-\nlar\nscale\nread-\ning n\nDiameter\nd2 =\nS + n × L.C.\n(cm)\nS.\nNo.\nLoad on experimental\nwire\nM\nMean reading\n+\nx\ny\n(cm)\nMicrometer reading\n(kg)\nLoad increasing\nx\n(cm)\nLoad decreasing\ny\n(cm)\n0.5\n1.0\n1.5\n2.0\n2.5\n3.0\n3.5\n4.0\na\nb\nc\nd\ne\nf\ng\nh\nUNIT NAME"
+    },
+    "calculations": {
+      "pdf_pages": [
+        8
+      ],
+      "text": "Observations recorded in Table E 9.2 can be utilised to find extension\nof experimental wire for a given load, as shown in Table E 9.3.\nTable E 9.3: Calculating extension for a given load\n(a – d)+(b – c)+(c – f)\nl =\n∴Mean\n= ... cm for 1.5 kg\nYoung’s modulus, Y, of experimental wire\nN\nm2\nMgL\nY\n...\n/\nr l\n=\n=\nπ"
+    },
+    "graph_requirements": {
+      "pdf_pages": [
+        8
+      ],
+      "text": "The value of Y can also be found by plotting a graph between l\nand Mg. Draw a graph with load on the x-axis and extension on\nthe y-axis. It should be a straight line. Find the slope\n∆\n= ∆\nl\nM of the\nline. Using this value, find the value of Y."
+    },
+    "result": {
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "text": "The Young's modulus Y of the material of the wire\n(using  half table method)   = Y ± ∆Y N/m2\n(using graph) = Y ± ∆Y N/m2\nERROR\nUncertainty, ∆M, in the measurement of M can be determined by a\nbeam/physical balance using standard weight box/or by using water\nbottles of fixed capacity.\nS.\nNo.\nMean extension\n(cm)\nExtension l for\n1.5 kg\nLoad\n(kg)\nMean extension\n(cm)\n0.5\n2.0\nd – a\n1.0\n2.5\ne – b\n1.5\n3.0\nf – c\n(a)\n(b)\n(c)\n(d)\n(e)\n(f)\nLoad\n(kg)\n1.\n2.\n3.\nFind the variation in M for each slotted weight of equal mass say\n∆M1 and ∆M2. Find the mean of these ∆M. This is the uncertainity\n(∆M) in M.\n∆L – the least count of the scale used for measuring L.\n∆r – the least count of the micrometer screw gauge used for measuring r.\n∆l – least count of the device used for measuring extension."
+    },
+    "precautions": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "1. Measure the diameter of the wire at different positions, check for\nits uniformity.\n2. Adjust the spirit level only after sufficient time gap following each\nloading/unloading."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "1. The diameter of the wire may alter while loading.\n2. Backlash error of the device used for measuring extension.\n3. The nonuniformity in thickness of the wire."
+    },
+    "discussion": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "Which of the quantities measured in the experiment is likely to have\nmaximum affect on the accuracy in measurement of Y (Young's\nmodulus)."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "1. If the length of the wire used is reduced what will be its effect on\n(a)\nextension on the wire and\n(b)\nstress on the wire.\n2. Use wire of different radii (r1, r2, r3) but of same material in the\nabove experimental set up. Is there any change in the value of\nYoung’s modulus of elasticity of the material? Discuss your result."
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        9
+      ],
+      "text": "1.\nRepeat the experiment with wires of different materials, if available.\n2.\nChange the length of the experimental wire, of same material and\nstudy its effect on the Young’s modulus of elasticity of the material."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "calculations",
+    "discussion",
+    "graph_requirements",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_interactive",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 9"
+  }
+}

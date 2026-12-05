@@ -1,0 +1,151 @@
+{
+  "experiment_number": 2,
+  "experiment_code": "E2",
+  "slug": "screw-gauge",
+  "title": "Use of Screw Gauge to Measure Diameter of a Wire, Thickness of a Sheet and Volume of an Irregular Lamina",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm102.pdf",
+    "pdf_pages": [
+      11,
+      19
+    ],
+    "manual_pages": [
+      33,
+      41
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        11
+      ],
+      "text": "Use of screw gauge to\n(a) measure diameter of a given wire,\n(b) measure thickness of a given sheet; and\n(c) determine volume of an irregular lamina."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        11
+      ],
+      "text": "Wire, metallic sheet, irregular lamina, millimetre graph paper, pencil\nand screw gauge."
+    },
+    "apparatus_description": {
+      "pdf_pages": [
+        11,
+        12,
+        13
+      ],
+      "text": "With Vernier Callipers. you are usually able to measure length\naccurately up to 0.1 mm. More accurate measurement of length, up\nto 0.01 mm or 0.005 mm, may be made by using a screw gauge. As\nsuch a Screw Gauge is an\ninstrument of higher precision than\na Vernier Callipers. You might have\nobserved an ordinary screw [Fig E2.1\n(a)]. There are threads on a screw. The\nseparation between any two\nconsecutive threads is the same. The\nscrew can be moved backward or\nforward in its nut by rotating it anti-\nclockwise or clockwise [Fig E2.1(b)].\nThe distance advanced by the screw\nwhen it makes its one complete\nrotation is the separation between\ntwo consecutive threads. This\ndistance  is called the Pitch of the\nscrew. Fig. E 2.1(a) shows the pitch\n(p) of the screw. It is usually 1 mm\nor 0.5 mm. Fig. E 2.2 shows a\nscrew gauge. It has a screw ’S’\nwhich advances forward or\nbackward as one rotates the head\nC through rachet R. There is a linear\nFig.E 2.1A screw (a) without nut (b) with nut\nFig.E 2.2: View of a screw gauge\nscale ‘LS’ attached to limb D of the U frame. The smallest division on\nthe linear scale is 1 mm (in one type of screw gauge). There is a circular\nscale CS on the head, which can be rotated. There are 100 divisions\non the circular scale. When the end B of the screw touches the surface\nA of the stud ST, the zero marks on the main scale and the circular\nscale should coincide with each other.\nZERO ERROR\nWhen the end of the screw and the surface of the\nstud are in contact with each other, the linear scale\nand the circular scale reading should be zero. In\ncase this is not so, the screw gauge is said to have\nan error called zero error.\nFig. E 2.3 shows an enlarged view of a screw gauge\nwith its faces A and B in contact. Here, the zero\nmark of the LS and the CS are coinciding with each\nother.\nWhen the reading on the circular scale across the\nlinear scale is more than zero (or positive), the\ninstrument has Positive zero error as shown in\nFig. E 2.4 (a). When the reading of the circular scale\nacross the linear scale is less than zero (or negative),\nthe instrument is said to have negative zero error\nas shown in Fig. E 2.4 (b).\nTAKING THE LINEAR SCALE READING\nThe mark on the linear scale which lies close to the\nleft edge of the circular scale is the linear scale\nreading. For example, the linear scale reading as\nshown in Fig. E 2.5, is 0.5 cm.\nTAKING CIRCULAR SCALE READING\nThe division of circular scale which coincides with\nthe main scale line is the reading of circular scale.\nFor example, in the Fig. E 2.5, the circular scale\nreading is 2.\nFig.E 2.5: Measuring thickness with a screw\nguage\nFig.E 2.3: A screw gauge with no zero error\nFig.E 2.4 (a): Showing a positive zero error\nFig.E 2.4 (b): Showing a negative zero error\nUNIT NAME\nTOTAL READING\nTotal reading\n= linear scale reading + circular scale reading × least count\n= 0.5 + 2 × 0.001\n= 0.502 cm"
+    },
+    "principle": {
+      "pdf_pages": [
+        13
+      ],
+      "text": "The linear distance moved by the screw is directly proportional to the\nrotation given to it. The linear distance moved by the screw when it is\nrotated by one division of the circular scale, is the least distance that\ncan be measured accurately by the instrument. It is called the least\ncount of the instrument.\npitch\nLeast count = No. of divisions on circular scale\nFor example for a screw gauge with a pitch of 1mm and 100 divisions\non the circular scale. The least count is\n1 mm/100 = 0.01 mm\nThis is the smallest length one can measure with this screw gauge.\nIn another type of screw gauge, pitch is 0.5 mm and there are 50\ndivisions on the circular scale. The least count of this screw gauge\nis 0.5 mm/50 = 0.01 mm. Note that here two rotations of the\ncircular scale make the screw to advance through a distance of 1\nmm. Some screw gauge have a least count of 0.001 mm (i.e. 10–6\nm) and therefore are called micrometer screw.\n(a) Measurement of Diameter of a Given Wire"
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Pitch = Distance moved / Number of full rotations",
+      "Least Count (LC) = Pitch / Total circular scale divisions",
+      "Total Reading = Linear Scale Reading + (Circular Scale Reading * LC)",
+      "Volume of Irregular Lamina = Area (from mm graph paper) * Mean Thickness"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        13,
+        14,
+        17,
+        18
+      ],
+      "text": "1. Take the screw gauge and make sure that the rachet R on the\nhead of the screw functions properly.\n2. Rotate the screw through, say, ten complete rotations and observe\nthe distance through which it has receded. This distance is the\nreading on the linear scale marked by the edge of the circular\nscale. Then, find the pitch of the screw, i.e., the distance moved by\nthe screw in one complete rotation. If there are n divisions on the\ncircular scale, then distance moved by the screw when it is rotated\nthrough one division on the circular scale is called the least count\nof the screw gauge, that is,\npitch\nLeast count =\nn\n3. Insert the given wire between the screw and the stud of the screw\ngauge. Move the screw forward by rotating the rachet till the wire\nis gently gripped between the screw and the stud as shown in\nFig. E 2.5. Stop rotating the rachet the moment you hear a click\nsound.\n4. Take the readings on the linear scale and the circular scale.\n5. From these two readings, obtain the diameter of the wire.\n6.\nThe wire may not have an exactly\ncircular cross-section. Therefore. it is\nnecessary to measure the diameter of the\nwire for two positions at right angles to\neach other. For this, first record the\nreading of diameter d1 [Fig. E 2.6 (a)]\nand then rotate the wire through 90° at\nthe same cross-sectional position.\nRecord the reading for diameter d2 in this\nposition [Fig. E 2.6 (b)].\n7.\nThe wire may not be truly cylindrical.\nTherefore, it is necessary to measure the\ndiameter at several different places and\nobtain the average value of diameter. For\nthis, repeat the steps (3) to (6) for three\nmore positions of the wire.\n8. Take the mean of the different values of diameter so obtained.\n9. Substract zero error, if any, with proper sign to get the corrected\nvalue for the diameter of the wire.\n1.\nInsert the given sheet between the studs of the screw gauge and\ndetermine the thickness at five different positions.\n2.\nFind the average thickness and calculate the correct thickness by\napplying zero error following the steps followed earlier.\n1.\nFind the thickness of lamina as in Experiment E 2(b).\n2.\nPlace the irregular lamina on a sheet of paper with mm graph.\nDraw the outline of the lamina using a sharp pencil. Count the\ntotal number of squares and also more than half squares within\nthe boundary of the lamina and determine the area of the lamina.\n3.\nObtain the volume of the lamina using the relation\nmean thickness × area of lamina."
+    },
+    "observations": {
+      "pdf_pages": [
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "text": "The length of the smallest division on the linear scale = ... mm\nDistance moved by the screw when it is rotated\nthrough x complete rotations, y\n=  ... mm\nPitch of the screw = y\nx = ... mm\nNumber of divisions on the circular scale   n = ...\nLeast Count (L.C.) of screw guage\n=\npitch\nNo. of divisions on the circular scale\n= ... mm\nZero error with sign (No. of div. × L. C.) = ... mm\nFig.E 2.6 (a): Two magnified views (a) and (b) of a wire\nshowing its perpendicular diameters d1\nand d2. d2 is obtained after the rotating\nthe wire in the clockwise direction\nthrough 90°.\nUNIT NAME\nTable E 2.1: Measurement of the diameter of the wire\nMean diameter = ... mm\nMean corrected value of diameter\n= measured diameter – (zero error with sign) = ... mm\nLeast count of screw gauge = ... mm\nZero error of screw gauge = ... mm\nTable E 2.2 Measurement of thickness of sheet\nMean thickness of the given sheet = ... mm\nMean corrected thickness of the given sheet\n= observed mean thickness – (zero error with sign) = ... mm\nSame as in Experiment E 2(b). The first section of the table is now for\nreadings of thickness at five different places along the edge of the\nUNIT NAME\nlamina. Calculate the mean thickness and make correction for zero\nerror, if any.\nFrom the outline drawn on the graph paper:-\nTotal number of complete squares\n= ... mm2 = ... cm2\nVolume of the lamina\n= ... mm3 = ... cm3"
+    },
+    "calculations": {
+      "pdf_pages": [
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "text": "The length of the smallest division on the linear scale = ... mm\nDistance moved by the screw when it is rotated\nthrough x complete rotations, y\n=  ... mm\nPitch of the screw = y\nx = ... mm\nNumber of divisions on the circular scale   n = ...\nLeast Count (L.C.) of screw guage\n=\npitch\nNo. of divisions on the circular scale\n= ... mm\nZero error with sign (No. of div. × L. C.) = ... mm\nFig.E 2.6 (a): Two magnified views (a) and (b) of a wire\nshowing its perpendicular diameters d1\nand d2. d2 is obtained after the rotating\nthe wire in the clockwise direction\nthrough 90°.\nUNIT NAME\nTable E 2.1: Measurement of the diameter of the wire\nMean diameter = ... mm\nMean corrected value of diameter\n= measured diameter – (zero error with sign) = ... mm\nLeast count of screw gauge = ... mm\nZero error of screw gauge = ... mm\nTable E 2.2 Measurement of thickness of sheet\nMean thickness of the given sheet = ... mm\nMean corrected thickness of the given sheet\n= observed mean thickness – (zero error with sign) = ... mm\nSame as in Experiment E 2(b). The first section of the table is now for\nreadings of thickness at five different places along the edge of the\nUNIT NAME\nlamina. Calculate the mean thickness and make correction for zero\nerror, if any.\nFrom the outline drawn on the graph paper:-\nTotal number of complete squares\n= ... mm2 = ... cm2\nVolume of the lamina\n= ... mm3 = ... cm3"
+    },
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        15,
+        17,
+        18,
+        19
+      ],
+      "text": "The diameter of the given wire as measured by screw gauge is ... mm\nThe thickness of the given sheet is ... m.\n4.\nMeasure the thickness of the sheet of stainless steel glasses of\nvarious make and relate it to their price structure.\n5.\nMeasure the pitch of the ‘screw’ end of different types of hooks and\ncheck if it has any relation with the weight each one of these hooks\nare expected to hold.\n6.\nMeasure the thickness of different glass bangles available in the\nMarket. Are they made as per some standard?\n7.\nCollect from the market, wires of different gauge numbers, measure\ntheir diameters and relate the two. Find out various uses of wires of\neach gauge number.\nS.\nNo.\nLinear scale\nreading M\n(mm)\nCircular\nscale reading\nn\nThickness\nt = M + n × L.C.\n(mm)\nVolume of the given lamina\n= ... cm3"
+    },
+    "precautions": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1.\nRachet arrangement in screw gauge must be utilised to avoid undue\npressure on the wire as this may change the diameter.\n2.\nMove the screw in one direction else the screw may develop “play”.\n3.\nScrew should move freely without friction.\n4.\nReading should be taken atleast at four different points along the\nlength of the wire.\n5.\nView all the reading keeping the eye perpendicular to the scale to\navoid error due to parallax."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        15,
+        16,
+        18
+      ],
+      "text": "1.\nThe wire may not be of uniform cross-section.\n2.\nError due to backlash though can be minimised but cannot be\ncompletely eliminated.\nS.\nNo.\nLinear\nscale\nreading\nM (mm)\nReading along\none direction\n(d1)\nReading\nalong\nperpendicular\ndirection (d2)\nMeasured\ndiameter\nd\nd\nd\n+\n=\nCircular\nscale\nreading\n(n)\nDiameter\nd1 = M + n × L.C.\n(mm)\nLinear\nscale\nreading\nM (mm)\nCircular\nscale\nreading\n(n)\nDiameter\nd2 = M + n × L.C.\n(mm)\n(mm)\n1.\nThe sheet may not be of uniform thickness.\n2.\nError due to backlash though can be minimised but cannot be\neliminated completely."
+    },
+    "discussion": {
+      "pdf_pages": [
+        16,
+        18
+      ],
+      "text": "1.\nTry to assess if the value of diameter obtained by you is realistic\nor not. There may be an error by a factor of 10 or 100 . You can\nobtain a very rough estimation of the diameter of the wire by\nmeasuring its thickness with an ordinary metre scale.\n2.\nWhy does a screw gauge develop backlash error with use?\n1.\nAssess whether the thickness of sheet measured by you is realistic\nor not. You may take a pile of say 20 sheets, and find its thickness\nusing a metre scale and then calculate the thickness of one sheet.\n2.\nWhat are the limitations of the screw gauge if it is used to measure\nthe thickness of a thick cardboard sheet?"
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "text": "1. Is the screw gauge with smaller least count always better? If you\nare given two screw gauges, one with 100 divisions on circular\nscale and another with 200 divisions,  which one would you prefer\nand why?\n2. Is there a situation in which the linear distance moved by the screw\nis not proportional to the rotation given to it?\n3. Is it possible that the zero of circular scale lies above the zero line\nof main scale, yet the error is positive zero error?\n4. For measurement of small lengths, why do we prefer screw gauge\nover Vernier Callipers?\nUNIT NAME\n(b) Measurement of Thickness of a Given Sheet"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        16,
+        18,
+        19
+      ],
+      "text": "1.\nThink of a method to find the ‘pitch’ of bottle caps.\n2.\nCompare the ‘pitch’ of an ordinary screw with that of a screw guage.\nIn what ways are the two different?\n3.\nMeasure the diameters of petioles (stem which holds the leaf) of\ndifferent leaf and check if it has any relation with the mass or surface\narea of the leaf. Let the petiole dry before measuring its diameter by\nscrew gauge.\nBACKLASH ERROR\nIn a good instrument (either screw gauge or a spherometer) the\nthread on the screw and that on the nut (in which the screw moves),\nshould tightly fit with each other. However, with repeated use,\nthe threads of both the screw and the nut may get worn out. As\na result a gap develops between these two threads, which is called\n“play”. The play in the threads may introduce an error in\nmeasurement in devices like screw gauge. This error is called\nbacklash error. In instruments having backlash error, the screw\nslips a small linear distance without rotation. To prevent this, it\nis advised that the screw should be moved in only one direction\nwhile taking measurements.\n3.\nThe divisions on the linear scale and the circular scale may not be\nevenly spaced.\n1.\nFind out the thickness of different wood ply boards available in the\nmarket and verify them with the specifications provided by the\nsupplier.\n2.\nMeasure the thickness of the steel sheets used in steel almirahs\nmanufactured by different suppliers and compare their prices. Is it\nbetter to pay for a steel almirah by mass or by the guage of steel\nsheets used?\n3.\nDesign a cardboard box for packing 144 sheets of paper and give\nits dimensions.\n4.\nHold 30 pages of your practical notebook between the screw and\nthe stud and measure its thickness to find the thickness of one\nsheet.\n5.\nFind the thickness of plastic ruler/metal sheet of the geometry box.\n(C) Determination of Volume of the Given Irregular Lamina\n1.\nFind the density of cardboard.\n2.\nFind the volume of a leaf (neem, bryophyte).\n3.\nFind the volume of a cylindrical pencil."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "apparatus_description",
+    "discussion",
+    "observations_and_calculations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_precision_instrument",
+    "requires_graph": false,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 2"
+  }
+}

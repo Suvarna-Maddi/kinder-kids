@@ -1,0 +1,654 @@
+{
+  "board": "NCERT",
+  "class": "11",
+  "subject": "Physics",
+  "academic_session": "2025-26",
+  "total_experiments": 17,
+  "access_policy": "private_reference_only_not_for_public_static_serving",
+  "source_documents": [
+    {
+      "filename": "kelm102.pdf",
+      "pdf_page_count": 37,
+      "manual_pages": [
+        23,
+        59
+      ],
+      "experiments": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "filename": "kelm103.pdf",
+      "pdf_page_count": 14,
+      "manual_pages": [
+        60,
+        73
+      ],
+      "experiments": [
+        6,
+        7
+      ]
+    },
+    {
+      "filename": "kelm104.pdf",
+      "pdf_page_count": 9,
+      "manual_pages": [
+        74,
+        82
+      ],
+      "experiments": [
+        8,
+        9
+      ]
+    },
+    {
+      "filename": "kelm105.pdf",
+      "pdf_page_count": 6,
+      "manual_pages": [
+        83,
+        88
+      ],
+      "experiments": [
+        10
+      ]
+    },
+    {
+      "filename": "kelm106.pdf",
+      "pdf_page_count": 15,
+      "manual_pages": [
+        89,
+        103
+      ],
+      "experiments": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "filename": "kelm107.pdf",
+      "pdf_page_count": 21,
+      "manual_pages": [
+        104,
+        124
+      ],
+      "experiments": [
+        14,
+        15,
+        16,
+        17
+      ]
+    }
+  ],
+  "notes": [
+    "All 17 experiment headings, aims, sections, and page ranges were verified directly against the 6 supplied PDFs (printed session watermark: 2025-26).",
+    "Minor typographical quirk noted in source PDF kelm107.pdf (p. 16, Experiment 17 Aim reads 'given (i) and solid (ii) a liquid'); normalized cleanly in title while preserving verbatim aim_verbatim."
+  ],
+  "experiments": [
+    {
+      "experiment_number": 1,
+      "code": "E1",
+      "slug": "vernier-callipers",
+      "title": "Use of Vernier Callipers to Measure Diameter, Dimensions, Density, Internal Diameter, Depth and Volume",
+      "aim_verbatim": "Use of Vernier Callipers to (i) measure diameter of a small spherical/cylindrical body, (ii) measure the dimensions of a given regular body of known mass and hence to determine its density; and (iii) measure the internal diameter and depth of a given cylindrical object like beaker/glass/calorimeter and hence to calculate its volume.",
+      "source_pdf": "kelm102.pdf",
+      "pdf_pages": [
+        1,
+        10
+      ],
+      "manual_pages": [
+        23,
+        32
+      ],
+      "requires_graph": false,
+      "recommended_simulation_type": "2d_precision_instrument",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "apparatus_description",
+        "calculations",
+        "discussion",
+        "formulae_section",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-01.json"
+    },
+    {
+      "experiment_number": 2,
+      "code": "E2",
+      "slug": "screw-gauge",
+      "title": "Use of Screw Gauge to Measure Diameter of a Wire, Thickness of a Sheet and Volume of an Irregular Lamina",
+      "aim_verbatim": "Use of screw gauge to (a) measure diameter of a given wire, (b) measure thickness of a given sheet; and (c) determine volume of an irregular lamina.",
+      "source_pdf": "kelm102.pdf",
+      "pdf_pages": [
+        11,
+        19
+      ],
+      "manual_pages": [
+        33,
+        41
+      ],
+      "requires_graph": false,
+      "recommended_simulation_type": "2d_precision_instrument",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "apparatus_description",
+        "discussion",
+        "observations_and_calculations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-02.json"
+    },
+    {
+      "experiment_number": 3,
+      "code": "E3",
+      "slug": "spherometer-radius-of-curvature",
+      "title": "Determination of Radius of Curvature of a Given Spherical Surface by a Spherometer",
+      "aim_verbatim": "To determine the radius of curvature of a given spherical surface by a spherometer.",
+      "source_pdf": "kelm102.pdf",
+      "pdf_pages": [
+        20,
+        25
+      ],
+      "manual_pages": [
+        42,
+        47
+      ],
+      "requires_graph": false,
+      "recommended_simulation_type": "2d_precision_instrument",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "apparatus_description",
+        "calculations",
+        "discussion",
+        "formulae_section",
+        "observations",
+        "precautions",
+        "procedure",
+        "result",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-03.json"
+    },
+    {
+      "experiment_number": 4,
+      "code": "E4",
+      "slug": "beam-balance-mass",
+      "title": "Determination of Mass of Two Different Objects Using a Beam Balance",
+      "aim_verbatim": "To determine mass of two different objects using a beam balance.",
+      "source_pdf": "kelm102.pdf",
+      "pdf_pages": [
+        26,
+        32
+      ],
+      "manual_pages": [
+        48,
+        54
+      ],
+      "requires_graph": false,
+      "recommended_simulation_type": "2d_interactive",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "apparatus_description",
+        "discussion",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-04.json"
+    },
+    {
+      "experiment_number": 5,
+      "code": "E5",
+      "slug": "parallelogram-law-of-vector-addition",
+      "title": "Measurement of the Weight of a Given Body Using the Parallelogram Law of Vector Addition",
+      "aim_verbatim": "Measurement of the weight of a given body (a wooden block) using the parallelogram law of vector addition.",
+      "source_pdf": "kelm102.pdf",
+      "pdf_pages": [
+        33,
+        37
+      ],
+      "manual_pages": [
+        55,
+        59
+      ],
+      "requires_graph": false,
+      "recommended_simulation_type": "2d_vector_interactive",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "apparatus_description",
+        "discussion",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-05.json"
+    },
+    {
+      "experiment_number": 6,
+      "code": "E6",
+      "slug": "simple-pendulum-l-t-graphs",
+      "title": "Simple Pendulum: Plot L-T and L-T^2 Graphs and Find Effective Length of Second's Pendulum",
+      "aim_verbatim": "Using a Simple Pendulum plot L – T and L – T2 graphs, hence find the effective length of second's pendulum using appropriate graph.",
+      "source_pdf": "kelm103.pdf",
+      "pdf_pages": [
+        1,
+        8
+      ],
+      "manual_pages": [
+        60,
+        67
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "3d_threejs",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "apparatus_description",
+        "discussion",
+        "graph_requirements",
+        "observations",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-06.json"
+    },
+    {
+      "experiment_number": 7,
+      "code": "E7",
+      "slug": "limiting-friction-and-normal-reaction",
+      "title": "Study of Relation Between Force of Limiting Friction and Normal Reaction and Coefficient of Friction",
+      "aim_verbatim": "To study the relation between force of limiting friction and normal reaction and to find the coefficient of friction between surface of a moving block and that of a horizontal surface.",
+      "source_pdf": "kelm103.pdf",
+      "pdf_pages": [
+        9,
+        14
+      ],
+      "manual_pages": [
+        68,
+        73
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "3d_threejs",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "discussion",
+        "graph_requirements",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-07.json"
+    },
+    {
+      "experiment_number": 8,
+      "code": "E8",
+      "slug": "inclined-plane-downward-force",
+      "title": "Downward Force Along an Inclined Plane Acting on a Roller and Its Relation with sin(theta)",
+      "aim_verbatim": "To find the downward force, along an inclined plane, acting on a roller due to gravity and study its relationship with the angle of inclination by plotting graph between force and sin θ.",
+      "source_pdf": "kelm104.pdf",
+      "pdf_pages": [
+        1,
+        4
+      ],
+      "manual_pages": [
+        74,
+        77
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "3d_threejs",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "discussion",
+        "graph_requirements",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-08.json"
+    },
+    {
+      "experiment_number": 9,
+      "code": "E9",
+      "slug": "youngs-modulus-searles-apparatus",
+      "title": "Determination of Young's Modulus of the Material of a Given Wire Using Searle's Apparatus",
+      "aim_verbatim": "To determine Young's modulus of the material of a given wire by using Searle's apparatus.",
+      "source_pdf": "kelm104.pdf",
+      "pdf_pages": [
+        5,
+        9
+      ],
+      "manual_pages": [
+        78,
+        82
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "2d_interactive",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "calculations",
+        "discussion",
+        "graph_requirements",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-09.json"
+    },
+    {
+      "experiment_number": 10,
+      "code": "E10",
+      "slug": "helical-spring-oscillation-t2-m",
+      "title": "Force Constant and Effective Mass of a Helical Spring by Plotting T^2 vs m Graph Using Method of Oscillation",
+      "aim_verbatim": "To find the force constant and effective mass of a helical spring by plotting T 2 - m graph using method of oscillation.",
+      "source_pdf": "kelm105.pdf",
+      "pdf_pages": [
+        1,
+        6
+      ],
+      "manual_pages": [
+        83,
+        88
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "3d_threejs",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "calculations",
+        "discussion",
+        "observations",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-10.json"
+    },
+    {
+      "experiment_number": 11,
+      "code": "E11",
+      "slug": "boyles-law-pressure-volume",
+      "title": "Study of Variation in Volume (V) with Pressure (P) for Air at Constant Temperature (P vs V and P vs 1/V)",
+      "aim_verbatim": "To study the variation in volume (V) with pressure (P) for a sample of air at constant temperature by plotting graphs between P and V, and between P and 1 V .",
+      "source_pdf": "kelm106.pdf",
+      "pdf_pages": [
+        1,
+        6
+      ],
+      "manual_pages": [
+        89,
+        94
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "2d_interactive",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "apparatus_description",
+        "discussion",
+        "observations_and_calculations",
+        "precautions",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-11.json"
+    },
+    {
+      "experiment_number": 12,
+      "code": "E12",
+      "slug": "surface-tension-capillary-rise",
+      "title": "Determination of Surface Tension of Water by Capillary Rise Method",
+      "aim_verbatim": "To determine the surface tension of water by capillary rise method.",
+      "source_pdf": "kelm106.pdf",
+      "pdf_pages": [
+        7,
+        10
+      ],
+      "manual_pages": [
+        95,
+        98
+      ],
+      "requires_graph": false,
+      "recommended_simulation_type": "2d_interactive",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "calculations",
+        "discussion",
+        "formulae_section",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-12.json"
+    },
+    {
+      "experiment_number": 13,
+      "code": "E13",
+      "slug": "viscosity-terminal-velocity-stokes-law",
+      "title": "Determination of Coefficient of Viscosity of a Liquid by Measuring Terminal Velocity of a Spherical Body",
+      "aim_verbatim": "To determine the coefficient of viscosity of a given liquid by measuring the terminal velocity of a spherical body.",
+      "source_pdf": "kelm106.pdf",
+      "pdf_pages": [
+        11,
+        15
+      ],
+      "manual_pages": [
+        99,
+        103
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "3d_threejs",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "discussion",
+        "graph_requirements",
+        "observations",
+        "precautions_and_sources_of_error",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-13.json"
+    },
+    {
+      "experiment_number": 14,
+      "code": "E14",
+      "slug": "newtons-law-of-cooling-curve",
+      "title": "Study of Relationship Between Temperature of a Hot Body and Time by Plotting a Cooling Curve",
+      "aim_verbatim": "To study the relationship between the temperature of a hot body and time by plotting a cooling curve.",
+      "source_pdf": "kelm107.pdf",
+      "pdf_pages": [
+        1,
+        5
+      ],
+      "manual_pages": [
+        104,
+        108
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "2d_interactive",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "apparatus_description",
+        "discussion",
+        "graph_requirements",
+        "observations",
+        "precautions",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional",
+        "theory"
+      ],
+      "reference_file": "experiments/exp-14.json"
+    },
+    {
+      "experiment_number": 15,
+      "code": "E15",
+      "slug": "sonometer-frequency-length-tension",
+      "title": "Sonometer: Relation Between Frequency and Length (Constant Tension) and Length and Tension (Constant Frequency)",
+      "aim_verbatim": "(i) To study the relation between frequency and length of a given wire under constant tension using a sonometer. (ii) To study the relation between the length of a given wire and tension for constant frequency using a sonometer.",
+      "source_pdf": "kelm107.pdf",
+      "pdf_pages": [
+        6,
+        10
+      ],
+      "manual_pages": [
+        109,
+        113
+      ],
+      "requires_graph": true,
+      "recommended_simulation_type": "3d_threejs",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "calculations_and_graph",
+        "discussion",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-15.json"
+    },
+    {
+      "experiment_number": 16,
+      "code": "E16",
+      "slug": "resonance-tube-velocity-of-sound",
+      "title": "Determination of Velocity of Sound in Air at Room Temperature Using a Resonance Tube",
+      "aim_verbatim": "To determine the velocity of sound in air at room temperature using a resonance tube.",
+      "source_pdf": "kelm107.pdf",
+      "pdf_pages": [
+        11,
+        15
+      ],
+      "manual_pages": [
+        114,
+        118
+      ],
+      "requires_graph": false,
+      "recommended_simulation_type": "2d_interactive",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "calculations",
+        "discussion",
+        "observations",
+        "precautions",
+        "principle",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-16.json"
+    },
+    {
+      "experiment_number": 17,
+      "code": "E17",
+      "slug": "specific-heat-capacity-method-of-mixtures",
+      "title": "Determination of Specific Heat Capacity of a Given (i) Solid and (ii) Liquid by the Method of Mixtures",
+      "aim_verbatim": "To determine the specific heat capacity of a given (i) and solid (ii) a liquid by the method of mixtures.",
+      "source_pdf": "kelm107.pdf",
+      "pdf_pages": [
+        16,
+        21
+      ],
+      "manual_pages": [
+        119,
+        124
+      ],
+      "requires_graph": false,
+      "recommended_simulation_type": "3d_threejs",
+      "present_sections": [
+        "aim",
+        "apparatus_and_materials",
+        "calculations",
+        "discussion",
+        "observations",
+        "precautions",
+        "principle_and_theory",
+        "procedure",
+        "result",
+        "self_assessment",
+        "sources_of_error",
+        "suggested_additional"
+      ],
+      "reference_file": "experiments/exp-17.json"
+    }
+  ]
+}

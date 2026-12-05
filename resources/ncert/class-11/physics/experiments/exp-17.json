@@ -1,0 +1,135 @@
+{
+  "experiment_number": 17,
+  "experiment_code": "E17",
+  "slug": "specific-heat-capacity-method-of-mixtures",
+  "title": "Determination of Specific Heat Capacity of a Given (i) Solid and (ii) Liquid by the Method of Mixtures",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm107.pdf",
+    "pdf_pages": [
+      16,
+      21
+    ],
+    "manual_pages": [
+      119,
+      124
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        16
+      ],
+      "text": "To determine the specific heat capacity of a given  (i) and solid\n(ii) a liquid by the method of mixtures."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        16
+      ],
+      "text": "Copper calorimeter with lid, stirrer and insulating cover (the lid\nshould have provision to insert thermometer in addition to the\nstirrer), two thermometers (0 °C to 100 °C or 110 °C with a least\ncount of 0.5 °C), a solid, preferably metallic (brass/copper/steel/\naluminium) cylinder which is insoluble in given liquid and water,\ngiven liquid, two beakers (100 mL and 250 mL), a heating device\n(heater/hot plate/gas burner); physical balance, spring balance with\nweight box (including fractional weights), a piece of strong non-\nflexible thread (25-30 cm long), water, laboratory stand, tripod stand\nand wire gauze."
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        16
+      ],
+      "text": "For a body of mass m and specific heat s, the amount of heat Q\nlost/gained by it when its temperature falls/rises by ∆t is given by\n∆Q = ms ∆t\nSpecific heat capacity: It is the amount of heat required to raise the\ntemperature of unit mass of a substance through 1°C. Its S.I unit is\nJkg–1 K–1.\nPrinciple of Calorimetry: If bodies of different temperatures are\nbrought in thermal contact, the amount of heat lost by the body at\nhigher temperature is equal to the amount of heat gained by the body\nat lower temperature, at thermal equilibrium, provided no heat is lost\nto the surrounding.\n(a) Specific heat capacity of given solid by method of mixtures"
+    },
+    "theory": {
+      "pdf_pages": [
+        16
+      ],
+      "text": "For a body of mass m and specific heat s, the amount of heat Q\nlost/gained by it when its temperature falls/rises by ∆t is given by\n∆Q = ms ∆t\nSpecific heat capacity: It is the amount of heat required to raise the\ntemperature of unit mass of a substance through 1°C. Its S.I unit is\nJkg–1 K–1.\nPrinciple of Calorimetry: If bodies of different temperatures are\nbrought in thermal contact, the amount of heat lost by the body at\nhigher temperature is equal to the amount of heat gained by the body\nat lower temperature, at thermal equilibrium, provided no heat is lost\nto the surrounding.\n(a) Specific heat capacity of given solid by method of mixtures"
+    },
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Heat Lost by Hot Body = Heat Gained by Cold Body",
+      "Specific Heat of Solid s = [(m_1 * s_c + (m_2 - m_1) * s_w) * (t_3 - t_1)] / [m_s * (t_2 - t_3)]",
+      "Specific Heat of Liquid s_l = [(m_s * s * (t_2 - t_3)) - (m_1 * s_c * (t_3 - t_1))] / [(m_2 - m_1) * (t_3 - t_1)]"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "text": "1. Set the physical balance and make sure there is no zero error.\n2. Weigh the empty calorimeter with stirrer and lid with the physical\nbalance/spring balance. Ensure that calorimeter is clean and dry.\nNote the  mass  m1 of the calorimeter. Pour the given water in the\ncalorimeter. Make sure that the quantity of water taken would be\nsufficient to completely submerge the given solid in it. Weigh the\ncalorimeter with water along with the stirrer and the lid and note\nits mass m2. Place the calorimeter in its insulating cover.\n3. Dip the solid in water and take it out. Now shake it to remove\nwater sticking to its surface. Weigh the wet solid with the physical\nbalance and note down its mass m3.\n4. Tie the solid tightly with the thread at its middle. Make sure that it\ncan be lifted by holding the thread without slipping.\nPlace a 250 mL beaker on the wire gauze kept on a tripod stand as\nshown in the Fig. E 17.1(a). Fill the beaker up to the half with\nwater. Now suspend the solid in the beaker containing water by\ntying the other end of the thread to a laboratory stand. The solid\nshould be completely submerged in water and should be atleast\n0.5 cm below the surface. Now heat the water with the solid\nsuspended in it [Fig. E 17.1 (a)].\nFig. E 17.1: Experimental setup for determining specific heat of a given solid\n5. Note the least count of the thermometer. Measure the temperature\nof the water taken in the calorimeter. Record the temperature t1 of\nthe water.\n6. Let the water in the beaker boil for about 5-10 minutes. Now\nmeasure the temperature t2 of the water with the other thermometer\nand record the same. Holding the solid with the thread tied to it,\nUNIT NAME\nremove it from the boiling water, shake it to remove water sticking\non it and quickly put it in the water in the calorimeter and replace\nthe lid immediately (Fig. E 17.1 (b)). Stir the water with the stirrer.\nMeasure the temperature of the water once equilibrium is attained,\nthat is, temperature of the mixture becomes constant. Record this\ntemperature as t3.\n1. Set the phyiscal balance and make sure there is no zero error.\n2. Weigh the empty calorimeter with stirrer and lid with the\nphysical balance/spring balance. Ensure that calorimeter is\nclean and dry. Note the mass m1 of the calorimeter. Pour the\ngiven liquid in the calorimeter. Make sure that the quantity of\nliquid taken would be sufficient to completely submerge the\nsolid in it. Weigh the calorimeter with liquid along with the\nstirrer and the lid and note its mass m2. Place the calorimeter\nin its insulating cover.\n3. Take a metallic cylinder whose specific heat capacity is known.\nDip it in water in a container and shake it to remove the water\nsticking to its surface. Weigh the wet solid with the physical balance\nand note down its mass m3.\n4. Tie the solid tightly with the thread at its middle. Make sure that it\ncan be lifted by holding the thread without slipping.\nPlace a 250 mL beaker on the wire gauze kept on a tripod stand\nas shown in Fig. E 17.1(a). Fill the beaker up to half with water.\nNow suspend the solid in the beaker containing water by tying\nthe other end of the thread to a laboratory stand. The solid should\nbe completely submerged in water and should be atleast 0.5 cm\nbelow the surface. Now heat the water with the solid suspended in\nit [Fig. E 17.1(a)].\n5. Note the least count of the thermometer. Measure the temperature\nof the water taken in the calorimeter. Record the temperature t1 of\nthe water.\n6. Let the liquid in the beaker boil for about 5-10 minutes. Now\nmeasure the temperature t2 of the liquid with the other thermometer\nand record the same. Holding the solid with the thread tied to it\nremove it from the boiling water, shake it to remove water sticking\non it and quickly put it in the liquid in the calorimeter and replace\nthe lid immediately [Fig. E 17.1(b)]. Stir it with the stirrer. Measure\nthe temperature of the liquid once equilibrium is attained, that is,\ntemperature of the mixture becomes constant. Record this\ntemperature as t3."
+    },
+    "observations": {
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ],
+      "text": "Mass of the empty calorimeter with stirrer (m1)\n= ... g\nMass of the calorimeter with water (m2)\n= ... g\nMass of solid (m3)\n= ... g\nInitial temperature of the water (t1)\n= ... °C = ... K\nTemperature of the solid in boiling water (t2)\n= ... °C = ... K\nTemperature of the mixture (t3)\n= ... °C\nSpecific heat capacity of material of calorimeter s1 = ... J kg–1 °C–1 (J kg–1 K–1)\nSpecific heat capacity of water (s)\n=  ... J kg–1 K–1\nMass of the empty calorimeter with stirrer (m1) = ... g\nMass of the calorimeter with liquid (m2)\n= ... g\nMass of solid (m3)\n= ... g\nInitial temperature of the liquid (t1)\n=  °C\n= ... K\nTemperature of the solid in boiling water (t2)\n=  °C\n= ... K\nTemperature of the mixture (t3)\n= °C\n= ... K\nSpecific heat capacity of material of calorimeter s1= ... J kg–1 °C–1 (J kg–1 K–1)\nSpecific heat capacity of solid (s0)\n=  ... J kg–1 K–1\nUNIT NAME"
+    },
+    "calculations": {
+      "pdf_pages": [
+        18,
+        20
+      ],
+      "text": "1. Mass of the water in calorimeter (m2 – m1) = ... g = ... kg\n2. Change in temperature of liquid and calorimeter (t3 – t1) =  ... °C\n3. Change in temperature of solid (t2 – t3) =  ... °C\nHeat given by solid in cooling from t2 to t3.\n= Heat gained by liquid in raising its temperature from t1 to t3 +\nheat gained by calorimeter in raising its temperature from t1 to t3.\nm3so (t2 – t3) = (m2 – m1) s (t2 – t1) + m1s1 (t3 – t1)\n(\n)\no\nm – m\ns(t\nt )\nm s (t\nt )\ns\nm (t\nt )\n−\n+\n−\n=\n−\n= ... J kg–1 °C–1\n(b) Specific heat capacity of given liquid by method of mixtures\n1. Mass of the liquid in calorimeter (m2 – m1) = ... g = ... kg\n2. Change in temperature of liquid and calorimeter (t3 – t1) = ... °C\n3. Change in temperature of solid (t2 – t3) =  ... °C\nHeat given by solid in cooling from t2 to t3.\n= Heat gained by liquid in raising its temperature from t1 to t3 +\nheat gained by calorimeter in raising its temperature from t1 to t3.\nm3so (t2 – t3) = (m2 – m1) s (t2 – t1) + m1s1 (t3 – t1)\n0\nm s (t\nt ) – m s (t\nt )\ns\n(m\nm )(t\nt )\n−\n−\n=\n−\n−\n= ... J kg–1 °C–1"
+    },
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        20
+      ],
+      "text": "(a) The specific heat of the given solid is ... J kg–1 K–1 within\nexperimental error.\n(b) The specific heat of the given liquid is ... J kg–1 K–1 within\nexperimental error."
+    },
+    "precautions": {
+      "pdf_pages": [
+        20,
+        21
+      ],
+      "text": "1. Physical balance should be in proper working condition and ensure\nthat there is no zero error.\n2. The two thermometers used should be of the same range and least\ncount.\n3. The solid used should not be chemically reactive with the liquid\nused or water.\n4. The calorimeter should always be kept in its insulated cover and at\na sufficient distance from the source of heat and should not be\nexposed to sunlight so that it absorbs no heat from the surrounding.\n5. The solid should be transferred quickly so that its temperature is\nsame as recorded when it is dropped in the liquid.\n6. Liquid should not be allowed to splash while  dropping the solid\nin it in the calorimeter. It is advised that the solid should be lowered\ngently into the liquid with the help of the thread tied to it.\n7. While measuring the temperature, the thermometers should always\nbe held in vertical position. The line of sight should be\nperpendicular to the mercury level while recording the temperature."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        21
+      ],
+      "text": "1. Radiation losses cannot be completely eliminated.\n2. Heat loss that takes place during the short period while transferring\nhot solid into calorimeter, cannot be accounted for.\n3. Though mercury in the thermometer bulb has low specific heat, it\nabsorbs some heat.\n4. There may be some error in measurement of mass and temperature."
+    },
+    "discussion": {
+      "pdf_pages": [
+        21
+      ],
+      "text": "1. There may be some heat loss while transferring the solid, from\nboiling water to the liquid kept in the calorimeter. Heat loss may\nalso occur due to time lapsed between putting of hot solid in\ncalorimeter and replacing its lid.\n2. The insulating cover of the calorimeter may not be a perfect\ninsulator.\n3. Error in measurement of mass of calorimeter, calorimeter with liquid\nand that of the solid may affect the calculation of specific heat\ncapacity of the liquid.\n4. Calculation of specific heat capacity of the liquid may also be\naffected by the error in measurement of temperatures.\n5. Even though the metal piece is kept in boiling water, it may not\nhave exactly the same temperature as that of boiling water."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        21
+      ],
+      "text": "1. What is water equivalent?\n2. Why do we generally use a calorimeter made of copper?\n3. Why is it important to stir the contents before taking the\ntemperature of the mixture?\n4. Is specific heat a constant quantity?\n5. What is thermal equilibrium?"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        21
+      ],
+      "text": "We can verify the principle of calorimetry, if specific heat capacity of the\nsolid and the liquid are known."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "calculations",
+    "discussion",
+    "observations",
+    "precautions",
+    "principle_and_theory",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "3d_threejs",
+    "requires_graph": false,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 17"
+  }
+}

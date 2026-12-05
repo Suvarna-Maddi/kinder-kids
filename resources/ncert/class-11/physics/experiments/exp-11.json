@@ -1,0 +1,127 @@
+{
+  "experiment_number": 11,
+  "experiment_code": "E11",
+  "slug": "boyles-law-pressure-volume",
+  "title": "Study of Variation in Volume (V) with Pressure (P) for Air at Constant Temperature (P vs V and P vs 1/V)",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm106.pdf",
+    "pdf_pages": [
+      1,
+      6
+    ],
+    "manual_pages": [
+      89,
+      94
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "To study the  variation in volume (V) with pressure (P) for a sample of\nair at constant temperature by plotting graphs between P and V, and\nbetween P and 1\nV\n."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "Boyle’s law apparatus, Fortin’s Barometer, Vernier Callipers,\nthermometer, set square and spirit level."
+    },
+    "apparatus_description": {
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "text": "The Boyle’s law apparatus consists\nof two glass tubes about 25 cm long\nand 0.5 cm in diameter (Fig. E11.1).\nOne tube AB is closed at one end\nwhile the other CD is  open. The two\ntubes are drawn into a fine opening\nat the other end (B and D). The ends\nB and D are connected by a thick\nwalled rubber tubing. The glass\ntube AB is fixed vertically along the\nmetre scale. The other tube CD can\nbe moved vertically along a vertical\nrod and may be fixed to it at any\nheight with the help of screw S.\nThe tube CD, AB and rubber tubing\nare filled with mercury. The closed\ntube AB traps some air in it. The\nvolume of air is proportional to the\nlength of air column as it is of\nuniform cross section.\nThe apparatus is fixed on a\nhorizontal platform with a vertical\nstand. The unit is provided with\nlevelling screws.\nFig. E11.1: Boyle’s law apparatus"
+    },
+    "principle": null,
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Boyle's Law: P * V = constant (at constant temperature)",
+      "P = H +/- h (in cm of Hg)",
+      "P vs 1/V yields a straight line passing through origin"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        2,
+        3,
+        4
+      ],
+      "text": "(a)\nMeasurement of Pressure:\nThe pressure of the enclosed air in tube AB is measured by noting the\ndifference (h) in the mercury levels (X and Y) in the two tubes AB and\nCD (Fig. E11.2). Since liquid in interconnected vessels have the same\npressure at any horizontal level,\nP (Pressure of enclosed air) = H ± h\nwhere H is the atmospheric pressure.\nFig. E 11.2 : Pressure of air in tube AB = H + h\nFig. E 11.3 : Volume of trapped air in tube AB\n(E 11.1)\n(b)\nMeasurement of volume of trapped air\nIn case the closed tube is not graduated.\nVolume of air in tube\n= Volume of air in length PR – Volume of air in curved\nportion PQ\nLet r be the radius of the tube\nVolume of curved portion = volume of the hemisphere of radius r\nr\nr\n=\n×\nπ\n=\nπ\nVolume of PQ = πr2 × r = πr3\nerror in volume\nr\nr\nr\n= π\nπ\n=\nπ\n– 3\nresulting error in length\nr / r\nr\n=\nπ\nπ\n=\nUNIT NAME\ncorrection in length\n–\nr\n–\nPQ\n=\n=\nThis should be subtracted from the measured length l .\nBoyle’s law: At a constant temperature, the pressure exerted by an\nenclosed mass of gas is inversely proportional to its volume.\nP\nV\nα\nor\nPV = constant\nHence the P – V graph is a curve while that of\n–\nP\nV\nis a straight line.\n(c)\nMeasurement of volume of air for a given pressure.\n1. Note the temperature of the room with a thermometer.\n2. Note the atmospheric pressure using Fortin’s Barometer\n(Project P-9).\n3. Set the apparatus vertically using the levelling screws and\nspirit level.\n4. Slide the tube CD to adjust the mercury level at the same level as\nin AB. Use set square to read the upper convex meniscus of\nmercury.\n5. Note the reading of the metre scale corresponding to the top end\nof the closed tube P and that of level Q where its curvature just\nends. Calculate 1\n3 PQ and note it.\n6. Raise CD such that the mercury level in tubes AB and CD is\ndifferent. Use the set square to carefully read the meniscus X\nand Y of mercury in tube AB and CD. Note the difference h in the\nmercury level.\n7. Repeat the adjustment of CD for 5 more values of ‘h’. This should\nbe done slowly and without jerk. Changing the position of CD\nwith respect to AB slowly ensures that there is no change in\ntemperature, otherwise the Boyle’s law will not be valid.\n8. Use the Vernier Callipers to determine the diameter of the closed\ntube AB and hence find ‘r’, its radius 1\n3 PQ = 1\n3 r.\n9. Record your observations in the Table E 11.1.\n10. Plot graphs (i) P versus V and (ii) P versus 1\nV\n, interpret the graphs.\n(E 11.2)\n(E 11.3)"
+    },
+    "observations": {
+      "pdf_pages": [
+        4
+      ],
+      "text": "1.\nRoom temperature = ... °C.\n2.\nAtmospheric pressure as observed from the Fortins Barometer\n= ... cm of Hg.\n3.\nFor correction in level l due to curved portion of tube AB\n(a) Reading for the top of the closed tube AB (P) = ... cm.\nReading where the uniform portion of the tube AB begins (or the\ncurved portion ends) (Q) = ... cm.\nDifference (P – Q) = r = ... cm.\nCorrection = 1\nr = ...\nOR\n(b) Diameter of tube AB = d = ... cm.\nradius r = 1\n2 d = ... cm.\ncorrection for level l = 1\n3 r"
+    },
+    "calculations": {
+      "pdf_pages": [
+        4
+      ],
+      "text": "1.\nRoom temperature = ... °C.\n2.\nAtmospheric pressure as observed from the Fortins Barometer\n= ... cm of Hg.\n3.\nFor correction in level l due to curved portion of tube AB\n(a) Reading for the top of the closed tube AB (P) = ... cm.\nReading where the uniform portion of the tube AB begins (or the\ncurved portion ends) (Q) = ... cm.\nDifference (P – Q) = r = ... cm.\nCorrection = 1\nr = ...\nOR\n(b) Diameter of tube AB = d = ... cm.\nradius r = 1\n2 d = ... cm.\ncorrection for level l = 1\n3 r"
+    },
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        4,
+        5
+      ],
+      "text": "1.\nWithin experimental limits, the graph between P and V is a curve.\n2.\nWithin experimental limits, the product PV is a constant (from the\ncalculation).\nTable E 11.1 : Measurement of Pressure and Volume of enclosed air\nLevel of\nmercury\nin closed\ntube AB\nX (cm of\nHg)\nS.\nNo.\nLevel of\nmercury\nin open\ntube\nCD\nY (cm\nof Hg)\nPressure\ndifference\nh = X–Y\n(cm of\nHg)\nPressure of\nair in\nAB = H ± h\n(cm of Hg)\nVolume\nof air\nXA\nPV or\nP × l\n1/V\nor\nl\nNote: H ± h must be considered according to the levels X and Y taking\ninto account whether the pressure of air in AB will be more than\natmospheric pressure or less.\nl\nr\n– 1\n\n\n\n\nUNIT NAME\nFig. E11.4 : Graph between Volume, V\nand pressure, P\nFig. E11.5 : Graph between\nV and pressure P\nNote that Fig. E 11.4 shows that the graph between P and V is a curve\nand that between P and\nV is a straight line (Fig. E 11.5).\n3.\nThe graph P and\nV is a straight line showing that the pressure of\na given mass of enclosed gas is inversely proportional to its volume\nat constant temperature."
+    },
+    "precautions": {
+      "pdf_pages": [
+        5
+      ],
+      "text": "1. The apparatus should be kept covered when not in use.\n2. The apparatus should not be shifted in between observations.\n3. While measuring the volume of the air, correction for the curved\nportion of the closed tube should be taken into account.\n4. Mercury used should be clean and not leave any trace on the glass.\nThe open tube should be plugged with cotton wool when not in\nuse.\n5.\nThe set square should be placed tangential to the upper meniscus\nof the mercury for determining its level."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "text": "1.\nThe enclosed air may not be dry.\n2.\nAtmospheric pressure and temperature of the laboratory may\nchange during the course of the experiment.\n3.\nThe closed end of the tube AB may not be hemispherical.\n4.\nThe mercury may be oxidised due to exposure to atmosphere."
+    },
+    "discussion": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "1.\nThe apparatus should be vertical to ensure that the difference in\nlevel (h) is accurate.\n2.\nThe diameter of the two glass tubes may or may not be the same\nbut the apparatus should be vertical.\n3.\nThe open tube CD should be raised or lowered gradually to ensure\nthat the temperature of the enclosed air remains the same.\n4.\nThe readings should be taken in order (above and below the\natmospheric pressure). This ensures wider range of consideration,\nalso if they are taken slowly the atmospheric pressure and\ntemperature over the duration of observation remain the same. So\ntime should not be wasted.\n5.\nWhy should the upper meniscus of mercury in the two tubes\nrecorded carefully using a set square?"
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "1.\nPlot 1\nV versus ‘h’ graph and determine the value of 1\nV when h = 0.\nCompare this to the value of atmospheric pressure. Give a suitable\nexplanation for your result.\n2.\nComment on the two methods used for estimation of the volume\nof the curved portion of the closed tube. What are the assumptions\nmade for the two methods?\n3.\nIf the diameter of tube AB is large, why would the estimation of\nthe curved portion be unreliable?\n4.\nThe apparatus when not in use should be kept covered to avoid\ncontamination of mercury in the open tube. How will oxidation of\nmercury affect the experiment?"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        6
+      ],
+      "text": "1.\nTilt apparatus slightly and note the value of ‘h’ for two or three\nvalues of X and Y.\n2.\nTake a glass U tube. Fill it with water. Pour oil in one arm. Note the\ndifference in level of water, level of oil and water in the two arms.\nDeduce the density of oil. What role does atmospheric pressure\nplay in this experiment?"
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "apparatus_description",
+    "discussion",
+    "observations_and_calculations",
+    "precautions",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_interactive",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 11"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "experiment_number": 16,
+  "experiment_code": "E16",
+  "slug": "resonance-tube-velocity-of-sound",
+  "title": "Determination of Velocity of Sound in Air at Room Temperature Using a Resonance Tube",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm107.pdf",
+    "pdf_pages": [
+      11,
+      15
+    ],
+    "manual_pages": [
+      114,
+      118
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        11
+      ],
+      "text": "To determine the velocity of sound in air at room temperature using a\nresonance tube."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        11
+      ],
+      "text": "Resonance tube apparatus, a tuning fork of known frequency\n(preferably of 480 Hz or 512 Hz), a rubber pad, a thermometer, spirit\nlevel, a set-square, beaker and water."
+    },
+    "apparatus_description": null,
+    "principle": {
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "text": "When a vibrating tuning fork of known frequency ν  is\nheld over the top of an air column in a glass tube AB (Fig.\nE 16.1), a standing wave pattern could be formed in the\ntube. Under the right conditions, a superposition between\na forward moving and reflected wave occurs in the tube to\ncause resonance. This gives a very noticeable rise in the\namplitude, or loudness, of the sound. In a closed organ\npipe like a resonance tube, there is a zero amplitude point\nat the closed end (Fig. E 16.2). For resonance to occur, a\nnode must be formed at the closed end and an antinode\nmust be formed at the open end. Let the first loud sound\nbe heard at length l1 of the air column [Fig. E 16.2(a)].\nThat is, when the natural frequency of the air column of\nlength l1 becomes equal to the natural frequency of the\ntuning fork, so that the air column vibrates with the\nmaximum amplitude. In fact the length of air column\nvibrating is slightly longer than the length of the air column\nin tube AB. Thus,\n4 = l + e\nλ\nwhere e (= 0.6 r, where r =  radius of the glass tube)  is the end correction\nfor the resonance tube and  λ is the wave-length of the sound produced\nby the tuning fork.\nNow on further lowering the closed end of the tube AB, let the second\nresonance position be heard at length l2 of the air column in the tube\nUNIT NAME\n[Fig. E 16.2(b)]. This length l2 would\napproximately be equal to three quarters of\nthe wavelength. That is,\n(E 16.2)\n4 = l + e\nλ\nSubtracting Eq. (E 16.l) from Eq. (E 16.2)\ngives\n(E. 16.3)\nλ = 2 (l2–l1 )\nThus, the velocity of sound in air at\nroom temperature (v = νλ) would be\nv = 2ν (l 2 – l 1)."
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "l_1 + e = lambda / 4, l_2 + e = 3 * lambda / 4",
+      "lambda = 2 * (l_2 - l_1)",
+      "Velocity of Sound v = 2 * nu * (l_2 - l_1)"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "text": "ADJUSTMENT OF RESONANCE TUBE\nThe apparatus usually consists of a narrow glass tube about a metre\nlong and 5 cm in diameter, rigidly fixed in its vertical position with a\nwooden stand. The lower end of this tube is attached to a reservoir by\na rubber tube. Using a clamp, the reservoir can be made to slide up\nor down along a vertical rod. A pinch cock is provided with the rubber\ntube to keep the water level (or the length of air column) fixed in the\ntube. A metre scale is also fixed along  the tube. The whole apparatus\nis fixed on a horizontal wooden base that can be levelled using the\nscrews provided at the bottom. Both the reservoir and tube contain\nwater. When reservoir is raised the length of the air column in the\ntube goes down, and when it is lowered the length of the air column in\nthe tube goes up. Now:–\n1. Set the resonance tube vertical with the help of a spirit level and\nlevelling screws provided at the bottom of the wooden base of the\napparatus.\n2. Note the room temperature with a thermometer.\n3. Note the frequency ν of given tuning fork.\n4. Fix the reservoir to the highest point of the vertical rod with the\nhelp of clamp.\nDe--termination of First Resonance Position\n5. Fill the water in the reservoir such that the level of water in the\ntube reaches up to its open end.\n6. Close the pinch cock and lower down the position of reservoir on\nthe vertical rod.\n7. Gently strike the given tuning fork on a rubber pad and put\nit nearly one cm above the open end of the tube. Keep both the\nFig. E 16.2: Vibrations in a resonance tube\nprongs of the tuning fork parallel to the ground and lying one\nabove the other so that the prongs vibrate in the vertical plane.\nTry to listen the sound being produced in the tube. It may not\nbe audible in this position.\n8. Slowly loosen the pinch cock to let the water level fall in the\ntube  very slowly. Keep bringing the tuning fork near the open\nend of the resonance tube, notice the increasing  loudness of\nthe sound.\n9. Repeat steps 7 and 8 till you get the exact position of water\nlevel in the tube for which the intensity of sound being produced\nin the tube is maximum. This corresponds to the first resonance\nposition or fundamental node, if the length of air column is\nminimum. Close the pinch cock at this position and note the\nposition of water level or length l1 of  air column in the tube\n[Fig. E 16.2]. This is the determination of first resonance\nposition while the level of water is falling in the tube.\n10. Repeat steps (5) to (9) to confirm the first resonance position.\n11. Next find out the first resonance position by gradually raising\nthe level of water in resonance tube, and holding the vibrating\ntuning fork continuously on top of its open end. Fix the tube\nat the position where the sound of maximum intensity is heard.\nDetermination of Second Resonance Position\n12. Lower the position of the water level further in the resonance tube\nby sliding down the position of reservoir on the vertical stand and\nopening the pinch cock till the length of air column in the tube\nincreases about three times of the length l1.\n13. Find out the second resonance position and determine the length\nof air column l2 in the tube with the same tuning fork having\nfrequency ν1 and confirm the length l2 by taking four readings,\ntwo when the level of water is falling and the other two when the\nlevel of water is rising in the tube.\n14. Repeat steps (5) to (13) with a second tuning fork having frequency\nν2 and determine the first and second resonance positions.\n15. Calculate the velocity of sound in each case."
+    },
+    "observations": {
+      "pdf_pages": [
+        13,
+        14
+      ],
+      "text": "1. Temperature of the room θ = ... o C\n2. Frequency of first tuning fork , ν1\n= ... Hz\n3. Frequency of second tuning fork, ν2 = ... Hz\nUNIT NAME"
+    },
+    "calculations": {
+      "pdf_pages": [
+        14
+      ],
+      "text": "(i) For first tuning fork having frequency ν1  = ... Hz\nVelocity of sound in air v1 = 2 ν1 (l2– l1) = ... ms–1\n(ii) For second tuning fork having frequency ν2  = ... Hz\nVelocity of sound in air v2 = 2ν2  (l2– l1)  = ... ms–1\nObtain the mean velocity v of sound in air."
+    },
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        14
+      ],
+      "text": "The velocity of sound v in air at room temperature is\nms\n–\nv + v = ..."
+    },
+    "precautions": {
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "text": "1. The resonance tube should be kept vertical using the levelling\nscrews.\n2. The experiment should be performed in a quiet atmosphere so\nthat the resonance positions may be identified properly.\n3. Striking of tuning fork on rubber pad must be done very gently.\n4. The lowering and raising of water level in the resonance tube should\nbe done very slowly.\n5. The choice of frequencies of the tuning forks being used should be\nsuch that the two resonance positions may be achieved in the air\ncolumn of the resonance tube.\n6. The vibrating tuning fork must be kept about 1 cm above the top\nof the resonance tube. In any case it should not touch the walls of\nthe resonance tube.\nTable E 16.1: Determination of length of the resonant air columns\nFrequency of\ntuning fork\nused\nS.\nNo.\nlength l1 for the first\nresonance position of\nthe tube\nlength l2 for the\nsecond resonance\nposition of the tube\nWater\nlevel is\nfalling\nWater\nlevel is\nrising\nMean\nlength,\nl1 cm\nWater\nlevel is\nfalling\nWater\nlevel is\nrising\nMean\nlength,\nl2 cm\nν1 = ... Hz\nν2 = ... Hz\n7. The prongs of the vibrating tuning fork must be kept parallel to\nthe ground and keeping one over the other so that the vibrations\nreaching the air inside the tube are vertical.\n8. Room temperature during the performance of experiment should\nbe measured two to three times and a mean value should be taken."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1. The air inside the tube may not be completely dry and the presence\nof water vapours in the air column may exhibit a higher value of\nvelocity of sound.\n2. Resonance tube must be of uniform area of cross-section.\n3. There must be no wind blowing in the room."
+    },
+    "discussion": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1. Loudness of sound in second resonance position is lower than the\nloudness in first resonance. We determine two resonance positions\nin this experiment to apply end correction. But the experiment\ncan also be conducted by finding first resonance position only\nand applying end correction in resonating length as e = 0.6 r.\n2. For a given tuning fork, change in the resonating length of air\ncoloumn in 2nd resonance does not change the frequency,\nwavelength or velocity of sound. Thus, the second resonance is\nnot the overtone of first resonance."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1. Is the velocity of sound temperature dependent? If yes, write the\nrelation.\n2. What would happen if resonance tube is not vertical?\n3. Name the phenomenon responsible for the resonance in this\nexperiment.\n4. Write two other examples of resonance of sound from day to\nday life."
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        15
+      ],
+      "text": "1.\nCalculate the end correction in the resonance tube.\n2.\nCompare the end correction required for the resonance tubes of\ndifferent diameters and study the relation between the end correction\nand the diameter of  the tube.\n3.\nPerform the same experiment with an open pipe."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "calculations",
+    "discussion",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_interactive",
+    "requires_graph": false,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 16"
+  }
+}

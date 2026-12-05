@@ -1,0 +1,126 @@
+{
+  "experiment_number": 5,
+  "experiment_code": "E5",
+  "slug": "parallelogram-law-of-vector-addition",
+  "title": "Measurement of the Weight of a Given Body Using the Parallelogram Law of Vector Addition",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm102.pdf",
+    "pdf_pages": [
+      33,
+      37
+    ],
+    "manual_pages": [
+      55,
+      59
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        33
+      ],
+      "text": "Measurement of the weight of a given body (a wooden block) using\nthe parallelogram law of vector addition."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        33
+      ],
+      "text": "The given body with hook, the parallelogram law of vector apparatus\n(Gravesand's apparatus), strong thread, slotted weights (two sets),\nwhite paper, thin mirror strip, sharp pencil."
+    },
+    "apparatus_description": {
+      "pdf_pages": [
+        33,
+        34
+      ],
+      "text": "Gravesand's apparatus: It consists of a wooden board fixed\nvertically on two wooden pillars as shown in Fig. E 5.1 (a). Two pulleys\nP1 and P2 are provided on its two sides near the upper edge of the\nboard. A thread carrying hangers for addition of slotted weights is\nmade to pass over the pulleys so that two forces P and Q can be applied\nby adding weights in the hangers. By suspending the given object,\nwhose weight is to be determined, in the middle of the thread, a third\nforce X is applied."
+    },
+    "principle": {
+      "pdf_pages": [
+        34
+      ],
+      "text": "Working of this apparatus is based on the parallelogram  law of\nvector addition. The law states that \"when two forces act\nsimultaneously at a point and are represented in magnitude and\ndirection by the two adjacent sides of a parallelogram, then the\nresultant of forces can be  represented both in magnitude and\ndirection by the diagonal of the parallelogram passing through the\npoint of application of the two forces.\nLet P and Q be the magnitudes of the two forces and θ the angle be-\ntween them. Then the resultant R of P and Q is given by\nθ\nR\nP\nPQ\n=\n+ Q + 2\ncos\nIf two known forces P and Q and a third unknown force due to the\nweight of the given body are made to act at a point O [Fig. 5.1 (a)]\nsuch that they are in equilibrium, the unknown force is equal to\nthe resultant of the two forces. Thus, the weight of a given body\ncan be found."
+    },
+    "theory": null,
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Resultant R = sqrt(P^2 + Q^2 + 2 * P * Q * cos(theta))",
+      "At equilibrium, Unknown Weight W = R (equal in magnitude, opposite in direction)"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        34,
+        35
+      ],
+      "text": "1. Set the board of Gravesand's apparatus in vertical position by\nusing a plumb-line. Ensure that the pulleys are moving\nsmoothly. Fix a sheet of white paper on the wooden board with\ndrawing pins.\n2. Take a sufficiently long piece of string and tie the two hangers at\nits ends. Tie another shorter string in the middle of the first string\nto make a knot at 'O'. Tie the body of unknown weight at the\nother end of the string. Arrange them on the pulley as shown in\nFig. E 5.1 (a) with slotted weights on the hangers.\n3. Add weights in the hangers such that the junction of the threads\nis in equilibrium in the lower half of the paper. Make sure that\nneither the weights nor the threads touch the board or\nthe table.\n4. Bring the knot of the three threads to position of no-friction. For\nthis, first bring the knot to a point rather wide off its position of\nno-friction. On leaving there, it moves towards the position of\nno-friction because it is not in equilibrium. While it so moves,\ntap the board gently. The point where the knot thus come to rest\nis taken as the  position of no-friction, mark this point. Repeat\nthe procedure several times. Each time let the knot approach the\nposition of no-friction from a different direction and mark the\npoint where it comes to rest. Find by judgement the centre of\nthose points which are close together. Mark this centre as O.\nUNIT NAME\n5. To mark the direction of the force acting along a string, place a\nmirror strip below the string on the paper . Adjust the position of\nthe eye such that there is no parallax between the string and its\nimage. Mark the two points A1 and A2 at the edges of the mirror\nwhere the image of the string leaves the mirror [Fig E 5.1 (b)].\nSimilarly, mark the directions of other two forces by points B1 and\nB2 and by points X1 and X2 along the strings OB and OX\nrespectively.\n6. Remove the hangers and note the weight of each hanger and slotted\nweights on them.\n7. Place the board flat on the table with paper on it. Join the three\npairs of points marked on the paper and extend these lines to\nmeet at O. These three lines represent the directions of the three\nforces.\n8. Choose a suitable scale, say 0.5 N (50 g wt) = 1cm and cut off\nlength OA and OB to represent forces P and Q respectively acting\nat point O. With OA and OB as adjacent sides, complete the\nparallelogram OACB. Ensure that the scale chosen is such that\nthe parallelogram  covers the maximum area of the sheet.\n9. Join points O and C. The length of OC will measure the weight of\nthe given body. See whether OC is along the straight line XO. If\nnot, let it meet BC at some point C′ . Measure the angle COC′ .\n10.Repeat the steps 1 to 9 by suspending two different sets of weights\nand calculate the mean value of the unknown weight."
+    },
+    "observations": {
+      "pdf_pages": [
+        35,
+        36
+      ],
+      "text": "Weight of each hanger = ... N\nScale, 1cm\n= ... N\nTable E 5.1: Measurement of weight of given body\nForce P = wt\nof (hanger +\nslotted\nweight)\nForce Q = wt\nof (hanger +\nslotted weight\nLength OC\n= L\nUnknown\nweight X =\nL × s\nAngle COC′\nS.\nNo.\nP\n(N)\nOA\n(cm)\nQ\n(N)\nOB\n(cm)\n(cm)\n(N)"
+    },
+    "calculations": null,
+    "graph_requirements": null,
+    "result": {
+      "pdf_pages": [
+        36
+      ],
+      "text": "The weight of the given body is found to be ... N."
+    },
+    "precautions": {
+      "pdf_pages": [
+        36
+      ],
+      "text": "1. Board of Gravesand's apparatus is perpendicular to table on which\nit is placed, by its construction. Check up by plumb line that it is\nvertical. If it is not, make table top horizontal by putting packing\nbelow appropriate legs of table.\n2. Take care that pulleys are free to rotate, i.e., have little friction\nbetween pulley and its axle."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        36
+      ],
+      "text": "1. Friction at the pulleys may persist even after oiling.\n2. Slotted weights may not be accurate.\n3. Slight inaccuracy may creep in while marking the position of\nthread."
+    },
+    "discussion": {
+      "pdf_pages": [
+        36,
+        37
+      ],
+      "text": "1. The Gravesand's apparatus can also be used to verify the\nparallelogram law of vector addition for forces as well as\ntriangle law of vector addition. This can be done by using the\nsame procedure by replacing the unknown weight by a\nstandard weight.\n2. The method described above to find the point of no-friction for the\njunction of three threads is quite good experimentally. If you like\nto check up by an alternative method, move the junction to\nextreme left, extreme right, upper most and lower most positions\nwhere it can stay and friction is maximum. The centre of these\nfour positions is the point of no-friction.\n3. What is the effect of not locating the point of no-friction accurately?\nIn addition to the three forces due to weight, there is a fourth\nforce due to friction. These four are in equilibrium. Thus, the\nresultant of P and Q may not be vertically upwards, i.e., exactly\nopposite to the direction of X.\n4. It is advised that values of P and Q may be checked by spring\nbalance as slotted weights may have large error in their marked\nvalue. Also check up the result for X by spring balance.\nUNIT NAME"
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        37
+      ],
+      "text": "1. State parallelogram law of vector addition.\n2. Given two forces, what could be the\n(a) Maximum magnitude of resultant force.\n(b) Minimum magnitude of resultant force.\n3. In which situation this parallelogram can be a rhombus.\n4. If all the three forces are equal in magnitude, how will the\nparallelogram modify?\n5. When the knot is in equilibrium position, is any force acting on\nthe pulleys?"
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        37
+      ],
+      "text": "1.\nInterchange position of  the body of unknown weight with either of\nthe forces and then find out the weight of that body.\n2.\nKeeping the two forces same and by varying the unknown weight,\nstudy the angle between  the two forces.\n3.\nSuggest suitable method to estimate the density of material of a\ngiven cylinder using parallelogram law of vectors.\n4.\nImplement parallelogram law of vectors in the following situations:-\n(a) Catapult\n(b) Bow and arrow\n(c) Hand gliding\n(d) Kite\n(e) Cycle pedalling"
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "apparatus_description",
+    "discussion",
+    "observations",
+    "precautions",
+    "principle",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_vector_interactive",
+    "requires_graph": false,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 5"
+  }
+}

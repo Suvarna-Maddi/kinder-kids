@@ -1,0 +1,132 @@
+{
+  "experiment_number": 14,
+  "experiment_code": "E14",
+  "slug": "newtons-law-of-cooling-curve",
+  "title": "Study of Relationship Between Temperature of a Hot Body and Time by Plotting a Cooling Curve",
+  "source_trace": {
+    "board": "NCERT",
+    "class": "11",
+    "subject": "Physics",
+    "academic_session": "2025-26",
+    "source_pdf": "kelm107.pdf",
+    "pdf_pages": [
+      1,
+      5
+    ],
+    "manual_pages": [
+      104,
+      108
+    ]
+  },
+  "sections": {
+    "aim": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "To study the relationship between the temperature of a hot body and\ntime by plotting a cooling curve."
+    },
+    "apparatus_and_materials": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "Newton’s law of cooling apparatus  that includes a copper calorimeter\nwith a wooden lid having two holes for inserting a thermometer and a\nstirrer and an open double – walled vessel, two celsius thermometers\n(each with least count 0.5 oC or 0.1 oC), a stop clock/watch, a heater/\nburner, liquid (water), a clamp stand, two rubber stoppers with holes,\nstrong cotton thread and a beaker."
+    },
+    "apparatus_description": {
+      "pdf_pages": [
+        1
+      ],
+      "text": "As shown in Fig. E 14.1, the law of cooling\napparatus has a double walled container, which\ncan be closed by an insulating lid. Water filled\nbetween double walls ensures that the temperature\nof the environment  surrounding the calorimeter\nremains  constant. Temperature of the liquid and\nthe calorimeter also remains constant for a fairly\nlong period of time so that temperature\nmeasurement is feasible. Temperature of water in\ncalorimeter and that of water between double walls\nof container is recorded by two thermometers."
+    },
+    "principle": null,
+    "theory": {
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "text": "The rate at which a hot body loses heat is directly\nproportional to the difference between the\ntemperature of the hot body and that of its\nsurroundings and depends on the nature of\nmaterial and the surface area of the body.  This is\nNewton’s law of cooling.\nFor a body of mass m and specific heat s, at its initial temperature θ\nhigher than its surrounding’s temperature θo, the rate of loss of heat\nUNIT NAME\nis d\nd\nQ\nt\n, where dQ is the amount of heat lost by the hot body to its\nsurroundings in a small interval of time.\nFollowing Newton’s law of cooling we have\nRate of loss of heat,\nd\nd\nQ\nt = – k  (θ – θo)\nAlso\nd\nd\nQ\nt = ms\nd\ndt\nθ\nUsing Eqs. (E 14.1) and (E 14.2), the rate of fall of temperature is given by\nd\ndt\nθ = –\nk\nms  (θ – θo)\nwhere k is the constant of proportionality and k ′ = k/ms is another\nconstant (The term ms also includes the water equivalent of the\ncalorimeter with which the experiment is performed). Negative sign\nappears in Eqs. (E 14.2) and (E 14.3) because loss of heat implies\ntemperature decrease. Eq. (E 14.3) may be re written as\ndθ = - k′  (θ – θo) dt\nOn integrating, we get\nd\no\nk '\ndt\n–\nθ\nθ\nθ\n= −\nor\nln  (θ – θo) = loge  (θ – θo) = – k′ t + c\nor\nln  (θ – θo) = 2.303  log10 (θ – θo) = – k′ t + c\nwhere c is the constant of integration.\nEq. (E 14.4) shows that the shape of a plot between log10 (θ – θo) and t\nwill be a straight line."
+    },
+    "formulae_in_manual": null,
+    "formulae_reference_summary": [
+      "Newton's Law of Cooling: -d(theta)/dt = k * (theta - theta_0)",
+      "log_10(theta - theta_0) = -(k / 2.303) * t + c"
+    ],
+    "procedure": {
+      "pdf_pages": [
+        2,
+        3
+      ],
+      "text": "1. Find the least counts of thermometers T1 and T2.  Take some water\nin a beaker and measure its temperature (at room temperature θo)\nwith one (say T1) of the thermometers.\n2. Examine the working of the stop-watch/clock and find its least count.\n3. Pour water into the double- walled container (enclosure) at room\ntemperature.  Insert the other thermometer T2 in water contained\nin it, with the help of the clamp stand.\n4. Heat some water separately to a temperature of about 40 oC above\nthe room temperature θo. Pour hot water in calorimeter up to its top.\n(E 14.1)\n(E 14.2)\n(E 14.3)\n(E 14.4)\n∫\n∫\n5. Put the calorimeter, with hot water, back in the enclosure and\ncover it with the lid having holes. Insert the thermometer T1 and\nthe stirrer in the calorimeter through the holes provided in the\nlid, as shown in Fig. E14.1.\n6. Note the initial temperature of the water between enclosure of\ndouble wall with the thermometer T2, when the difference of\nreadings of two thermometers T1 and T2 is about 30 oC. Note the\ninitial reading of the thermometer T1.\n7. Keep on stirring the water gently and constantly.  Note the\nreading of thermometer T1, first after about every half a minute,\nthen after about one minute  and finally after two minutes\nduration or so.\n8. Keep on simultaneously noting the reading of the stop-watch and\nthat of the thermometer T1, while stirring water gently and\nconstantly, till the temperature of water in the calorimeter falls to\na temperature of about 5 oC above that of the enclosure.  Note the\ntemperature of the enclosure, by the thermometer T2.\n9. Record observations in tabular form. Find the excess of\ntemperature (θ − θο) and also log10 (θ − θο) for each reading, using\nlogarithmic tables.  Record these values in the corresponding\ncolumns in the table.\n10.Plot a graph between time t, taken along x-axis and log10 (θ – θo)\ntaken along y-axis.  Interpret the graph."
+    },
+    "observations": {
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "text": "Least count of both the identical thermometers =  ... °C\nLeast count of stop-watch/clock = ... s\nInitial temperature of water in the enclosure θ1 = ... °C\nFinal temperature of water in the enclosure θ2 = ... oC\nMean temperature of the water in the enclosure θο = (θ1 + θ2)/2 = ... oC\nTable E 14.1: Measuring the change in temperature of water with time\n.\n.\nS.\nNo.\nTime (t)\n(s)\nTemperature\nof hot water\nθ °C\nExcess Temperature\nof hot water (θ – θ0)\n°C\nlog10 (θ – θ0)\nUNIT NAME"
+    },
+    "calculations": null,
+    "graph_requirements": {
+      "pdf_pages": [
+        4
+      ],
+      "text": "(i)\nPlot a graph between  (θ – θo) and t as shown in Fig. E 14.2 taking t\nalong x-axis and  (θ – θo) along y-axis. This is called cooling curve.\n(ii) Also plot a graph between log10 (θ - θo) and time t, as shown in Fig.\nE 14.3 taking time t along x-axis and log10 (θ - θo) along y-axis.\nChoose suitable scales on these axes. Identify the shape of the\ncooling curve and the other graph.\nFig.E 14.2: Graph between (θ – θo) and t for\ncooling\nFig.E 14.3: Graph between log10 (θ – θo) and t"
+    },
+    "result": {
+      "pdf_pages": [
+        4
+      ],
+      "text": "The cooling curve is an exponential decay curve (Fig. E 14.2). It is\nobserved from the graph that the logarithm of the excess of temperature\nof hot body over that of its surroundings varies linearly with time as\nthe body cools."
+    },
+    "precautions": {
+      "pdf_pages": [
+        4
+      ],
+      "text": "1. The water in the calorimeter should be gently stirred continuously.\n2. Ideally the space between the double walls of the surrounding\nvessel should be filled with  flowing water to make it an enclosure\nhaving a constant temperature.\n3. Make sure that the openings for inserting thermometers are air\ntight and no heat is lost to the surroundings through these.\n4. The starting temperature of water in the calorimeter should be\nabout 30°C above the room temperature."
+    },
+    "sources_of_error": {
+      "pdf_pages": [
+        4,
+        5
+      ],
+      "text": "1. Some personal error is always likely to be involved due to delay in\nstarting or stopping the stop-watch.  Take care in starting and\nstopping the stop-watch."
+    },
+    "discussion": {
+      "pdf_pages": [
+        5
+      ],
+      "text": "Each body radiates heat and absorbs heat radiated by the other. The\nwarmer one (here the calorimeter) radiates more and receives less.\nRadiation by surface occurs at all temperatures. Higher the\ntemperature difference with the surroundings, higher is rate of heat\nradiation. Here the enclosure is at a lower temperature so it radiates\nless but receives more from the calorimeter. So, finally the calorimeter\ndominates in the process."
+    },
+    "self_assessment": {
+      "pdf_pages": [
+        5
+      ],
+      "text": "1.\nState Newton's law of cooling and express this law mathematically.\n2.\nDoes the Newton’s law of cooling hold good for all temperature\ndifferences?\n3.\nHow is Newton's law of cooling different from Stefan's law of heat\nradiation?\n4.\nWhat is the shape of cooling curve?\n5.\nFind the specific heat of a solid/liquid using Newton's law of\ncooling apparatus."
+    },
+    "suggested_additional": {
+      "pdf_pages": [
+        5
+      ],
+      "text": "1.\nFind the slope and intercept on y-axis of the straight line graph (Fig.\nE 14.2) you have drawn.  Determine the value of constant k and the\nconstant of integration c from this graph.\n[Hint: Eq. (E 14.4) is similar to the equation of a straight line: y =\nm′ x + c′ , with m′  as the slope of the straight line and c′  the\nintercept on y-axis. It is clear m′  = k′ /2.303 and c′ = c' × 2.303.]\n2.\nThe cooling experiment is performed with the calorimeter, filled with\nsame volume of water and turpentine oil successively, by maintaining\nthe same temperature difference between the calorimeter and the\nsurrounding enclosure.  What ratio of the rates of heat loss would\nyou expect in this case?\n2. The accuracy of the result depends mainly on the simultaneous\nmeasurement of temperature of hot water (decrease in\ntemperature being fast in the beginning and then comparatively\nslower afterwards) and the time. Take special care while reading\nthe stop-watch and the thermometer simultaneously.\n3. If the opening for the thermometer is not airtight, some loss of heat\ncan occur.\n4. The temperature of the water in enclosure is not constant."
+    }
+  },
+  "present_headings": [
+    "aim",
+    "apparatus_and_materials",
+    "apparatus_description",
+    "discussion",
+    "graph_requirements",
+    "observations",
+    "precautions",
+    "procedure",
+    "result",
+    "self_assessment",
+    "sources_of_error",
+    "suggested_additional",
+    "theory"
+  ],
+  "simulation_development_metadata": {
+    "recommended_simulation_type": "2d_interactive",
+    "requires_graph": true,
+    "target_app_path": "3D Labs > Intermediate Labs > NCERT > Class 11 > Physics > Experiment 14"
+  }
+}
