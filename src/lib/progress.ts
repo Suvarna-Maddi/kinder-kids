@@ -57,7 +57,7 @@ function notifyListeners() {
 }
 
 // Watch Auth State only on the client
-if (typeof window !== "undefined") {
+if (typeof window !== "undefined" && auth) {
   onAuthStateChanged(auth, (user) => {
     if (unsubscribeSnapshot) {
       unsubscribeSnapshot();

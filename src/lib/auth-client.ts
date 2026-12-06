@@ -13,6 +13,10 @@ export function useAuth() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    if (!auth) {
+      setIsLoading(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       const isAdminEmail = user?.email?.toLowerCase() === "kinderkidsspace@gmail.com";
       if (user && (user.emailVerified || isAdminEmail)) {
