@@ -41,6 +41,18 @@ function resolveExamGrouping(boardCode: string, exp: MasterExperiment, seq: numb
       return "Content-Based Experiment (6M)";
     }
     if (exp.subjectTag === "botany" || exp.subjectTag === "zoology") {
+      if (exp.ncertMeta) {
+        if (exp.ncertMeta.syllabusStatus === "cbse_prescribed_experiment") {
+          return "CBSE Prescribed: Part A Practical";
+        }
+        if (exp.ncertMeta.syllabusStatus === "cbse_prescribed_spotting") {
+          return "CBSE Prescribed: Part B Spotting";
+        }
+        if (exp.ncertMeta.syllabusStatus === "ncert_investigatory_project") {
+          return "NCERT Investigatory Project";
+        }
+        return "NCERT Lab Manual Exercise";
+      }
       return exp.simulationStyle === "specimen_microscope" ? "Part B: Spotting" : "Part A: Major/Minor";
     }
     return seq <= 3 ? "Section A" : "Section B";
@@ -84,6 +96,11 @@ export function generateInitialBoardMappings(
         matchingMasters.forEach((exp, idx) => {
           const seq = idx + 1;
           const overrideKey = `${board.code}::${exp.id}`;
+          const practicalNumber =
+            board.code === "CBSE" && exp.ncertMeta?.exerciseNumber
+              ? exp.ncertMeta.exerciseNumber
+              : formatPracticalNumber(board.code, subject.subjectKey, seq);
+
           mappings.push({
             id: `map-${board.id}-${level.yearNumber}-${subject.subjectKey}-${exp.id}`,
             boardId: board.id,
@@ -92,12 +109,15 @@ export function generateInitialBoardMappings(
             subjectKey: subject.subjectKey,
             experimentId: exp.id,
             officialTitle: BOARD_TITLE_OVERRIDES[overrideKey] || exp.canonicalTitle,
-            practicalNumber: formatPracticalNumber(board.code, subject.subjectKey, seq),
+            practicalNumber,
             marks: null, // Never invent official board marks — configurable via Admin Dashboard!
             examGrouping: resolveExamGrouping(board.code, exp, seq),
-            isRequired: true,
+            isRequired: exp.ncertMeta
+              ? exp.ncertMeta.syllabusStatus === "cbse_prescribed_experiment" ||
+                exp.ncertMeta.syllabusStatus === "cbse_prescribed_spotting"
+              : true,
             displayOrder: seq,
-            verificationStatus: "sample_draft",
+            verificationStatus: exp.ncertMeta ? "verified_official" : "sample_draft",
           });
         });
       });

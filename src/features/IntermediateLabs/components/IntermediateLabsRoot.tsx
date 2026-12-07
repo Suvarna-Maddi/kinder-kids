@@ -24,6 +24,8 @@ import { PHYSICS_11_LAB_REGISTRY } from "../experiments/physics11/physics11Regis
 import { PHYSICS_12_LAB_REGISTRY } from "../experiments/physics12/physics12Registry";
 import { CHEMISTRY_11_LAB_REGISTRY } from "../experiments/chemistry11/chemistry11Registry";
 import { CHEMISTRY_12_LAB_REGISTRY } from "../experiments/chemistry12/chemistry12Registry";
+import { BIOLOGY_11_LAB_REGISTRY } from "../experiments/biology11/biology11Registry";
+import { BIOLOGY_12_LAB_REGISTRY } from "../experiments/biology12/biology12Registry";
 
 interface IntermediateLabsRootProps {
   onBackToLabsLanding: () => void;
@@ -54,21 +56,27 @@ const IntermediateLabsShell: React.FC<IntermediateLabsRootProps> = ({
     ? PHYSICS_11_LAB_REGISTRY[activeExperimentEntry.experiment.id] ||
       PHYSICS_12_LAB_REGISTRY[activeExperimentEntry.experiment.id] ||
       CHEMISTRY_11_LAB_REGISTRY[activeExperimentEntry.experiment.id] ||
-      CHEMISTRY_12_LAB_REGISTRY[activeExperimentEntry.experiment.id]
+      CHEMISTRY_12_LAB_REGISTRY[activeExperimentEntry.experiment.id] ||
+      BIOLOGY_11_LAB_REGISTRY[activeExperimentEntry.experiment.id] ||
+      BIOLOGY_12_LAB_REGISTRY[activeExperimentEntry.experiment.id]
     : undefined;
 
   // Determine active step in Explore Journey
   const renderExploreContent = () => {
     if (activeExperimentEntry) {
       if (RegisteredInteractiveLab) {
-        const isChem = activeExperimentEntry.experiment.subjectTag === "chemistry";
+        const tag = activeExperimentEntry.experiment.subjectTag;
+        const isChem = tag === "chemistry";
+        const isBio = tag === "botany" || tag === "zoology";
         return (
           <Suspense
             fallback={
               <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-2">
-                <div className={`w-8 h-8 border-4 ${isChem ? "border-emerald-600" : "border-blue-600"} border-t-transparent rounded-full animate-spin mx-auto`} />
+                <div className={`w-8 h-8 border-4 ${isChem || isBio ? "border-emerald-600" : "border-blue-600"} border-t-transparent rounded-full animate-spin mx-auto`} />
                 <div className="text-sm font-black text-slate-800">
-                  {isChem
+                  {isBio
+                    ? "Loading 3D Virtual Biology Laboratory..."
+                    : isChem
                     ? "Loading 3D Virtual Chemistry Laboratory..."
                     : "Loading 3D Virtual Physics Laboratory..."}
                 </div>

@@ -80,6 +80,19 @@ export interface VivaQuestionItem {
   answer: string;
 }
 
+export interface NcertBiologyMetadata {
+  exerciseNumber: string; // e.g., "Exercise 1"
+  sourcePdf: string; // e.g., "kelm301.pdf"
+  bookPage: string; // e.g., "pp. 5–7"
+  chapterTopic: string;
+  syllabusStatus:
+    | "cbse_prescribed_experiment"
+    | "cbse_prescribed_spotting"
+    | "ncert_manual_exercise"
+    | "ncert_investigatory_project";
+  cbseMappingNote?: string;
+}
+
 export interface MasterExperiment {
   id: string; // Canonical reusable ID (e.g., "phy-11-vernier-calipers")
   slug: string;
@@ -101,6 +114,7 @@ export interface MasterExperiment {
   precautions: string[];
   sourcesOfError: string[];
   vivaSample: VivaQuestionItem[];
+  ncertMeta?: NcertBiologyMetadata;
 }
 
 export interface BoardExperimentMapping {

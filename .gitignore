@@ -33,3 +33,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Large official state-board PDF manuals (kept locally under public/references/intermediate; excluded from Git/Cloudflare 25 MiB asset limit)
+public/references/intermediate/**/*.pdf
