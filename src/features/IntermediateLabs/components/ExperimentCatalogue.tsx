@@ -346,7 +346,16 @@ export const ExperimentCatalogue: React.FC = () => {
       </div>
 
       {/* Experiment Cards Grid */}
-      {filtered.length === 0 ? (
+      {catalogueExperiments.length === 0 ? (
+        <div className="rounded-3xl bg-amber-50 border border-amber-200 p-8 text-center text-amber-950 space-y-2">
+          <p className="font-display font-black text-base">
+            Official Practical Manual Not Yet Published for {selectedBoard.shortName} {activeLevel.shortLabel} {selectedSubject.displayName}
+          </p>
+          <p className="text-xs text-amber-900 max-w-xl mx-auto leading-relaxed">
+            KinderKidsSpace displays only experiments verified from official board documents and never fabricates or substitutes third-party practical lists. Once the board publishes this official PDF manual, its exact verified experiments will appear here.
+          </p>
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="rounded-3xl bg-white border border-slate-200 p-10 text-center text-slate-500">
           <p className="font-bold text-slate-700">No experiments match your current filter.</p>
           <button

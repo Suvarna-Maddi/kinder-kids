@@ -26,9 +26,9 @@ export const BoardSelector: React.FC = () => {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900 shrink-0">
-          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-          <span>Sample Reference Curricula • Admin Configurable</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-900 shrink-0">
+          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <span>Verified Official Board Manuals • Authentic Counts</span>
         </div>
       </div>
 

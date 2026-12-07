@@ -26,4 +26,6 @@ export const PHYSICS_12_LAB_REGISTRY: Record<
   "phy-12-pn-junction-diode": lazy(() => import("./Exp16PNJunctionDiode")),
   "phy-12-zener-diode": lazy(() => import("./Exp17ZenerDiode")),
   "phy-12-npn-transistor": lazy(() => import("./Exp18NPNTransistor")),
+  "phy-12-magnetic-field-lines": lazy(() => import("../physicsState/ExpMagneticFieldLines")),
+  "phy-12-tangent-galvanometer": lazy(() => import("../physicsState/ExpTangentGalvanometer")),
 };

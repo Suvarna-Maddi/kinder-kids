@@ -21,11 +21,11 @@ import { INITIAL_MASTER_EXPERIMENTS } from "../data/masterExperiments";
 import { generateInitialBoardMappings } from "../data/boardMappings";
 
 const STORAGE_KEYS = {
-  SELECTION: "kks_inter_selection_v1",
+  SELECTION: "kks_inter_selection_v2",
   PROGRESS: "kks_inter_progress_v1",
-  CUSTOM_BOARDS: "kks_inter_admin_boards_v1",
-  CUSTOM_EXPERIMENTS: "kks_inter_admin_exps_v5",
-  CUSTOM_MAPPINGS: "kks_inter_admin_maps_v5",
+  CUSTOM_BOARDS: "kks_inter_admin_boards_v2",
+  CUSTOM_EXPERIMENTS: "kks_inter_admin_exps_v6",
+  CUSTOM_MAPPINGS: "kks_inter_admin_maps_v6",
 };
 
 interface IntermediateContextValue {

@@ -3,6 +3,7 @@
 
 import React, { lazy } from "react";
 import { NCERT_CLASS11_BIOLOGY_EXPERIMENTS } from "../../data/ncertBiology11Masters";
+import { STATE_BOARD_BIOLOGY_MASTERS } from "../../data/stateBoardUniqueMasters";
 
 const LazyBio11Renderer = lazy(() =>
   import("./Biology11LabRenderer").then((m) => ({ default: m.Biology11LabRenderer }))
@@ -15,7 +16,10 @@ function makeBio11Component(experimentId: string): React.FC {
 }
 
 const dynamicEntries: Record<string, React.ComponentType> = {};
-NCERT_CLASS11_BIOLOGY_EXPERIMENTS.forEach((exp) => {
+[
+  ...NCERT_CLASS11_BIOLOGY_EXPERIMENTS,
+  ...STATE_BOARD_BIOLOGY_MASTERS.filter((m) => m.defaultYear === 11),
+].forEach((exp) => {
   if (exp.id !== "bio-11-ex01-compound-microscope") {
     dynamicEntries[exp.id] = makeBio11Component(exp.id);
   }

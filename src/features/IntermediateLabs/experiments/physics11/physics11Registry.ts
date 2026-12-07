@@ -27,4 +27,6 @@ export const PHYSICS_11_LAB_REGISTRY: Record<
   "phy-11-sonometer": lazy(() => import("./Exp15Sonometer")),
   "phy-11-resonance-tube": lazy(() => import("./Exp16ResonanceTube")),
   "phy-11-specific-heat": lazy(() => import("./Exp17SpecificHeat")),
+  "phy-11-archimedes-rd": lazy(() => import("../physicsState/ExpArchimedesRD")),
+  "phy-11-apparent-expansion-liquid": lazy(() => import("../physicsState/ExpApparentExpansion")),
 };

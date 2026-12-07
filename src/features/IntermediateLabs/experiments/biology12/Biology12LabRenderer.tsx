@@ -106,6 +106,37 @@ const MICROSCOPY_12: Record<string, () => MicroscopyLabConfig> = {
       { id: "ovary", label: "T.S. Mammalian Ovary", diagnosticNote: "Cortex showing primary/secondary follicles, mature antrum-filled Graafian follicle, and corpus luteum.", keyStructures: ["Graafian Follicle", "Fluid-Filled Antrum", "Secondary Oocyte", "Corpus Luteum"], stainHex: "#be185d" },
     ],
   }),
+  "bio-bieap-mammalian-organs": () => ({
+    spec: buildBiologySpec({
+      id: "bio-bieap-mammalian-organs",
+      badgeTitle: "Mammalian Histologist",
+      badgeIcon: "🔬",
+      whyItWorks: "H&E stained visceral tissue sections reveal hallmark organ-specific microscopic layers used for BIEAP Spotter E identification.",
+      keyTerms: [
+        { term: "Islets of Langerhans", definition: "Endocrine cell clusters embedded among exocrine pancreatic acini secreting insulin & glucagon." },
+        { term: "Intestinal Villi", definition: "Finger-like mucosal absorptive projections containing lacteals and capillary networks." },
+      ],
+      expectedResult: "All 7 prescribed BIEAP mammalian visceral slides (Stomach, Intestine, Kidney, Liver, Pancreas, Testis, Ovary) were identified accurately.",
+      conclusion: "Microscopic tissue layers directly reflect secretory, absorptive, filtrative, and reproductive organ functions.",
+      mcqs: [
+        { id: "m1", question: "Presence of mucosa with villi, Crypts of Lieberkühn, and lacteals identifies which slide?", options: ["T.S. of Stomach", "T.S. of Mammalian Intestine", "L.S. of Kidney", "T.S. of Liver"], correctIndex: 1, explanation: "Villi and Crypts of Lieberkühn are diagnostic of mammalian small intestine." },
+      ],
+    }),
+    visualType: "mammalian_gonads",
+    prepActionLabel: "Select Permanent Mammalian Slide",
+    stainName: "H&E Histological Stain",
+    stainColorHex: 0xbe185d,
+    isPermanentSlideOnly: true,
+    variants: [
+      { id: "stomach", label: "T.S. of Stomach (QB #48)", diagnosticNote: "Serosa, 3 muscle layers (oblique, circular, longitudinal), submucosa & thick mucosa with gastric pits/glands.", keyStructures: ["Gastric Pits & Glands", "Mucosa & Submucosa", "Muscularis Externa", "Serosa"], stainHex: "#be123c" },
+      { id: "intestine", label: "T.S. of Intestine (QB #49)", diagnosticNote: "Numerous finger-like villi lined by columnar cells with goblet cells & Crypts of Lieberkühn.", keyStructures: ["Absorptive Villi", "Goblet Cells", "Crypts of Lieberkühn", "Circular & Longitudinal Muscle"], stainHex: "#db2777" },
+      { id: "kidney", label: "L.S. of Kidney (QB #50)", diagnosticNote: "Outer granular cortex with Malpighian corpuscles & inner medulla with renal pyramids, calyces & renal pelvis.", keyStructures: ["Renal Cortex", "Medullary Pyramids", "Renal Pelvis", "Ureter"], stainHex: "#9d174d" },
+      { id: "liver", label: "T.S. of Liver (QB #51)", diagnosticNote: "Polygonal hepatic lobules bounded by Glisson's capsule with radiating hepatic cords around a central vein.", keyStructures: ["Hepatic Lobule", "Central Vein", "Hepatic Sinusoids", "Glisson's Capsule"], stainHex: "#9f1239" },
+      { id: "pancreas", label: "T.S. of Pancreas (QB #52)", diagnosticNote: "Dual exocrine-endocrine gland showing dark enzyme-secreting acini and pale endocrine Islets of Langerhans.", keyStructures: ["Pancreatic Acini (Exocrine)", "Islets of Langerhans (Endocrine)", "Interlobular Ducts"], stainHex: "#be185d" },
+      { id: "testis-bieap", label: "T.S. of Testis (QB #53)", diagnosticNote: "Coiled seminiferous tubules showing spermatogenesis, Sertoli cells, and interstitial Leydig cells.", keyStructures: ["Seminiferous Tubules", "Spermatozoa", "Sertoli & Leydig Cells"], stainHex: "#881337" },
+      { id: "ovary-bieap", label: "T.S. of Ovary (QB #54)", diagnosticNote: "Germinal epithelium enclosing primary/secondary follicles, mature Graafian follicle & corpus luteum.", keyStructures: ["Graafian Follicle", "Antrum Cavity", "Corpus Luteum"], stainHex: "#a21caf" },
+    ],
+  }),
   "bio-12-ex05-female-gametophyte-ovary": () => ({
     spec: buildBiologySpec({
       id: "bio-12-ex05-female-gametophyte-ovary",
@@ -486,6 +517,31 @@ const ZOOLOGY_12: Record<string, () => ZoologyLabConfig> = {
       { id: "thorn-tendril", label: "Homologous: Thorn & Tendril", scientificName: "Bougainvillea & Cucurbita", classification: "Plant Homology (Divergent)", bodyColorHex: 0x16a34a, clinicalOrEvolutionNote: "Both develop from axillary stem buds but diverge into defensive thorn vs climbing tendril.", diagnosticFeatures: ["Same axillary bud anatomical origin", "Different protective vs climbing functions"] },
       { id: "wings", label: "Analogous: Insect & Bird Wings", scientificName: "Butterfly Wing vs Bird Wing", classification: "Convergent Evolution (Same Function)", bodyColorHex: 0xf59e0b, clinicalOrEvolutionNote: "Insect wing is an exoskeleton chitin fold; bird wing is a feathered vertebrate forelimb—both evolved independently for flight.", diagnosticFeatures: ["Completely different embryonic & anatomical origins", "Converged on aerial flight"] },
       { id: "tubers", label: "Analogous: Sweet Potato & Potato", scientificName: "Ipomoea batatas vs Solanum tuberosum", classification: "Plant Analogy (Convergent)", bodyColorHex: 0xd97706, clinicalOrEvolutionNote: "Sweet potato is a root modification while potato is a stem modification—both store starch underground.", diagnosticFeatures: ["Different organ origins (Root vs Stem)", "Identical underground food storage function"] },
+    ],
+  }),
+  "bio-state-human-anatomy-systems": () => ({
+    spec: buildBiologySpec({
+      id: "bio-state-human-anatomy-systems",
+      badgeTitle: "Human Systems Specialist",
+      badgeIcon: "🫀",
+      whyItWorks: "Inspecting all 5 prescribed human organ-system models builds mastery of systemic vasculature, alimentary anatomy, and urinogenital structure for IPE Part-I exams.",
+      keyTerms: [
+        { term: "Aortic Arch", definition: "Major systemic arterial arch giving off carotid and subclavian arteries." },
+        { term: "Hepatic Portal Vein", definition: "Vein transporting absorbed nutrients from gut capillaries directly into liver sinusoids." },
+      ],
+      expectedResult: "Digestive, Arterial, Venous, Male Urinogenital, and Female Urinogenital systems were identified with 4+ exam labels each.",
+      conclusion: "Coordinated organ systems maintain nutrient absorption, systemic circulation, excretion, and reproduction.",
+      mcqs: [
+        { id: "m1", question: "Which blood vessel carries oxygenated blood from the left ventricle to the systemic body?", options: ["Superior vena cava", "Aortic arch & Dorsal aorta", "Hepatic portal vein", "Pulmonary vein"], correctIndex: 1, explanation: "The aortic arch branches into carotid, subclavian, and dorsal aorta supplying systemic organs." },
+      ],
+    }),
+    kind: "human_skeleton",
+    specimens: [
+      { id: "hum-dig", label: "Human: Digestive System (QB #7)", scientificName: "Homo sapiens", classification: "BIEAP Book p. 68 (PDF p. 80)", bodyColorHex: 0xd97706, clinicalOrEvolutionNote: "Alimentary canal with liver, gall bladder, stomach, pancreas, small & large intestines, appendix & rectum.", diagnosticFeatures: ["Stomach, Liver & Gall Bladder", "Pancreas & Duodenum", "Small Intestine, Large Intestine, Appendix & Rectum"] },
+      { id: "hum-art", label: "Human: Arterial System (QB #8)", scientificName: "Homo sapiens", classification: "BIEAP Book p. 69 (PDF p. 81)", bodyColorHex: 0xdc2626, clinicalOrEvolutionNote: "Systemic arterial tree distributing oxygenated blood from the aortic arch to head, limbs, viscera & legs.", diagnosticFeatures: ["Aortic Arch, Common Carotid & Subclavian Arteries", "Dorsal Aorta, Coeliac & Renal Arteries", "Common Iliac Arteries"] },
+      { id: "hum-ven", label: "Human: Venous System (QB #9)", scientificName: "Homo sapiens", classification: "BIEAP Book p. 70 (PDF p. 82)", bodyColorHex: 0x2563eb, clinicalOrEvolutionNote: "Systemic venous return via Superior & Inferior Vena Cava plus Hepatic Portal circulation.", diagnosticFeatures: ["Internal & External Jugular Veins → Superior Vena Cava", "Hepatic Portal Vein & Renal Veins", "Common Iliac Veins → Inferior Vena Cava"] },
+      { id: "hum-male", label: "Human: Male Urinogenital System (QB #10)", scientificName: "Homo sapiens (Male)", classification: "BIEAP Book p. 71 (PDF p. 83)", bodyColorHex: 0x0284c7, clinicalOrEvolutionNote: "Urinary bladder, prostate gland, seminal vesicles, ejaculatory duct, urethra, corpus spongiosum & glans penis.", diagnosticFeatures: ["Urinary Bladder, Seminal Vesicle & Prostate Gland", "Ejaculatory Duct & Urethra", "Corpus Spongiosum & Urethral Meatus"] },
+      { id: "hum-fem", label: "Human: Female Urinogenital System (QB #11)", scientificName: "Homo sapiens (Female)", classification: "BIEAP Book p. 72 (PDF p. 84)", bodyColorHex: 0xdb2777, clinicalOrEvolutionNote: "Paired ovaries, Fallopian tubes, muscular uterus, cervix, vagina & urinary bladder.", diagnosticFeatures: ["Paired Ovaries & Fallopian Tubes", "Uterus, Cervix & Vagina", "Urinary Bladder & Clitoris"] },
     ],
   }),
 };

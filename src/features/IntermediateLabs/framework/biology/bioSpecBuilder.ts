@@ -3,6 +3,7 @@
 
 import { NCERT_CLASS11_BIOLOGY_EXPERIMENTS } from "../../data/ncertBiology11Masters";
 import { NCERT_CLASS12_BIOLOGY_EXPERIMENTS } from "../../data/ncertBiology12Masters";
+import { STATE_BOARD_BIOLOGY_MASTERS } from "../../data/stateBoardUniqueMasters";
 import { MasterExperiment } from "../../types/intermediate";
 import {
   BiologyExperimentSpec,
@@ -13,10 +14,11 @@ import {
 } from "./biologyTypes";
 
 const ALL_BIO_MASTERS: Record<string, MasterExperiment> = Object.fromEntries(
-  [...NCERT_CLASS11_BIOLOGY_EXPERIMENTS, ...NCERT_CLASS12_BIOLOGY_EXPERIMENTS].map((m) => [
-    m.id,
-    m,
-  ])
+  [
+    ...NCERT_CLASS11_BIOLOGY_EXPERIMENTS,
+    ...NCERT_CLASS12_BIOLOGY_EXPERIMENTS,
+    ...STATE_BOARD_BIOLOGY_MASTERS,
+  ].map((m) => [m.id, m])
 );
 
 export function getBioMaster(id: string): MasterExperiment {
@@ -49,6 +51,10 @@ export function buildBiologySpec(ov: BioSpecOverride): BiologyExperimentSpec {
     ? `https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/biology/${meta.sourcePdf}`
     : meta.sourcePdf.startsWith("lelm")
     ? `https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXII/biology/${meta.sourcePdf}`
+    : meta.sourcePdf.startsWith("First_Year_Intermediate_")
+    ? `https://tgbienew.cgg.gov.in/scannedPhotos/Circulars/${meta.sourcePdf}`
+    : meta.sourcePdf.startsWith("BIEAP_")
+    ? "https://bie.ap.gov.in/"
     : "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf";
 
   const baseViva: BiologyVivaItem[] = m.vivaSample.map((v) => ({

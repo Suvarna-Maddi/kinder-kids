@@ -741,6 +741,57 @@ const BOTANY_11: Record<string, () => BotanyDissectionConfig> = {
       { id: "hibiscus", label: "China Rose Herbarium", scientificName: "Hibiscus rosa-sinensis", taxonomy: "Family Malvaceae", petalColorHex: 0xe11d48, diagnosticPoints: ["Mounted cleanly displaying upper & lower leaf faces + staminal tube", "Standard 29 cm × 41.5 cm archival card"] },
     ],
   }),
+  "bio-tgbie-dissecting-microscope": () => ({
+    spec: buildBiologySpec({
+      id: "bio-tgbie-dissecting-microscope",
+      badgeTitle: "Dissecting Microscope Pro",
+      badgeIcon: "🔎",
+      whyItWorks: "A simple magnifying lens mounted on a rack-and-pinion swing arm over an illuminated glass stage yields an erect low-power image ideal for floral dissection.",
+      keyTerms: [
+        { term: "Rack & Pinion Focus", definition: "Vertical screw mechanism adjusting distance between folded lens arm and glass stage." },
+        { term: "Transparent Glass Stage", definition: "Specimen platform illuminated from beneath by the hinged reflector mirror." },
+      ],
+      expectedResult: "Broad base, limb, glass stage, stage clips, reflector mirror, hinged folded arm, and 10×/20× lens were operated smoothly to view floral whorls.",
+      conclusion: "The dissecting microscope produces an erect 3D view indispensable for taxonomy and embryo separation.",
+      mcqs: [
+        { id: "m1", question: "Why is a dissecting microscope preferred over a compound microscope during floral dissection?", options: ["It gives 1000× magnification", "It produces an erect low-magnification view with ample working space", "It uses oil immersion", "It requires electron beams"], correctIndex: 1, explanation: "Erect low magnification (10×–20×) and open stage allow fine needle/forceps manipulation." },
+      ],
+    }),
+    kind: "flower_dissection",
+    actionLabels: ["Clean Glass Stage & Lens", "Reflect Light via Mirror", "Adjust Rack-and-Pinion Focus", "Inspect Floral Specimen Parts"],
+    specimens: [
+      { id: "datura-dissect", label: "Datura Flower on Stage", scientificName: "Datura metel", taxonomy: "Family Solanaceae (TGBIE Bot-01)", petalColorHex: 0xa855f7, diagnosticPoints: ["Erect 10× view of calyx, funnel-shaped corolla & epipetalous stamens", "Reflector mirror directs bright light through transparent glass stage"] },
+      { id: "tephrosia-dissect", label: "Tephrosia Flower on Stage", scientificName: "Tephrosia purpurea", taxonomy: "Family Fabaceae (TGBIE Bot-01)", petalColorHex: 0xec4899, diagnosticPoints: ["Papilionaceous corolla (standard, wings, keel) separated cleanly with needles", "Diadelphous stamens (9)+1 visible under folded lens arm"] },
+    ],
+  }),
+  "bio-tgbie-economic-botany": () => ({
+    spec: buildBiologySpec({
+      id: "bio-tgbie-economic-botany",
+      badgeTitle: "Economic Botanist",
+      badgeIcon: "🌾",
+      whyItWorks: "Economic Botany connects angiosperm families to staple cereals, pulses, oilseeds, spices, medicines, and beverages via diagnostic plant organs and phytochemicals.",
+      keyTerms: [
+        { term: "Piperine", definition: "Pungent alkaloid in dried drupes of Black Pepper (Piper nigrum, Piperaceae)." },
+        { term: "Azadirachtin", definition: "Eco-friendly biopesticide from Neem (Azadirachta indica, Meliaceae)." },
+      ],
+      expectedResult: "All 6 prescribed TGBIE Economic Botany spotters (QB #31–36) were identified with botanical names, families, useful parts, and uses.",
+      conclusion: "Plants supply vital carbohydrates, proteins, unsaturated oils, alkaloids, and natural pesticides.",
+      mcqs: [
+        { id: "m1", question: "What is the botanical name and family of Ragi grains?", options: ["Cajanus cajan (Fabaceae)", "Eleusine coracana (Poaceae)", "Piper nigrum (Piperaceae)", "Coffea arabica (Rubiaceae)"], correctIndex: 1, explanation: "Ragi is Eleusine coracana (Family Poaceae); its grain is a caryopsis fruit rich in Ca & Fe." },
+        { id: "m2", question: "Which alkaloid provides the aroma & flavour of roasted Coffee seeds?", options: ["Nimbin", "Piperine", "Trigonelline (with Caffeine)", "Morphine"], correctIndex: 2, explanation: "Coffea arabica seeds contain caffeine (stimulant) and trigonelline (aroma & flavour)." },
+      ],
+    }),
+    kind: "plant_groups_diversity",
+    actionLabels: ["Inspect External Specimen", "Verify Botanical Name & Family", "Identify Useful Plant Part", "Record Phytochemicals & Uses"],
+    specimens: [
+      { id: "ragi", label: "Grains of Ragi (QB #31)", scientificName: "Eleusine coracana", taxonomy: "Family Poaceae • Fruit (Caryopsis)", petalColorHex: 0x92400e, diagnosticPoints: ["Rich in carbohydrates, calcium & iron; low glycaemic index ideal for diabetics", "Used for flour (roti, dosa) and fermented foods"] },
+      { id: "redgram", label: "Seeds of Red Gram (QB #32)", scientificName: "Cajanus cajan", taxonomy: "Family Fabaceae • Cotyledons of Seeds", petalColorHex: 0xd97706, diagnosticPoints: ["Protein-rich pulse cotyledons consumed as dal", "Green immature pods and seeds eaten as vegetables"] },
+      { id: "sunflower", label: "Seeds of Sunflower (QB #33)", scientificName: "Helianthus annuus", taxonomy: "Family Asteraceae • Seeds", petalColorHex: 0xeab308, diagnosticPoints: ["Yields edible oil rich in unsaturated fatty acids & Vitamin E", "Used in soaps/paints; oil cake serves as livestock feed"] },
+      { id: "pepper", label: "Black Pepper Dried Fruits (QB #34)", scientificName: "Piper nigrum", taxonomy: "Family Piperaceae • Dried Drupes", petalColorHex: 0x1e293b, diagnosticPoints: ["Pungency due to alkaloid piperine; aids digestion", "Essential oil used in perfumes and cosmetics"] },
+      { id: "neem", label: "Neem Leaf/Flower/Seeds (QB #35)", scientificName: "Azadirachta indica", taxonomy: "Family Meliaceae • Leaves, Flowers, Seeds", petalColorHex: 0x15803d, diagnosticPoints: ["Contains nimbin & nimbidin (antimicrobial, anti-inflammatory)", "Azadirachtin acts as eco-friendly biopesticide; neem cake is organic fertilizer"] },
+      { id: "coffee", label: "Seeds of Coffee (QB #36)", scientificName: "Coffea arabica", taxonomy: "Family Rubiaceae • Roasted Beans", petalColorHex: 0x78350f, diagnosticPoints: ["Contains caffeine (alertness) and trigonelline (aroma & flavour)", "Roasted, ground, and brewed worldwide"] },
+    ],
+  }),
 };
 
 const ZOOLOGY_11: Record<string, () => ZoologyLabConfig> = {
@@ -834,6 +885,34 @@ const ZOOLOGY_11: Record<string, () => ZoologyLabConfig> = {
       { id: "hinge", label: "Hinge Joint (Elbow / Knee)", scientificName: "Humeroulnar / Tibiofemoral", classification: "Synovial — Uniaxial", bodyColorHex: 0xf5f0e1, clinicalOrEvolutionNote: "Permits smooth bending (flexion) and straightening (extension) in one plane like a door hinge.", diagnosticFeatures: ["Uniaxial flexion/extension", "High mechanical stability"] },
       { id: "pivot", label: "Pivot Joint (Atlas–Axis)", scientificName: "Atlanto-axial Articulation", classification: "Synovial — Rotational", bodyColorHex: 0xf5f0e1, clinicalOrEvolutionNote: "Odontoid peg of axis rotates inside ring of atlas enabling side-to-side 'No' head turn.", diagnosticFeatures: ["Rotational freedom around single longitudinal axis"] },
       { id: "saddle", label: "Saddle & Gliding Joints", scientificName: "Carpometacarpal (Thumb) & Carpals", classification: "Synovial — Biaxial / Planar", bodyColorHex: 0xf5f0e1, clinicalOrEvolutionNote: "Saddle joint grants opposable human thumb precision grip; gliding joints slide flat carpal bones.", diagnosticFeatures: ["Opposable thumb (Saddle)", "Sliding wrist bones (Gliding)"] },
+    ],
+  }),
+  "bio-state-invertebrate-frog-systems": () => ({
+    spec: buildBiologySpec({
+      id: "bio-state-invertebrate-frog-systems",
+      badgeTitle: "Zoology Systems Analyst",
+      badgeIcon: "🪳",
+      whyItWorks: "Unlabelled 3D anatomical models replace animal dissections per GoI conservation rules while training exact 4-part exam identification and diagram labelling.",
+      keyTerms: [
+        { term: "Malpighian Tubules", definition: "100–150 yellow excretory filaments at midgut–hindgut junction of Cockroach." },
+        { term: "Bidder's Canal", definition: "Longitudinal urinogenital canal inside male frog kidney conveying sperms." },
+      ],
+      expectedResult: "All Cockroach, Frog, and Earthworm organ systems were identified and labelled with 4+ anatomical landmarks.",
+      conclusion: "Virtual organ-system charts master comparative anatomy ethically without harming animals.",
+      mcqs: [
+        { id: "m1", question: "Which structure grinds food inside the foregut of Periplaneta americana?", options: ["Crop", "Gizzard (Proventriculus) with 6 chitinous teeth", "Hepatic caeca", "Rectum"], correctIndex: 1, explanation: "The muscular gizzard carries 6 chitinous teeth that grind food particles." },
+        { id: "m2", question: "In male Rana tigrina, vasa efferentia carry sperms from testes into:", options: ["Ovary", "Kidney (Bidder's canal → urinogenital duct)", "Cloaca directly", "Stomach"], correctIndex: 1, explanation: "10–12 vasa efferentia enter Bidder's canal inside the kidney." },
+      ],
+    }),
+    kind: "animal_morphology",
+    specimens: [
+      { id: "cockroach-dig", label: "Cockroach: Digestive System", scientificName: "Periplaneta americana", classification: "TGBIE QB #1 • BIEAP QB #5", bodyColorHex: 0x92400e, clinicalOrEvolutionNote: "Foregut (pharynx, oesophagus, crop, gizzard), Midgut (hepatic caeca, mesenteron), Hindgut (Malpighian tubules, ileum, colon, rectum).", diagnosticFeatures: ["Salivary glands & large storage crop", "Muscular gizzard + 6–8 hepatic caeca", "100–150 yellow Malpighian tubules at midgut–hindgut junction"] },
+      { id: "cockroach-nerv", label: "Cockroach: Nervous System", scientificName: "Periplaneta americana", classification: "TGBIE QB #2 • BIEAP QB #6", bodyColorHex: 0xb45309, clinicalOrEvolutionNote: "Supra-oesophageal ganglion (brain), circum-oesophageal connectives, sub-oesophageal ganglion & double ventral nerve cord.", diagnosticFeatures: ["3 thoracic ganglia + 6 abdominal ganglia", "Double ventral solid ganglionated nerve cord"] },
+      { id: "cockroach-mouth", label: "Cockroach: Mouth Parts", scientificName: "Periplaneta americana", classification: "TGBIE QB #3 • BIEAP QB #4", bodyColorHex: 0x78350f, clinicalOrEvolutionNote: "Biting and chewing (mandibulate) type mouth parts around pre-oral cavity.", diagnosticFeatures: ["Labrum (upper lip) & Labium (lower lip)", "Paired dentate Mandibles + Maxillae with palps", "Central tongue-like Hypopharynx"] },
+      { id: "frog-dig", label: "Frog: Digestive System", scientificName: "Rana tigrina", classification: "TGBIE QB #4", bodyColorHex: 0x4d7c0f, clinicalOrEvolutionNote: "Short carnivorous alimentary canal with bilobed tongue, liver with gall bladder, pancreas, duodenum, ileum & cloaca.", diagnosticFeatures: ["Bilobed sticky tongue & wide oesophagus", "3-lobed liver + green gall bladder + pancreas", "Short coiled intestine opening into cloaca"] },
+      { id: "frog-male", label: "Frog: Male Reproductive System", scientificName: "Rana tigrina (Male)", classification: "TGBIE QB #5", bodyColorHex: 0x3f6212, clinicalOrEvolutionNote: "Yellowish ovoid testes attached to kidneys by mesorchium; vasa efferentia open into Bidder's canal.", diagnosticFeatures: ["Fat bodies + paired yellow testes", "10–12 vasa efferentia → Kidneys → Urinogenital ducts", "Cloaca & urinary bladder"] },
+      { id: "frog-female", label: "Frog: Female Reproductive System", scientificName: "Rana tigrina (Female)", classification: "TGBIE QB #6", bodyColorHex: 0x65a30d, clinicalOrEvolutionNote: "Paired lobed ovaries near kidneys with long coiled oviducts opening separately from ureters into cloaca.", diagnosticFeatures: ["Paired multilobed ovaries + fat bodies", "Oviducal funnels (ostia) + coiled oviducts + ovisacs", "No functional connection between ovaries and kidneys"] },
+      { id: "earthworm-sys", label: "Earthworm: Digestive, Nervous & Spermathecae", scientificName: "Pheretima posthuma", classification: "BIEAP QB #1–3", bodyColorHex: 0x9a3412, clinicalOrEvolutionNote: "Straight tube with muscular gizzard (8–9), calciferous glands, intestinal typhlosole; 4 pairs of spermathecae (segments 6–9).", diagnosticFeatures: ["Muscular pharynx, gizzard & typhlosole", "Nerve ring + ventral nerve cord with segmental ganglia", "4 pairs flask-shaped spermathecae (ampulla + diverticulum)"] },
     ],
   }),
 };
