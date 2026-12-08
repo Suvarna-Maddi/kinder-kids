@@ -288,7 +288,7 @@ export const VirtualLabsRoot: React.FC = () => {
         const earnedStars = data.rewardDelta?.stars ?? 0;
         const earnedXp = data.rewardDelta?.xp ?? 0;
         setRecentReward({
-          badge: badgeAward,
+          badge: badgeAward ?? null,
           xpEarned: earnedXp,
           starsEarned: earnedStars,
           score: data.score,

@@ -97,7 +97,7 @@ if (typeof window !== "undefined" && auth) {
                 ? typeof data.subscriptionExpiryDate.toDate === "function"
                       ? data.subscriptionExpiryDate.toDate().toISOString()
                       : new Date(data.subscriptionExpiryDate).toISOString()
-                    : null),
+                    : null,
               subscriptionStartDate: data.subscriptionStartDate
                 ? typeof data.subscriptionStartDate.toDate === "function"
                   ? data.subscriptionStartDate.toDate().toISOString()
