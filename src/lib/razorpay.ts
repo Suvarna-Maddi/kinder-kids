@@ -46,17 +46,26 @@ export const initiatePayment = async (
   }
 
   try {
-    // 1. Create order on backend
+    const { auth } = await import("./firebase");
+    const currentUser = auth?.currentUser;
+    if (!currentUser) {
+      throw new Error("Please log in to continue with payment");
+    }
+    const idToken = await currentUser.getIdToken();
+
+    // 1. Create order on backend using server-side plan pricing
     const orderResponse = await fetch("/api/create-order", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`,
       },
-      body: JSON.stringify({ amount }),
+      body: JSON.stringify({ planId: "monthly" }),
     });
 
     if (!orderResponse.ok) {
-      throw new Error("Failed to create order");
+      const errBody = await orderResponse.json().catch(() => ({}));
+      throw new Error(errBody.message || "Failed to create order");
     }
 
     const orderData = await orderResponse.json();
@@ -71,32 +80,36 @@ export const initiatePayment = async (
       order_id: orderData.order_id,
       handler: async function (response: RazorpaySuccessResponse) {
         try {
+          const freshToken = await currentUser.getIdToken();
           // 3. Verify payment on backend
           const verifyResponse = await fetch("/api/verify-payment", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
+              Authorization: `Bearer ${freshToken}`,
             },
             body: JSON.stringify({
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
-              userId: userDetails.id, // Pass userId for DB association
-              amount: amount,
-              currency: "INR",
             }),
           });
 
           const verifyData = await verifyResponse.json();
 
-          if (verifyData.success) {
+          if (verifyResponse.ok && verifyData.success) {
             onSuccess(verifyData);
           } else {
-            onError(new Error("Payment verification failed"));
+            onError(new Error(verifyData.message || "Payment verification failed"));
           }
         } catch (error) {
           onError(error);
         }
+      },
+      modal: {
+        ondismiss: function () {
+          onError(new Error("Payment cancelled by user"));
+        },
       },
       prefill: {
         name: userDetails.name || "Kinder Kids User",

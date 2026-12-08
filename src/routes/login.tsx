@@ -92,56 +92,19 @@ function Login() {
     setLoading(true);
     setUnverifiedUser(null);
 
-    // Admin backdoor
-    if (formData.email.trim() === "admin" && formData.password === "admin") {
-      toast.success("Welcome back, Admin!");
-      login("admin_id", "Admin");
-      window.location.href = "/dashboard";
-      return;
-    }
-
-    const isSpecialAdmin =
-      formData.email.trim().toLowerCase() === "kinderkidsspace@gmail.com" &&
-      formData.password === "KinderkidsSPACE7@";
-
     try {
-      const { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } = await import("firebase/auth");
+      const { signInWithEmailAndPassword } = await import("firebase/auth");
       const { auth, db } = await import("../lib/firebase");
-      const { doc, updateDoc, setDoc, serverTimestamp } = await import("firebase/firestore");
+      const { doc, updateDoc, serverTimestamp } = await import("firebase/firestore");
 
-      let user;
-      try {
-        const userCredential = await signInWithEmailAndPassword(
-          auth,
-          formData.email,
-          formData.password,
-        );
-        user = userCredential.user;
-      } catch (authError: any) {
-        if (isSpecialAdmin && (authError.code === "auth/user-not-found" || authError.code === "auth/invalid-credential")) {
-          // If the account does not exist in Firebase console, register it automatically
-          const userCredential = await createUserWithEmailAndPassword(
-            auth,
-            formData.email,
-            formData.password,
-          );
-          user = userCredential.user;
-          await updateProfile(user, { displayName: "Admin" });
-          
-          // Set user doc in Firestore
-          await setDoc(doc(db, "users", user.uid), {
-            name: "Admin",
-            email: formData.email,
-            isPremium: true,
-            premiumUnlocked: true,
-            createdAt: serverTimestamp(),
-          });
-        } else {
-          throw authError;
-        }
-      }
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        formData.email,
+        formData.password,
+      );
+      const user = userCredential.user;
 
-      if (!user.emailVerified && !isSpecialAdmin) {
+      if (!user.emailVerified) {
         setUnverifiedUser(user);
         toast.error("Please verify your email before signing in.");
         setLoading(false);
@@ -152,7 +115,6 @@ function Login() {
       try {
         await updateDoc(doc(db, "users", user.uid), {
           lastLogin: serverTimestamp(),
-          emailVerified: true,
         });
       } catch (err) {
         console.error("Could not update lastLogin:", err);
@@ -210,9 +172,9 @@ function Login() {
               <input
                 id="email"
                 name="email"
-                type="text"
+                type="email"
                 required
-                placeholder="parent@example.com or admin"
+                placeholder="parent@example.com"
                 className="block w-full pl-10 pr-3 py-3 border-2 border-transparent bg-muted/50 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body"
                 value={formData.email}
                 onChange={handleChange}

@@ -1,165 +1,184 @@
 import crypto from "crypto";
-import { getApps, initializeApp, cert } from "firebase-admin/app";
-import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
+import Razorpay from "razorpay";
+import { Timestamp } from "firebase-admin/firestore";
+import { getAdminDb, verifyAuthToken } from "./_lib/firebase-admin.js";
 
-let initError = null;
-
-function ensureFirebaseInitialized() {
-  console.log({
-    hasProjectId: typeof process.env.FIREBASE_PROJECT_ID,
-    hasClientEmail: typeof process.env.FIREBASE_CLIENT_EMAIL,
-    hasPrivateKey: typeof process.env.FIREBASE_PRIVATE_KEY,
-    projectIdValue: process.env.FIREBASE_PROJECT_ID
-  });
-
-  if (!getApps().length) {
-    try {
-      initializeApp({
-        credential: cert({
-          projectId: process.env.FIREBASE_PROJECT_ID,
-          clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-          // Handle escaped newlines in Vercel environment variables
-          privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-        }),
-      });
-      console.log("Firebase initialized successfully. App count:", getApps().length);
-      initError = null;
-    } catch (error) {
-      console.error("Firebase admin initialization error:", error.stack);
-      initError = error;
-      throw error;
-    }
-  }
+function timingSafeEqualHex(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 export default async function handler(req, res) {
-  try {
-    ensureFirebaseInitialized();
-  } catch (error) {
-    return res.status(500).json({
-      message: "Firebase Admin initialization failed",
-      error: error.message,
-      details: "Check that FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, and FIREBASE_PRIVATE_KEY are correct."
-    });
-  }
-
-  if (getApps().length === 0) {
-    return res.status(500).json({
-      message: "Firebase Admin is not initialized (app count is 0)"
-    });
-  }
-
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" });
   }
 
   try {
-    const {
-      razorpay_order_id,
-      razorpay_payment_id,
-      razorpay_signature,
-      userId,
-      amount,
-      currency = "INR",
-    } = req.body;
+    const decodedToken = await verifyAuthToken(req);
+    const userId = decodedToken.uid;
 
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !userId) {
-      return res.status(400).json({ message: "Missing payment verification details or user ID" });
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = body;
+
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res.status(400).json({ message: "Missing required payment verification fields" });
     }
 
-    if (!process.env.RAZORPAY_KEY_SECRET) {
-      console.error("Razorpay secret is missing in environment variables");
-      return res.status(500).json({ message: "Internal server configuration error" });
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    const secret = process.env.RAZORPAY_KEY_SECRET;
+    if (!keyId || !secret) {
+      console.error("Razorpay configuration missing on server.");
+      return res.status(500).json({ message: "Server payment configuration missing" });
     }
 
-    const body = razorpay_order_id + "|" + razorpay_payment_id;
     const expectedSignature = crypto
-      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
-      .update(body.toString())
+      .createHmac("sha256", secret)
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
       .digest("hex");
 
-    const isAuthentic = expectedSignature === razorpay_signature;
-
-    if (isAuthentic) {
-      // Payment is successfully verified.
-      // Save to Firestore using a transaction to prevent duplicates
-      const db = getFirestore();
-
-      // Use razorpay_order_id as the document ID for idempotency (prevent duplicates)
-      const paymentRef = db.collection("payments").doc(razorpay_order_id);
-
-      // Calculate expiry before transaction so it's in scope for the response
-      const durationDays = req.body.durationDays || 30;
-      const expiryDate = new Date();
-      expiryDate.setDate(expiryDate.getDate() + durationDays);
-
-      await db.runTransaction(async (transaction) => {
-        const paymentDoc = await transaction.get(paymentRef);
-        if (paymentDoc.exists) {
-          throw new Error("Duplicate payment record");
-        }
-
-        const userRef = db.collection("users").doc(userId);
-        const userDoc = await transaction.get(userRef);
-
-        if (userDoc.exists) {
-          const userData = userDoc.data();
-          const now = Timestamp.now();
-          if (
-            userData.isPremium &&
-            userData.subscriptionExpiryDate &&
-            userData.subscriptionExpiryDate.toMillis() > now.toMillis()
-          ) {
-            throw new Error("User already has an active subscription");
-          }
-        }
-
-        // Set payment record
-        transaction.set(paymentRef, {
-          orderId: razorpay_order_id,
-          paymentId: razorpay_payment_id,
-          amount: amount || 0,
-          currency: currency,
-          status: "success",
-          userId: userId,
-          purchaseTimestamp: FieldValue.serverTimestamp(),
-        });
-
-        transaction.set(
-          db.collection("users").doc(userId),
-          {
-            isPremium: true,
-            premiumUnlocked: true,
-            subscriptionStartDate: FieldValue.serverTimestamp(),
-            subscriptionExpiryDate: Timestamp.fromDate(expiryDate),
-            paymentId: razorpay_payment_id,
-          },
-          { merge: true },
-        );
-      });
-
-      return res.status(200).json({
-        success: true,
-        message: "Payment verified successfully and saved",
-        paymentId: razorpay_payment_id,
-        expiryDate: expiryDate.toISOString(),
-      });
-    } else {
-      console.error("Payment signature mismatch");
+    if (!timingSafeEqualHex(expectedSignature, razorpay_signature)) {
       return res.status(400).json({ success: false, message: "Invalid payment signature" });
     }
+
+    const db = getAdminDb();
+    const orderRef = db.collection("orders").doc(razorpay_order_id);
+    const orderSnap = await orderRef.get();
+
+    if (!orderSnap.exists) {
+      return res.status(404).json({ success: false, message: "Order not found" });
+    }
+
+    const orderData = orderSnap.data();
+    if (orderData.userId !== userId) {
+      return res.status(403).json({ success: false, message: "Order does not belong to authenticated user" });
+    }
+
+    const razorpay = new Razorpay({ key_id: keyId, key_secret: secret });
+    const payment = await razorpay.payments.fetch(razorpay_payment_id);
+
+    if (!payment || payment.order_id !== razorpay_order_id) {
+      return res.status(400).json({ success: false, message: "Payment does not match order" });
+    }
+    if (payment.status !== "captured") {
+      return res.status(400).json({ success: false, message: "Payment is not captured" });
+    }
+    if (payment.amount !== orderData.expectedAmount * 100 || payment.currency !== orderData.currency) {
+      return res.status(400).json({ success: false, message: "Payment amount or currency mismatch" });
+    }
+
+    const now = Timestamp.now();
+    const durationDays = orderData.durationDays || 30;
+    const durationMs = durationDays * 24 * 60 * 60 * 1000;
+
+    const paymentRef = db.collection("payments").doc(razorpay_order_id);
+    const userRef = db.collection("users").doc(userId);
+    const lockRef = db.collection("order_locks").doc(`${userId}_${orderData.planId}`);
+
+    let computedExpiryDate;
+
+    await db.runTransaction(async (transaction) => {
+      const freshOrderSnap = await transaction.get(orderRef);
+      if (!freshOrderSnap.exists || freshOrderSnap.data().status !== "created") {
+        throw new Error("Duplicate payment record");
+      }
+
+      const lockSnap = await transaction.get(lockRef);
+      if (!lockSnap.exists || lockSnap.data().status !== "created" || lockSnap.data().orderId !== razorpay_order_id) {
+        throw new Error("Invalid or missing order lock");
+      }
+
+      const paymentDoc = await transaction.get(paymentRef);
+      if (paymentDoc.exists) {
+        throw new Error("Duplicate payment record");
+      }
+
+      const userDoc = await transaction.get(userRef);
+      let baseTimeMs = now.toMillis();
+      let subscriptionStartDate = now;
+
+      if (userDoc.exists) {
+        const userData = userDoc.data();
+        if (
+          userData.isPremium &&
+          userData.subscriptionExpiryDate &&
+          userData.subscriptionExpiryDate.toMillis() > now.toMillis()
+        ) {
+          // Active subscription renewal: extend from existing expiry date
+          baseTimeMs = userData.subscriptionExpiryDate.toMillis();
+          subscriptionStartDate = userData.subscriptionStartDate || now;
+        }
+      }
+
+      computedExpiryDate = Timestamp.fromDate(new Date(baseTimeMs + durationMs));
+
+      transaction.set(paymentRef, {
+        orderId: razorpay_order_id,
+        paymentId: razorpay_payment_id,
+        amount: orderData.expectedAmount,
+        currency: orderData.currency,
+        planId: orderData.planId,
+        status: "success",
+        userId,
+        purchaseTimestamp: now,
+      });
+
+      transaction.update(orderRef, {
+        status: "paid",
+        paymentId: razorpay_payment_id,
+        paidAt: now,
+      });
+
+      const lockRef = db.collection("order_locks").doc(`${userId}_${orderData.planId}`);
+      transaction.set(
+        lockRef,
+        {
+          status: "paid",
+          orderId: razorpay_order_id,
+          paidAt: now,
+        },
+        { merge: true },
+      );
+
+      transaction.set(
+        userRef,
+        {
+          isPremium: true,
+          premiumUnlocked: true,
+          subscriptionStartDate,
+          subscriptionExpiryDate: computedExpiryDate,
+          paymentId: razorpay_payment_id,
+        },
+        { merge: true },
+      );
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Payment verified and premium unlocked",
+      paymentId: razorpay_payment_id,
+      expiryDate: computedExpiryDate.toDate().toISOString(),
+    });
   } catch (error) {
+    const status = error.statusCode || 500;
+    if (status === 401 || status === 403) {
+      return res.status(status).json({ success: false, message: error.message });
+    }
     if (error.message === "Duplicate payment record") {
-      console.warn("Attempted to save duplicate payment record");
-      return res.status(200).json({ success: true, message: "Payment already processed" });
+      return res.status(200).json({
+        success: true,
+        message: "Payment already processed",
+      });
     }
     if (error.message === "User already has an active subscription") {
-      console.warn("User already has an active subscription");
-      return res
-        .status(400)
-        .json({ success: false, message: "User already has an active subscription" });
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
     }
-    console.error("Error verifying or saving payment:", error);
-    return res.status(500).json({ message: "Internal server error during verification" });
+    console.error("Error verifying payment");
+    return res.status(500).json({ success: false, message: "Internal server error verifying payment" });
   }
 }

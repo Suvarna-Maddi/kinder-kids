@@ -195,41 +195,108 @@ export const VirtualLabsRoot: React.FC = () => {
     narrator.setEnabled(!nextMuted);
   };
 
+  // Hydrate authoritative server progress via onAuthStateChanged & clear on logout/account switch
+  useEffect(() => {
+    let cancelled = false;
+    let unsubscribe = () => {};
+
+    import("../../lib/firebase")
+      .then(async ({ auth }) => {
+        if (!auth || cancelled) return;
+        const { onAuthStateChanged } = await import("firebase/auth");
+        unsubscribe = onAuthStateChanged(auth, async (user) => {
+          if (cancelled) return;
+          if (!user || !user.emailVerified) {
+            setTotalXp(0);
+            setTotalStars(0);
+            setCompletedExperiments({});
+            setUnlockedBadges([]);
+            return;
+          }
+          try {
+            const idToken = await user.getIdToken();
+            const res = await fetch("/api/virtual-labs-progress", {
+              method: "GET",
+              headers: { Authorization: `Bearer ${idToken}` },
+            });
+            if (!res.ok || cancelled) return;
+            const data = await res.json();
+            if (data?.progress && !cancelled) {
+              setTotalXp(data.progress.totalXp ?? 0);
+              setTotalStars(data.progress.totalStars ?? 0);
+              setCompletedExperiments(data.progress.completedExperiments ?? {});
+              setUnlockedBadges(data.progress.unlockedBadges ?? []);
+            }
+          } catch {
+            // Keep clean state on network failure rather than leaking another user's localStorage
+          }
+        });
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, []);
+
   // Complete an experiment
-  const handleFinishExperiment = (score: number) => {
-    if (!activeExperiment) return;
+  const handleFinishExperiment = async (
+    exp: ExperimentData,
+    payload: { completedStepIds: string[]; quizAnswers: number[] },
+  ) => {
+    const badgeAward = ALL_BADGES.find((b) => b.id === exp.badgeId);
+    try {
+      const { auth } = await import("../../lib/firebase");
+      const currentUser = auth?.currentUser;
+      if (!currentUser) {
+        console.warn("Unauthenticated user: server rewards not awarded.");
+        return;
+      }
 
-    const exp = activeExperiment;
-    const badgeAward = ALL_BADGES.find((b) => b.id === exp.badgeId) || null;
+      const idToken = await currentUser.getIdToken();
+      const res = await fetch("/api/virtual-labs-progress", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({
+          experimentId: exp.id,
+          completedStepIds: payload.completedStepIds,
+          quizAnswers: payload.quizAnswers,
+        }),
+      });
 
-    const newXp = totalXp + exp.xpReward;
-    const newStars = totalStars + exp.starsReward;
-    setTotalXp(newXp);
-    setTotalStars(newStars);
+      if (!res.ok) {
+        console.error("Failed to verify experiment completion on server:", res.status);
+        return;
+      }
 
-    // Sync to platform's global progress
-    awardStar(exp.starsReward);
-    awardCoin(Math.round(exp.xpReward / 5));
+      const data = await res.json();
+      if (!data?.success || !data?.progress) {
+        return;
+      }
 
-    setCompletedExperiments((prev) => ({
-      ...prev,
-      [exp.id]: {
-        completedAt: new Date().toISOString(),
-        score,
-        ageLevel,
-      },
-    }));
+      const serverProgress = data.progress;
+      setTotalXp(serverProgress.totalXp ?? totalXp);
+      setTotalStars(serverProgress.totalStars ?? totalStars);
+      setCompletedExperiments(serverProgress.completedExperiments ?? completedExperiments);
+      setUnlockedBadges(serverProgress.unlockedBadges ?? unlockedBadges);
 
-    if (badgeAward && !unlockedBadges.includes(badgeAward.id)) {
-      setUnlockedBadges((prev) => [...prev, badgeAward.id]);
+      if (data.newlyCompleted && typeof data.score === "number") {
+        const earnedStars = data.rewardDelta?.stars ?? 0;
+        const earnedXp = data.rewardDelta?.xp ?? 0;
+        setRecentReward({
+          badge: badgeAward,
+          xpEarned: earnedXp,
+          starsEarned: earnedStars,
+          score: data.score,
+        });
+      }
+    } catch (err) {
+      console.error("Network error syncing experiment completion:", err);
     }
-
-    setRecentReward({
-      badge: badgeAward,
-      xpEarned: exp.xpReward,
-      starsEarned: exp.starsReward,
-      score,
-    });
   };
 
   // Dynamic Mascot Message
@@ -434,7 +501,7 @@ export const VirtualLabsRoot: React.FC = () => {
               experiment={activeExperiment}
               ageLevel={ageLevel}
               lang={lang}
-              onFinishExperiment={handleFinishExperiment}
+              onFinishExperiment={(payload) => handleFinishExperiment(activeExperiment, payload)}
               onBack={handleBack}
             />
           </Suspense>

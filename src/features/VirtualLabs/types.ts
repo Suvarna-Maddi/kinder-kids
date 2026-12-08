@@ -14,11 +14,12 @@ export interface QuizQuestion {
   id: string;
   question: MultilingualText;
   options: MultilingualText[];
-  correctIndex: number;
+  correctIndex?: number;
   explanation: MultilingualText;
 }
 
 export interface ExperimentStep {
+  id?: string;
   stepNumber: number;
   title: MultilingualText;
   instruction: MultilingualText;

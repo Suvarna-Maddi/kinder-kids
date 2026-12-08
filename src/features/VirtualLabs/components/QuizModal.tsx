@@ -6,7 +6,7 @@ import { CheckCircle2, XCircle, HelpCircle, ArrowRight } from "lucide-react";
 interface QuizModalProps {
   quiz: QuizQuestion[];
   lang: LanguageCode;
-  onFinishQuiz: (score: number) => void;
+  onFinishQuiz: (answers: number[]) => void;
   onClose: () => void;
 }
 
@@ -18,34 +18,48 @@ export const QuizModal: React.FC<QuizModalProps> = ({
 }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
-  const [isAnswered, setIsAnswered] = useState(false);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [answers, setAnswers] = useState<number[]>([]);
+
+  const isInvalidQuiz =
+    !Array.isArray(quiz) ||
+    quiz.length === 0 ||
+    quiz.some((item) => !item?.question || !Array.isArray(item.options) || item.options.length < 2);
+
+  if (isInvalidQuiz) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl text-center space-y-4">
+          <p className="text-sm font-bold text-slate-800">Quiz configuration is unavailable.</p>
+          <button
+            onClick={onClose}
+            className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const q = quiz[currentIdx];
+  const isAnswered = selectedOption !== null;
 
   const handleSelect = (idx: number) => {
     if (isAnswered) return;
     setSelectedOption(idx);
-    setIsAnswered(true);
-
-    if (idx === q.correctIndex) {
-      sounds.playSuccess();
-      setCorrectCount((c) => c + 1);
-    } else {
-      sounds.playPop();
-    }
+    sounds.playPop();
   };
 
   const handleNext = () => {
+    if (selectedOption === null) return;
     sounds.playPop();
+    const updatedAnswers = [...answers, selectedOption];
     if (currentIdx + 1 < quiz.length) {
+      setAnswers(updatedAnswers);
       setCurrentIdx((c) => c + 1);
       setSelectedOption(null);
-      setIsAnswered(false);
     } else {
-      // Completed all questions
-      const finalScore = Math.round(((correctCount + (selectedOption === q.correctIndex ? 1 : 0)) / quiz.length) * 100);
-      onFinishQuiz(finalScore);
+      onFinishQuiz(updatedAnswers);
     }
   };
 

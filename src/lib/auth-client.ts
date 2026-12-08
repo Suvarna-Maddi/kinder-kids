@@ -18,12 +18,21 @@ export function useAuth() {
       return;
     }
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      const isAdminEmail = user?.email?.toLowerCase() === "kinderkidsspace@gmail.com";
-      if (user && (user.emailVerified || isAdminEmail)) {
+      if (user && user.emailVerified) {
         setIsAuthenticated(true);
         setUserId(user.uid);
         setEmail(user.email || null);
-        setIsAdmin(isAdminEmail);
+
+        let hasAdminClaim = false;
+        let idToken: string | null = null;
+        try {
+          const tokenResult = await user.getIdTokenResult();
+          hasAdminClaim = tokenResult.claims?.admin === true;
+          idToken = tokenResult.token;
+        } catch (tokenErr) {
+          console.error("Failed to read ID token claims:", tokenErr);
+        }
+        setIsAdmin(hasAdminClaim);
 
         try {
           const userDocRef = doc(db, "users", user.uid);
@@ -32,15 +41,19 @@ export function useAuth() {
             const data = userDoc.data();
             setUsername(data.name);
             setGender(data.gender || null);
-            if (data.role === "admin") setIsAdmin(true);
           } else {
             setUsername(user.displayName || "Champion");
             setGender(null);
           }
 
           // Make a background call to check subscription status (auto-revokes if expired)
-          if (!isAdminEmail) {
-            fetch(`/api/check-subscription?userId=${user.uid}`).catch((err) => {
+          if (!hasAdminClaim && idToken) {
+            fetch("/api/check-subscription", {
+              method: "GET",
+              headers: {
+                Authorization: `Bearer ${idToken}`,
+              },
+            }).catch((err) => {
               console.error("Failed to check subscription status", err);
             });
           }

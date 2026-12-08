@@ -41,7 +41,7 @@ interface ExperimentWorkspaceProps {
   experiment: ExperimentData;
   ageLevel: AgeLevel;
   lang: LanguageCode;
-  onFinishExperiment: (score: number) => void;
+  onFinishExperiment: (payload: { completedStepIds: string[]; quizAnswers: number[] }) => void;
   onBack: () => void;
 }
 
@@ -52,6 +52,7 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
   onBack,
 }) => {
   const [currentStepIdx, setCurrentStepIdx] = useState(0);
+  const [completedStepIds, setCompletedStepIds] = useState<string[]>([]);
   const [isSimCompleted, setIsSimCompleted] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
@@ -59,12 +60,22 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
   const steps = experiment.steps;
   const currentStep = steps[currentStepIdx] || steps[0];
 
+  const getStepId = (step?: typeof currentStep) =>
+    step ? step.id || `${experiment.id}-step-${step.stepNumber}` : undefined;
+
+  const markStepCompleted = (stepId?: string) => {
+    if (!stepId) return;
+    setCompletedStepIds((prev) => (prev.includes(stepId) ? prev : [...prev, stepId]));
+  };
+
   const handleSimComplete = () => {
+    markStepCompleted(getStepId(currentStep));
     setIsSimCompleted(true);
   };
 
   const handleNextStep = () => {
     sounds.playPop();
+    markStepCompleted(getStepId(currentStep));
     if (currentStepIdx + 1 < steps.length) {
       setCurrentStepIdx((s) => s + 1);
     }
@@ -194,14 +205,16 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
           </button>
 
           <button
+            disabled={!isSimCompleted || completedStepIds.length < steps.length}
             onClick={() => {
+              if (!isSimCompleted || completedStepIds.length < steps.length) return;
               sounds.playPop();
               setShowQuiz(true);
             }}
-            className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
-              isSimCompleted
-                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-200 animate-pulse hover:scale-105 active:scale-95"
-                : "bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80"
+            className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all ${
+              isSimCompleted && completedStepIds.length >= steps.length
+                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-200 animate-pulse hover:scale-105 active:scale-95 cursor-pointer"
+                : "bg-slate-100 text-slate-400 border border-slate-200/80 opacity-60 cursor-not-allowed"
             }`}
           >
             {isSimCompleted ? (
@@ -343,9 +356,9 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         <QuizModal
           quiz={experiment.quiz}
           lang={lang}
-          onFinishQuiz={(score) => {
+          onFinishQuiz={(answers) => {
             setShowQuiz(false);
-            onFinishExperiment(score);
+            onFinishExperiment({ completedStepIds, quizAnswers: answers });
           }}
           onClose={() => setShowQuiz(false)}
         />

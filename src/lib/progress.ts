@@ -77,7 +77,6 @@ if (typeof window !== "undefined" && auth) {
 
           if (docSnap.exists()) {
             const data = docSnap.data();
-            const isAdmin = auth.currentUser?.email?.toLowerCase() === "kinderkidsspace@gmail.com";
             state = {
               ...DEFAULTS,
               lettersLearned: data.alphabetProgress?.lettersLearned || [],
@@ -92,12 +91,10 @@ if (typeof window !== "undefined" && auth) {
               lastActiveDate: data.lastActiveDate || null,
               correct: data.quizScores?.correct || 0,
               attempts: data.quizScores?.attempts || 0,
-              isPremium: isAdmin ? true : (data.isPremium || false),
+              isPremium: data.isPremium || false,
               premiumPopupShown: data.premiumPopupShown || false,
-              subscriptionExpiryDate: isAdmin
-                ? new Date(Date.now() + 1000 * 60 * 60 * 24 * 365).toISOString()
-                : (data.subscriptionExpiryDate
-                    ? typeof data.subscriptionExpiryDate.toDate === "function"
+              subscriptionExpiryDate: data.subscriptionExpiryDate
+                ? typeof data.subscriptionExpiryDate.toDate === "function"
                       ? data.subscriptionExpiryDate.toDate().toISOString()
                       : new Date(data.subscriptionExpiryDate).toISOString()
                     : null),
