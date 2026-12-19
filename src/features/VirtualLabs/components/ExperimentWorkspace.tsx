@@ -68,8 +68,15 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
     setCompletedStepIds((prev) => (prev.includes(stepId) ? prev : [...prev, stepId]));
   };
 
-  const handleSimComplete = () => {
+  const handleSimStepComplete = () => {
     markStepCompleted(getStepId(currentStep));
+    if (currentStepIdx + 1 < steps.length) {
+      setCurrentStepIdx((s) => s + 1);
+    }
+  };
+
+  const handleSimComplete = () => {
+    steps.forEach((st) => markStepCompleted(getStepId(st)));
     setIsSimCompleted(true);
   };
 
@@ -96,6 +103,7 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         <ChemistrySimulations
           experimentId={experiment.id}
           lang={lang}
+          onStepComplete={handleSimStepComplete}
           onExperimentComplete={handleSimComplete}
         />
       );
@@ -104,6 +112,7 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         <PhysicsSimulations
           experimentId={experiment.id}
           lang={lang}
+          onStepComplete={handleSimStepComplete}
           onExperimentComplete={handleSimComplete}
         />
       );
@@ -112,6 +121,7 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         <BiologySimulations
           experimentId={experiment.id}
           lang={lang}
+          onStepComplete={handleSimStepComplete}
           onExperimentComplete={handleSimComplete}
         />
       );
@@ -120,6 +130,7 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         <SpaceSimulations
           experimentId={experiment.id}
           lang={lang}
+          onStepComplete={handleSimStepComplete}
           onExperimentComplete={handleSimComplete}
         />
       );
@@ -128,6 +139,7 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         <EnvironmentSimulations
           experimentId={experiment.id}
           lang={lang}
+          onStepComplete={handleSimStepComplete}
           onExperimentComplete={handleSimComplete}
         />
       );
@@ -136,6 +148,7 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         <MathSimulations
           experimentId={experiment.id}
           lang={lang}
+          onStepComplete={handleSimStepComplete}
           onExperimentComplete={handleSimComplete}
         />
       );
@@ -144,6 +157,7 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         <NatureSimulations
           experimentId={experiment.id}
           lang={lang}
+          onStepComplete={handleSimStepComplete}
           onExperimentComplete={handleSimComplete}
         />
       );
@@ -166,9 +180,9 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col pt-15 sm:pt-18 pb-2 sm:pb-3 px-2 sm:px-4 md:px-6 max-w-6xl mx-auto overflow-hidden select-none">
+    <div className="relative w-full h-full flex flex-col pt-14 sm:pt-16 pb-2 px-2 sm:px-4 max-w-7xl mx-auto overflow-hidden select-none">
       {/* Top Header Card: Title, Objective, Guide Drawer Toggle & Quiz Button */}
-      <div className="flex items-center justify-between gap-2 sm:gap-3 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl border border-slate-200/90 shadow-2xs shrink-0">
+      <div className="flex items-center justify-between gap-2 sm:gap-3 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-2 rounded-2xl border border-slate-200/90 shadow-2xs shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0">
             <Sparkles className="w-4 h-4" />
@@ -197,24 +211,19 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Guide & Equipment</span>
+            <span className="hidden sm:inline">Guide &amp; Equipment</span>
             <span className="inline sm:hidden">Guide</span>
-            <span className="text-[10px] opacity-75 font-mono">
-              ({currentStepIdx + 1}/{steps.length})
-            </span>
           </button>
 
           <button
-            disabled={!isSimCompleted || completedStepIds.length < steps.length}
             onClick={() => {
-              if (!isSimCompleted || completedStepIds.length < steps.length) return;
               sounds.playPop();
               setShowQuiz(true);
             }}
-            className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all ${
-              isSimCompleted && completedStepIds.length >= steps.length
-                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-200 animate-pulse hover:scale-105 active:scale-95 cursor-pointer"
-                : "bg-slate-100 text-slate-400 border border-slate-200/80 opacity-60 cursor-not-allowed"
+            className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
+              isSimCompleted
+                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-200 hover:scale-105 active:scale-95"
+                : "bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200"
             }`}
           >
             {isSimCompleted ? (
@@ -229,92 +238,17 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
                   : lang === "hi"
                   ? "क्विज़ शुरू करें ⭐"
                   : "Quiz ⭐"
-                : "Knowledge Check"}
+                : "Quiz"}
             </span>
           </button>
         </div>
       </div>
 
-      {/* Main Full-Size Interactive Simulation Canvas (Hero View — Undisturbed by sidebars) */}
-      <div className="relative my-2.5 flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
-        {/* Floating Non-Intrusive Quick-Step Header Bar */}
-        <div className="px-3.5 py-2 bg-slate-50/95 border-b border-slate-200/80 flex items-center justify-between gap-3 text-xs font-bold text-slate-800 shrink-0">
-          {/* Step Progress Indicators & Title */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="text-blue-600 font-black tracking-wider text-[11px] uppercase shrink-0">
-              STEP {currentStepIdx + 1} OF {steps.length}
-            </span>
-
-            <div className="flex gap-1 items-center shrink-0">
-              {steps.map((_, i) => (
-                <span
-                  key={i}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === currentStepIdx
-                      ? "bg-blue-600 w-4"
-                      : i < currentStepIdx
-                      ? "bg-emerald-500 w-1.5"
-                      : "bg-slate-200 w-1.5"
-                  }`}
-                />
-              ))}
-            </div>
-
-            <span className="text-slate-400 hidden xs:inline">•</span>
-
-            <span className="truncate text-slate-700 font-semibold hidden xs:inline">
-              {currentStep.title[lang] || currentStep.title.en}
-            </span>
-          </div>
-
-          {/* Previous / Next Controls */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              onClick={handlePrevStep}
-              disabled={currentStepIdx === 0}
-              className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer flex items-center gap-1 transition-all"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Prev</span>
-            </button>
-
-            <button
-              onClick={handleNextStep}
-              disabled={currentStepIdx + 1 >= steps.length}
-              className="px-3 py-1 rounded-xl bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer flex items-center gap-1 transition-all shadow-xs"
-            >
-              <span>Next</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-
+      {/* Main Full-Size Interactive Simulation Canvas (Unobstructed — No Redundant Step Bars) */}
+      <div className="relative mt-2 flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
         {/* Center: Interactive Simulation */}
         <div className="flex-1 min-h-0 relative flex flex-col">
           {renderSimulation()}
-        </div>
-
-        {/* Bottom Status / Observation Strip */}
-        <div className="px-4 py-1.5 bg-slate-50/90 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold text-slate-600 shrink-0">
-          <div className="flex items-center gap-2 truncate">
-            <span
-              className={`w-2 h-2 rounded-full shrink-0 ${
-                isSimCompleted ? "bg-emerald-500" : "bg-blue-500 animate-pulse"
-              }`}
-            />
-            <span className="truncate">
-              {isSimCompleted
-                ? "✨ Objective accomplished! You can now take the Knowledge Quiz above."
-                : currentStep.instruction[lang] || currentStep.instruction.en}
-            </span>
-          </div>
-
-          <button
-            onClick={() => setShowDrawer(true)}
-            className="text-blue-600 hover:underline shrink-0 ml-2"
-          >
-            Full Details →
-          </button>
         </div>
 
         {/* Slide-Over Drawer: Detailed Instructions, Tools & Concepts (Does NOT squeeze or disturb the 3D scene) */}

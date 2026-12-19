@@ -18,16 +18,33 @@ import { INITIAL_MASTER_EXPERIMENTS } from "../IntermediateLabs/data/masterExper
 import { ArrowLeft } from "lucide-react";
 
 // Lazy-loaded Experiment Workspace & Intermediate Labs to keep initial bundle lean
+const loadExperimentWorkspace = () => import("./components/ExperimentWorkspace");
+const loadIntermediateLabsRoot = () => import("../IntermediateLabs/components/IntermediateLabsRoot");
 const ExperimentWorkspace = React.lazy(() =>
-  import("./components/ExperimentWorkspace").then((m) => ({ default: m.ExperimentWorkspace }))
+  loadExperimentWorkspace().then((m) => ({ default: m.ExperimentWorkspace }))
 );
 const IntermediateLabsRoot = React.lazy(() =>
-  import("../IntermediateLabs/components/IntermediateLabsRoot").then((m) => ({
+  loadIntermediateLabsRoot().then((m) => ({
     default: m.IntermediateLabsRoot,
   }))
 );
 
 type LabsHubSection = "landing" | "existing_3d" | "intermediate";
+
+// Warm up lab code in the background while the user is on the doors page,
+// so entering a lab never stalls on a network download / Suspense spinner.
+const PreloadLabChunks: React.FC = () => {
+  React.useEffect(() => {
+    const run = () => {
+      loadIntermediateLabsRoot().catch(() => {});
+      loadExperimentWorkspace().catch(() => {});
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(run);
+    else setTimeout(run, 600);
+  }, []);
+  return null;
+};
 
 export const VirtualLabsRoot: React.FC = () => {
   const globalProgress = useProgress();
@@ -392,6 +409,7 @@ export const VirtualLabsRoot: React.FC = () => {
   if (hubSection === "landing") {
     return (
       <div className="relative w-full h-[calc(100dvh-58px)] lg:h-[calc(100dvh-76px)] min-h-[520px] overflow-hidden bg-[#FAF8F4] font-sans text-slate-800 select-none">
+        <PreloadLabChunks />
         <VirtualLabsLanding
           onEnterExisting3DLabs={() => navigateHubSection("existing_3d")}
           onEnterIntermediateLabs={() => navigateHubSection("intermediate")}
@@ -405,7 +423,7 @@ export const VirtualLabsRoot: React.FC = () => {
 
   if (hubSection === "intermediate") {
     return (
-      <div className="relative w-full h-[calc(100dvh-58px)] lg:h-[calc(100dvh-76px)] min-h-[520px] overflow-hidden bg-[#F7F8FA] font-sans text-slate-800 select-none">
+      <div className="relative w-full h-[calc(100dvh-58px)] lg:h-[calc(100dvh-76px)] min-h-[520px] overflow-hidden bg-[#F7F8FA] font-sans text-slate-800 select-none animate-in fade-in zoom-in-[0.98] duration-500 ease-out">
         <Suspense
           fallback={
             <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 font-bold p-8">
@@ -425,7 +443,7 @@ export const VirtualLabsRoot: React.FC = () => {
   }
 
   return (
-    <div className="relative w-full h-[calc(100dvh-58px)] lg:h-[calc(100dvh-76px)] min-h-[500px] overflow-hidden bg-[#F5F2EB] font-sans text-slate-800 select-none">
+    <div className="relative w-full h-[calc(100dvh-58px)] lg:h-[calc(100dvh-76px)] min-h-[500px] overflow-hidden bg-[#F5F2EB] font-sans text-slate-800 select-none animate-in fade-in zoom-in-[0.98] duration-500 ease-out">
       {/* Subtle Return-to-Labs-Landing Button on the 3D Science Center Hub */}
       {currentLab === null && (
         <button

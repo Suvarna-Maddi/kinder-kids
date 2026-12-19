@@ -1190,13 +1190,13 @@ const LightOptics3DSimulation: React.FC<{
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1120);
+    scene.background = new THREE.Color(0xf8fafc);
 
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 60);
     camera.position.set(0, 3.3, 7.6);
     const { orbit, dispose: disposeOrbit } = createOrbitResizeController(container, renderer, camera);
 
-    scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x0f172a, 0.7));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xe2e8f0, 0.9));
     const key = new THREE.DirectionalLight(0xffffff, 1.15);
     key.position.set(4, 8, 5);
     scene.add(key);
@@ -1381,7 +1381,7 @@ const LightOptics3DSimulation: React.FC<{
   const activeMat = PRISM_MATERIALS.find((m) => m.id === matId) || PRISM_MATERIALS[1];
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-950 select-none">
+    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-50 select-none">
       <div className="relative flex-1 w-full min-h-0">
         <div ref={mountRef} className="w-full h-full" />
 
@@ -1641,7 +1641,7 @@ const SoundWaves3DSimulation: React.FC<{
 
   const strikeFork = (hz = freq) => {
     audioRef.current.forkRing = 1.6;
-    sounds.playTone(hz);
+    sounds.playFrequencyTone(hz);
     if (onStepComplete) onStepComplete();
     if (onComplete) onComplete();
   };
@@ -1649,7 +1649,7 @@ const SoundWaves3DSimulation: React.FC<{
   const wavelengthM = (343 / freq).toFixed(2);
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-950 select-none">
+    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-50 select-none">
       <div className="relative flex-1 w-full min-h-0">
         <div ref={mountRef} className="w-full h-full" />
 

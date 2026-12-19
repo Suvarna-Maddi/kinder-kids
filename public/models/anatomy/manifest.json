@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "filename": "body.glb",
+      "sourceUrl": "https://raw.githubusercontent.com/hpfrei/body-anatomy-3d-viewer/main/public/body.glb",
+      "license": "CC-BY-SA-4.0 (derived from Z-Anatomy / BodyParts3D)",
+      "attribution": "Z-Anatomy (https://www.z-anatomy.com/) & BodyParts3D (DBCLS)",
+      "compression": "KHR_draco_mesh_compression",
+      "nodes": 1872,
+      "meshes": 826,
+      "mappedStructures": ["Axial skeleton", "Appendicular skeleton", "Cranium", "Ribcage", "Muscular system"]
+    }
+  ]
+}

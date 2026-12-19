@@ -6,8 +6,9 @@ import {
   ExperimentGrid,
   ExperimentCard,
 } from "./common";
-import { Search, Filter, CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
+import { Search, Filter, CheckCircle2, RotateCcw, Sparkles, Atom } from "lucide-react";
 import { sounds } from "../utils/soundEffects";
+import { PeriodicTable3DModal } from "./experiments/PeriodicTable3DModal";
 
 interface LabOverviewScreenProps {
   lab: LaboratoryInfo;
@@ -27,6 +28,7 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
   const [difficultyFilter, setDifficultyFilter] = useState<"all" | "beginner" | "intermediate" | "advanced">("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "completed" | "incomplete">("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showPeriodicTable, setShowPeriodicTable] = useState(false);
 
   const labTitle = lab.title[lang] || lab.title.en;
   const labSubtitle = lab.subtitle[lang] || lab.subtitle.en;
@@ -81,15 +83,33 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
   return (
     <LabPageContainer maxWidth="max-w-6xl">
       {/* Standardized Laboratory Banner Heading */}
-      <LabPageHeading
-        title={labTitle}
-        subtitle={labSubtitle}
-        accentColor={lab.accentColor}
-        themeColor={lab.themeColor}
-        experimentCount={totalExperiments}
-        badgeTitle={badgeTitle}
-        className="mb-4 sm:mb-6"
-      />
+      <div className="relative">
+        <LabPageHeading
+          title={labTitle}
+          subtitle={labSubtitle}
+          accentColor={lab.accentColor}
+          themeColor={lab.themeColor}
+          experimentCount={totalExperiments}
+          badgeTitle={badgeTitle}
+          className="mb-4 sm:mb-6"
+        />
+        {lab.id === "chemistry" && (
+          <button
+            onClick={() => {
+              sounds.playPop();
+              setShowPeriodicTable(true);
+            }}
+            className="sm:absolute sm:top-4 sm:right-4 mb-4 sm:mb-0 px-4 py-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white text-xs font-display font-bold shadow-md flex items-center gap-2 cursor-pointer transition-all hover:scale-105 active:scale-95"
+          >
+            <Atom className="w-4 h-4" />
+            <span>3D Periodic Table</span>
+          </button>
+        )}
+      </div>
+
+      {showPeriodicTable && (
+        <PeriodicTable3DModal onClose={() => setShowPeriodicTable(false)} />
+      )}
 
       {/* Progress & Milestone Overview */}
       <div className="bg-white/95 backdrop-blur-md p-4 rounded-3xl border border-slate-200/90 shadow-2xs mb-4 sm:mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">

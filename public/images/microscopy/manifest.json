@@ -1,0 +1,14 @@
+{
+  "onion": {
+    "dest": "public/images/microscopy/onion-epidermis.jpg",
+    "bytes": 393038,
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Onion_cells.jpg/1280px-Onion_cells.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0"
+  },
+  "cheek": {
+    "dest": "public/images/microscopy/cheek-cells.jpg",
+    "bytes": 392907,
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Cheekcells_stained.jpg/1280px-Cheekcells_stained.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0"
+  }
+}
