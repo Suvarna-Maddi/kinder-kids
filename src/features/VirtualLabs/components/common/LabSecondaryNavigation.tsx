@@ -35,9 +35,8 @@ export const LabSecondaryNavigation: React.FC<LabSecondaryNavigationProps> = ({
   const defaultBackText = activeExperimentTitle ? "Back to Lab" : "Back to 3D Center";
 
   return (
-    <div
-      className={`absolute top-0 left-0 right-0 z-30 h-14 sm:h-16 px-2.5 sm:px-6 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs flex items-center justify-between gap-2 sm:gap-3 ${className}`}
-    >
+    <div className={`relative z-20 shrink-0 px-2.5 sm:px-4 md:px-6 pt-3 sm:pt-4 pb-2 sm:pb-3 ${className}`}>
+      <div className="w-full min-h-[52px] sm:min-h-[58px] px-3 sm:px-5 py-2 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-xs flex items-center justify-between gap-2 sm:gap-3">
       {/* Left Section: Back Button + Breadcrumbs */}
       <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
         <button
@@ -93,6 +92,7 @@ export const LabSecondaryNavigation: React.FC<LabSecondaryNavigationProps> = ({
             <Volume2 className="w-4 h-4 text-slate-700" />
           )}
         </button>
+      </div>
       </div>
     </div>
   );

@@ -50,7 +50,7 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
     const height = container.clientHeight || 340;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0f172a);
+    scene.background = new THREE.Color(0xecfdf5);
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
     camera.position.set(0, 4.4, 6.4);
@@ -78,19 +78,19 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
     rimLight.position.set(-4, 3, -3);
     scene.add(rimLight);
 
-    // Dark Slate Lab Workbench Surface
+    // Warm Light Oak Biology Lab Workbench Surface
     const bench = new THREE.Mesh(
       new THREE.PlaneGeometry(16, 10),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75, metalness: 0.1 })
+      new THREE.MeshStandardMaterial({ color: 0xf5ebe0, roughness: 0.72, metalness: 0.04 })
     );
     bench.rotation.x = -Math.PI / 2;
     bench.receiveShadow = true;
     scene.add(bench);
 
-    // Subtle Lab Mat under Slide
+    // High-contrast Deep Teal Lab Mat under Glass Slide so translucent glass & onion peel stand out clearly
     const labMat = new THREE.Mesh(
       new THREE.BoxGeometry(7.2, 0.03, 3.6),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: 0x115e59, roughness: 0.78 })
     );
     labMat.position.set(0, 0.015, 0);
     labMat.receiveShadow = true;
@@ -118,23 +118,32 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
     dishGroup.add(dishBase, dishWall);
 
     if (isPlant) {
-      // Realistic Layered Onion Wedge
+      // Realistic Layered Red Onion Bulb Wedge (deep purple outer skin + concentric purple/ivory fleshy rings)
       const onionGroup = new THREE.Group();
-      for (let i = 0; i < 4; i++) {
+      const layerColors = [0x6b1d45, 0xfdf2f8, 0x9d174d, 0xfef9c3, 0xbe185d];
+      for (let i = 0; i < layerColors.length; i++) {
         const layer = new THREE.Mesh(
-          new THREE.SphereGeometry(0.55 - i * 0.08, 24, 18, 0, Math.PI * 0.85, 0, Math.PI * 0.7),
+          new THREE.SphereGeometry(0.62 - i * 0.075, 28, 20, 0, Math.PI * 0.92, 0, Math.PI * 0.75),
           new THREE.MeshPhysicalMaterial({
-            color: i === 0 ? 0x9f1239 : 0xfef3c7,
-            roughness: i === 0 ? 0.45 : 0.28,
-            clearcoat: 0.25,
+            color: layerColors[i],
+            roughness: i === 0 ? 0.38 : 0.22,
+            clearcoat: 0.35,
             side: THREE.DoubleSide,
           })
         );
-        layer.scale.set(1.0, 0.72, 0.85);
+        layer.scale.set(1.05, 0.78, 0.92);
         onionGroup.add(layer);
       }
-      onionGroup.position.set(0, 0.22, 0);
-      onionGroup.rotation.set(0.3, 0.4, 0.1);
+      // Small root tuft at base of onion wedge
+      const rootBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.08, 0.14, 0.14, 14),
+        new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.85 })
+      );
+      rootBase.position.set(0, -0.18, 0);
+      onionGroup.add(rootBase);
+
+      onionGroup.position.set(0, 0.28, 0);
+      onionGroup.rotation.set(0.32, 0.45, 0.12);
       dishGroup.add(onionGroup);
     } else {
       // Sterile Saline Cheek Sample Dish
@@ -187,15 +196,17 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
     waterDrop.position.set(0.12, 0.05, 0);
     slideGroup.add(waterDrop);
 
-    // Specimen Sheet on Slide (hidden until Step 1/2)
+    // Specimen Sheet on Slide (clearly visible translucent pale-lavender onion skin / pale-blue cheek smear)
     const specimenMat = new THREE.MeshPhysicalMaterial({
-      color: isPlant ? 0xf8fafc : 0xe2e8f0,
-      roughness: 0.3,
+      color: isPlant ? 0xe9d5ff : 0xbae6fd,
+      emissive: isPlant ? 0xa855f7 : 0x38bdf8,
+      emissiveIntensity: 0.18,
+      roughness: 0.25,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.88,
       side: THREE.DoubleSide,
     });
-    const slideSpecimen = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.012, 0.38), specimenMat);
+    const slideSpecimen = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.018, 0.42), specimenMat);
     slideSpecimen.position.set(0.12, 0.048, 0);
     slideSpecimen.visible = false;
     slideGroup.add(slideSpecimen);
@@ -234,14 +245,16 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
       toolGroup.add(stick, cotton);
     }
 
-    // Carried specimen membrane attached to tool tip during transfer
+    // Carried specimen membrane attached to tool tip during transfer (clearly visible!)
     const carriedMembrane = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.32, 0.24),
+      new THREE.BoxGeometry(0.38, 0.014, 0.28),
       new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        roughness: 0.25,
+        color: isPlant ? 0xe9d5ff : 0xbae6fd,
+        emissive: isPlant ? 0xa855f7 : 0x38bdf8,
+        emissiveIntensity: 0.22,
+        roughness: 0.22,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.9,
         side: THREE.DoubleSide,
       })
     );
@@ -340,13 +353,40 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
     };
     window.addEventListener("resize", onResize);
 
-    // Animation Loop
+    // Animation Loop (with automatic close-up 3D camera zoom on each step!)
     let raf = 0;
+    const camPosTarget = new THREE.Vector3(0, 4.0, 5.6);
+    const camLookCurrent = new THREE.Vector3(0, 0.15, 0);
+    const camLookTarget = new THREE.Vector3(0, 0.15, 0);
+
     const animate = () => {
       raf = requestAnimationFrame(animate);
       const { step, startTime, stage } = animStateRef.current;
       const elapsed = step !== null ? Math.min(1, (performance.now() - startTime) / 1450) : 0;
       const ease = elapsed < 0.5 ? 2 * elapsed * elapsed : 1 - Math.pow(-2 * elapsed + 2, 2) / 2;
+
+      // Dynamic close-up camera framing for each active step
+      const activeIdx = step !== null ? step : stage;
+      if (activeIdx === 0) {
+        // Zoom close-up onto Petri Dish & Forceps/Swab
+        camPosTarget.set(-2.05, 2.25, 2.85);
+        camLookTarget.set(-2.35, 0.25, 0.05);
+      } else if (activeIdx === 1) {
+        // Pan & zoom across Dish -> Center Glass Slide
+        camPosTarget.set(-0.45, 2.45, 3.45);
+        camLookTarget.set(-0.25, 0.15, 0.15);
+      } else if (activeIdx === 2) {
+        // Close-up on Glass Pipette & Falling Stain Droplet over Slide
+        camPosTarget.set(0.35, 2.05, 2.75);
+        camLookTarget.set(0.12, 0.32, 0.2);
+      } else {
+        // Close-up on 45-degree Coverslip sealing Slide
+        camPosTarget.set(0.25, 1.85, 2.65);
+        camLookTarget.set(0.12, 0.14, 0.2);
+      }
+      camera.position.lerp(camPosTarget, 0.08);
+      camLookCurrent.lerp(camLookTarget, 0.08);
+      camera.lookAt(camLookCurrent);
 
       // Baseline visibility from completed stages
       slideSpecimen.visible = stage >= 2 || (step === 1 && elapsed > 0.65);
@@ -426,17 +466,17 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
   const currentStepObj = sp.prepSteps[prepStage];
 
   return (
-    <div className="w-full h-full bg-slate-950 flex flex-col justify-between overflow-hidden select-none">
+    <div className="w-full h-full bg-slate-50 flex flex-col justify-between overflow-hidden select-none">
       {/* TOP BAR: Clear Lab Step Instruction */}
-      <div className="shrink-0 px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
-        <div className="text-xs text-white font-bold truncate">
-          <span className="text-sky-400 font-black">Step {prepStage + 1}/4:</span>{" "}
+      <div className="shrink-0 px-3.5 py-2 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
+        <div className="text-xs text-slate-900 font-bold truncate">
+          <span className="text-sky-600 font-black">Step {prepStage + 1}/4:</span>{" "}
           {currentStepObj?.title} —{" "}
-          <span className="text-slate-300 font-medium">{currentStepObj?.detail}</span>
+          <span className="text-slate-600 font-medium">{currentStepObj?.detail}</span>
         </div>
         <button
           onClick={onSkipToEyepiece}
-          className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold border border-slate-700 transition"
+          className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold border border-slate-200 transition cursor-pointer"
         >
           Skip to Eyepiece →
         </button>
@@ -445,13 +485,13 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
       {/* CENTER: Realistic 3D Wet-Lab Bench Viewport (Zero overlapping UI) */}
       <div className="flex-1 min-h-0 relative">
         <div ref={mountRef} className="w-full h-full" />
-        <div className="pointer-events-none absolute bottom-2 left-3 px-2.5 py-1 rounded-md bg-slate-950/75 border border-slate-700/80 text-[10px] font-bold text-slate-300">
+        <div className="pointer-events-none absolute bottom-2 left-3 px-2.5 py-1 rounded-md bg-white/90 border border-slate-200 shadow-xs text-[10px] font-bold text-slate-700">
           3D Wet-Lab Bench · {sp.name} ({sp.stainName})
         </div>
       </div>
 
       {/* BOTTOM: Clean 4-Step Clickable Action Bar */}
-      <div className="shrink-0 p-2.5 bg-slate-900 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div className="shrink-0 p-2.5 bg-white border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2">
         {sp.prepSteps.map((st) => {
           const done = prepStage > st.id;
           const active = prepStage === st.id;
@@ -463,12 +503,12 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
               onClick={() => runVisualStep(st.id)}
               className={`px-3 py-2 rounded-xl text-xs font-extrabold border flex items-center justify-center gap-1.5 transition ${
                 done
-                  ? "bg-emerald-950/80 border-emerald-500/50 text-emerald-300 cursor-default"
+                  ? "bg-emerald-50 border-emerald-300 text-emerald-800 cursor-default"
                   : running
-                  ? "bg-amber-500 border-amber-400 text-slate-950 animate-pulse cursor-wait"
+                  ? "bg-amber-500 border-amber-500 text-white animate-pulse cursor-wait"
                   : active
-                  ? "bg-sky-500 hover:bg-sky-400 border-sky-300 text-slate-950 shadow-lg cursor-pointer"
-                  : "bg-slate-900/70 border-slate-700 text-slate-500 cursor-not-allowed"
+                  ? "bg-sky-600 hover:bg-sky-700 border-sky-600 text-white shadow-sm cursor-pointer"
+                  : "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed"
               }`}
             >
               {done ? (

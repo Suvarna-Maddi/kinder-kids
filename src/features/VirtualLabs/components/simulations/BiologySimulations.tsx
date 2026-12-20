@@ -17,6 +17,12 @@ const MicroscopeCellExperiment = React.lazy(() =>
     default: m.MicroscopeCellExperiment,
   }))
 );
+
+const DigestiveSystemExperiment = React.lazy(() =>
+  import("../experiments/DigestiveSystem/DigestiveSystemExperiment").then((m) => ({
+    default: m.DigestiveSystemExperiment,
+  }))
+);
 import * as THREE from "three";
 import { sounds } from "../../utils/soundEffects";
 import { LanguageCode } from "../../types";
@@ -89,6 +95,23 @@ export const BiologySimulations: React.FC<SimProps> = ({
       >
         <MicroscopeCellExperiment
           onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "bio-digestive-system") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-300 bg-slate-950 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-rose-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-rose-300">Loading 3D Human Digestive System Lab...</span>
+          </div>
+        }
+      >
+        <DigestiveSystemExperiment
+          onExperimentComplete={onExperimentComplete}
           onStepComplete={onStepComplete}
         />
       </Suspense>
@@ -681,10 +704,10 @@ const PlantGrowth3DSimulation: React.FC<{
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-sky-50 to-white select-none">
-      <div className="relative flex-1 min-h-0">
+      <div className="relative flex-1 min-h-[260px] sm:min-h-[320px] lg:min-h-0">
         <div ref={mountRef} className="w-full h-full" />
         {/* Live Growth & Requirements Checklist HUD */}
-        <div className="absolute top-3 left-3 z-10 rounded-2xl bg-white/92 backdrop-blur-md border border-emerald-200 shadow-md px-3.5 py-2.5 w-64 space-y-2">
+        <div className="hidden md:block absolute top-3 left-3 z-10 rounded-2xl bg-white/92 backdrop-blur-md border border-emerald-200 shadow-md px-3.5 py-2.5 w-64 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-display font-extrabold text-emerald-950">
               Day {dayCount} • {growth}%
@@ -1097,10 +1120,10 @@ const Photosynthesis3DSimulation: React.FC<{
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-emerald-50/70 to-white select-none">
-      <div className="relative flex-1 min-h-0">
+      <div className="relative flex-1 min-h-[260px] sm:min-h-[320px] lg:min-h-0">
         <div ref={mountRef} className="w-full h-full" />
         {/* Live Molecular Requirements HUD */}
-        <div className="absolute top-3 left-3 z-10 rounded-2xl bg-white/92 backdrop-blur-md border border-emerald-200 shadow-md px-3.5 py-2.5 w-64 space-y-1.5">
+        <div className="hidden md:block absolute top-3 left-3 z-10 rounded-2xl bg-white/92 backdrop-blur-md border border-emerald-200 shadow-md px-3.5 py-2.5 w-64 space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-display font-extrabold text-emerald-950">
               Chloroplast Factory
@@ -1397,7 +1420,7 @@ const MicroscopeCell3DSimulation: React.FC<{
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-slate-900 to-slate-950 select-none">
-      <div className="relative flex-1 min-h-0">
+      <div className="relative flex-1 min-h-[260px] sm:min-h-[320px] lg:min-h-0">
         <div
           ref={mountRef}
           className="w-full h-full transition-[filter] duration-150"

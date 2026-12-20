@@ -1,8 +1,44 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import * as THREE from "three";
 import { sounds } from "../../utils/soundEffects";
 import { LanguageCode } from "../../types";
 import { Shapes, PieChart, Scale, CheckCircle2, RotateCcw } from "lucide-react";
+
+const PolyhedraExperiment = React.lazy(() =>
+  import("../experiments/Polyhedra/PolyhedraExperiment").then((m) => ({
+    default: m.PolyhedraExperiment,
+  }))
+);
+
+const FractionsPieExperiment = React.lazy(() =>
+  import("../experiments/FractionsPie/FractionsPieExperiment").then((m) => ({
+    default: m.FractionsPieExperiment,
+  }))
+);
+
+const AlgebraBalanceExperiment = React.lazy(() =>
+  import("../experiments/AlgebraBalance/AlgebraBalanceExperiment").then((m) => ({
+    default: m.AlgebraBalanceExperiment,
+  }))
+);
+
+const Coordinate3DExperiment = React.lazy(() =>
+  import("../experiments/Coordinate3D/Coordinate3DExperiment").then((m) => ({
+    default: m.Coordinate3DExperiment,
+  }))
+);
+
+const AnglesTrianglesExperiment = React.lazy(() =>
+  import("../experiments/AnglesTriangles/AnglesTrianglesExperiment").then((m) => ({
+    default: m.AnglesTrianglesExperiment,
+  }))
+);
+
+const ProbabilityStatsExperiment = React.lazy(() =>
+  import("../experiments/ProbabilityStats/ProbabilityStatsExperiment").then((m) => ({
+    default: m.ProbabilityStatsExperiment,
+  }))
+);
 
 interface SimProps {
   experimentId: string;
@@ -18,13 +54,106 @@ export const MathSimulations: React.FC<SimProps> = ({
   onExperimentComplete,
 }) => {
   if (experimentId === "math-3d-geometry") {
-    return <Geometry3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-slate-50 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-sky-600 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-sky-900">Loading 3D Polyhedra Laboratory...</span>
+          </div>
+        }
+      >
+        <PolyhedraExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   if (experimentId === "math-fractions-pizza") {
-    return <FractionsPizza3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-[#fdfbf7] font-bold p-8">
+            <div className="w-9 h-9 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-slate-800">Loading 3D Visual Fractions Lab...</span>
+          </div>
+        }
+      >
+        <FractionsPieExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   if (experimentId === "math-balance-algebra") {
-    return <BalanceAlgebra3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-[#fdfbf7] font-bold p-8">
+            <div className="w-9 h-9 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-slate-800">Loading 3D Algebra Balance Scale...</span>
+          </div>
+        }
+      >
+        <AlgebraBalanceExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "math-coordinate-3d") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-[#fdfbf7] font-bold p-8">
+            <div className="w-9 h-9 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-slate-800">Loading 3D Coordinate Geometry Plotter...</span>
+          </div>
+        }
+      >
+        <Coordinate3DExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "math-angles-triangles") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-[#fdfbf7] font-bold p-8">
+            <div className="w-9 h-9 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-slate-800">Loading Geometry Explorer: Angles & Triangles...</span>
+          </div>
+        }
+      >
+        <AnglesTrianglesExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "math-probability-stats") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-[#fdfbf7] font-bold p-8">
+            <div className="w-9 h-9 border-4 border-amber-600 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-slate-800">Loading Probability & Statistics Simulator...</span>
+          </div>
+        }
+      >
+        <ProbabilityStatsExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   return <div className="p-8 text-center text-slate-500 font-bold">3D Mathematics simulation initializing...</div>;
 };

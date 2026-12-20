@@ -180,18 +180,18 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col pt-14 sm:pt-16 pb-2 px-2 sm:px-4 max-w-7xl mx-auto overflow-hidden select-none">
+    <div className="relative w-full flex-1 min-h-0 flex flex-col py-2 px-2 sm:px-4 max-w-7xl mx-auto lg:overflow-hidden select-none">
       {/* Top Header Card: Title, Objective, Guide Drawer Toggle & Quiz Button */}
-      <div className="flex items-center justify-between gap-2 sm:gap-3 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-2 rounded-2xl border border-slate-200/90 shadow-2xs shrink-0">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-2 rounded-2xl border border-slate-200/90 shadow-2xs shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0">
             <Sparkles className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-xs sm:text-sm font-black text-slate-900 truncate">
+            <h2 className="text-xs sm:text-sm font-black text-slate-900 leading-tight line-clamp-1">
               {experiment.title[lang] || experiment.title.en}
             </h2>
-            <p className="text-[11px] sm:text-xs text-blue-600 font-semibold truncate">
+            <p className="text-[11px] sm:text-xs text-blue-600 font-semibold leading-tight line-clamp-1">
               🎯 {experiment.learningObjective[lang] || experiment.learningObjective.en}
             </p>
           </div>
@@ -244,10 +244,10 @@ export const ExperimentWorkspace: React.FC<ExperimentWorkspaceProps> = ({
         </div>
       </div>
 
-      {/* Main Full-Size Interactive Simulation Canvas (Unobstructed — No Redundant Step Bars) */}
-      <div className="relative mt-2 flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+      {/* Main Full-Size Interactive Simulation Canvas (Unobstructed — Scrollable on mobile, full-height on desktop) */}
+      <div className="relative mt-2 flex-1 min-h-[540px] lg:min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-y-auto lg:overflow-hidden flex flex-col">
         {/* Center: Interactive Simulation */}
-        <div className="flex-1 min-h-0 relative flex flex-col">
+        <div className="flex-1 min-h-[520px] lg:min-h-0 relative flex flex-col">
           {renderSimulation()}
         </div>
 

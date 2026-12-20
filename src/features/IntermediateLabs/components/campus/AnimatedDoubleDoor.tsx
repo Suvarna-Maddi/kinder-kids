@@ -14,6 +14,7 @@ export const AnimatedDoubleDoor: React.FC<AnimatedDoubleDoorProps> = ({
   onEnter,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const interiorRef = useRef<HTMLDivElement>(null);
   const leftDoorRef = useRef<HTMLDivElement>(null);
   const rightDoorRef = useRef<HTMLDivElement>(null);
   const [isOpening, setIsOpening] = useState(false);
@@ -22,14 +23,14 @@ export const AnimatedDoubleDoor: React.FC<AnimatedDoubleDoorProps> = ({
 
   const handleMouseEnter = () => {
     if (isOpening) return;
-    gsap.to(leftDoorRef.current, { xPercent: -5, duration: 0.3, ease: "power2.out" });
-    gsap.to(rightDoorRef.current, { xPercent: 5, duration: 0.3, ease: "power2.out" });
+    gsap.to(leftDoorRef.current, { rotateY: -12, duration: 0.35, ease: "power2.out", force3D: true });
+    gsap.to(rightDoorRef.current, { rotateY: 12, duration: 0.35, ease: "power2.out", force3D: true });
   };
 
   const handleMouseLeave = () => {
     if (isOpening) return;
-    gsap.to(leftDoorRef.current, { xPercent: 0, duration: 0.3, ease: "power2.out" });
-    gsap.to(rightDoorRef.current, { xPercent: 0, duration: 0.3, ease: "power2.out" });
+    gsap.to(leftDoorRef.current, { rotateY: 0, duration: 0.35, ease: "power2.out", force3D: true });
+    gsap.to(rightDoorRef.current, { rotateY: 0, duration: 0.35, ease: "power2.out", force3D: true });
   };
 
   const handleOpen = () => {
@@ -44,13 +45,26 @@ export const AnimatedDoubleDoor: React.FC<AnimatedDoubleDoorProps> = ({
 
     const tl = gsap.timeline({
       onComplete: () => {
-        // Let the final open-door frame paint before mounting the heavy lab view
-        requestAnimationFrame(() => requestAnimationFrame(onEnter));
+        onEnter();
       },
     });
 
-    tl.to(leftDoorRef.current, { xPercent: -100, duration: 0.5, ease: "power2.inOut", force3D: true }, 0)
-      .to(rightDoorRef.current, { xPercent: 100, duration: 0.5, ease: "power2.inOut", force3D: true }, 0);
+    // Fast, crisp 3D double-door swing + walk-in zoom with zero stall
+    tl.to(
+      leftDoorRef.current,
+      { rotateY: -98, duration: 0.36, ease: "power2.out", force3D: true },
+      0
+    )
+      .to(
+        rightDoorRef.current,
+        { rotateY: 98, duration: 0.36, ease: "power2.out", force3D: true },
+        0
+      )
+      .to(
+        interiorRef.current,
+        { scale: 1.18, duration: 0.36, ease: "power2.out", force3D: true },
+        0
+      );
   };
 
   const buttonStyle = isDiscovery
@@ -145,6 +159,47 @@ export const AnimatedDoubleDoor: React.FC<AnimatedDoubleDoorProps> = ({
       className={`relative w-full h-[240px] sm:h-[265px] overflow-hidden cursor-pointer select-none group/door focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 ${portalBg} shadow-[inset_0_4px_16px_rgba(0,0,0,0.2)]`}
       style={{ perspective: "1400px" }}
     >
+      {/* Rich Interior Lab Room Preview revealed as doors swing open */}
+      <div
+        ref={interiorRef}
+        className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden will-change-transform"
+        style={{
+          background: isDiscovery
+            ? "radial-gradient(circle at 50% 42%, #ffffff 0%, #e0f2fe 48%, #c7d2fe 100%)"
+            : "radial-gradient(circle at 50% 42%, #ffffff 0%, #d1fae5 48%, #99f6e4 100%)",
+        }}
+      >
+        {/* Perspective room floor */}
+        <div
+          className="absolute bottom-0 inset-x-0 h-1/3 opacity-60"
+          style={{
+            background: isDiscovery
+              ? "linear-gradient(180deg, rgba(148,163,184,0.12) 0%, rgba(148,163,184,0.32) 100%)"
+              : "linear-gradient(180deg, rgba(16,185,129,0.10) 0%, rgba(13,148,136,0.28) 100%)",
+          }}
+        />
+        {/* Miniature colorful lab doors / bays inside the room */}
+        <div className="relative z-10 flex items-end justify-center gap-2 mb-3">
+          {(isDiscovery
+            ? ["#a855f7", "#06b6d4", "#22c55e", "#6366f1", "#f59e0b"]
+            : ["#0284c7", "#7c3aed", "#16a34a", "#0d9488"]
+          ).map((col, idx) => (
+            <div
+              key={idx}
+              className="w-7 h-12 rounded-t-full border-2 border-white/80 shadow-sm opacity-90"
+              style={{ backgroundColor: col }}
+            />
+          ))}
+        </div>
+        <span
+          className={`relative z-10 text-[11px] font-black tracking-wide uppercase px-3 py-1 rounded-full bg-white/85 shadow-sm ${
+            isDiscovery ? "text-blue-800" : "text-emerald-800"
+          }`}
+        >
+          {isDiscovery ? "Entering 3D Labs..." : "Entering Practicals..."}
+        </span>
+      </div>
+
       {/* 3D Double Wooden Doors */}
       <div className="absolute inset-0 flex" style={{ transformStyle: "preserve-3d" }}>
         {renderDoorPanel("left", leftDoorRef)}

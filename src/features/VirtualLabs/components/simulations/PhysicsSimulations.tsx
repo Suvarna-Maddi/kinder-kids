@@ -580,11 +580,11 @@ const GravityDrop3DSimulation: React.FC<{
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-100 select-none">
-      <div className="relative flex-1 w-full min-h-0">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0">
         <div ref={mountRef} className="w-full h-full" />
 
         {/* TOP-LEFT LIVE STOPWATCH TELEMETRY */}
-        <div className="pointer-events-none absolute top-3 left-3 z-10 w-60 rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-md px-3 py-2.5 text-slate-800">
+        <div className="hidden md:block pointer-events-none absolute top-3 left-3 z-10 w-60 rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-md px-3 py-2.5 text-slate-800">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-[11px] font-black uppercase tracking-wider text-blue-700">
               Galileo Drop Timer
@@ -1039,11 +1039,11 @@ const MagneticFields3DSimulation: React.FC<{
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-100 select-none">
-      <div className="relative flex-1 w-full min-h-0">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0">
         <div ref={mountRef} className="w-full h-full" />
 
         {/* TOP-LEFT TELEMETRY HUD */}
-        <div className="pointer-events-none absolute top-3 left-3 z-10 w-60 rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-md px-3 py-2.5 text-slate-800">
+        <div className="hidden md:block pointer-events-none absolute top-3 left-3 z-10 w-60 rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-md px-3 py-2.5 text-slate-800">
           <div className="text-[11px] font-black uppercase tracking-wider text-rose-700 mb-1">
             {mode === "single"
               ? "Magnetic Dipole Field"
@@ -1382,11 +1382,11 @@ const LightOptics3DSimulation: React.FC<{
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-50 select-none">
-      <div className="relative flex-1 w-full min-h-0">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0">
         <div ref={mountRef} className="w-full h-full" />
 
         {/* TOP-LEFT OPTICS TELEMETRY */}
-        <div className="pointer-events-none absolute top-3 left-3 z-10 w-60 rounded-2xl bg-slate-900/88 backdrop-blur-md border border-slate-700 shadow-xl px-3 py-2.5 text-slate-100">
+        <div className="hidden md:block pointer-events-none absolute top-3 left-3 z-10 w-60 rounded-2xl bg-slate-900/88 backdrop-blur-md border border-slate-700 shadow-xl px-3 py-2.5 text-slate-100">
           <div className="text-[11px] font-black uppercase tracking-wider text-sky-300 mb-1">
             Snell's Law Dispersion
           </div>
@@ -1650,11 +1650,11 @@ const SoundWaves3DSimulation: React.FC<{
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-50 select-none">
-      <div className="relative flex-1 w-full min-h-0">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0">
         <div ref={mountRef} className="w-full h-full" />
 
         {/* TOP-LEFT ACOUSTIC TELEMETRY */}
-        <div className="pointer-events-none absolute top-3 left-3 z-10 w-60 rounded-2xl bg-slate-900/88 backdrop-blur-md border border-slate-700 shadow-xl px-3 py-2.5 text-slate-100">
+        <div className="hidden md:block pointer-events-none absolute top-3 left-3 z-10 w-60 rounded-2xl bg-slate-900/88 backdrop-blur-md border border-slate-700 shadow-xl px-3 py-2.5 text-slate-100">
           <div className="text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-1">
             Acoustic Wave Monitor
           </div>
@@ -1910,11 +1910,11 @@ const SimpleMachines3DSimulation: React.FC<{
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-100 select-none">
-      <div className="relative flex-1 w-full min-h-0">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0">
         <div ref={mountRef} className="w-full h-full" />
 
         {/* TOP-LEFT TORQUE & MECHANICAL ADVANTAGE HUD */}
-        <div className="pointer-events-none absolute top-3 left-3 z-10 w-64 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-md px-3 py-2.5 text-slate-800">
+        <div className="hidden md:block pointer-events-none absolute top-3 left-3 z-10 w-64 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-md px-3 py-2.5 text-slate-800">
           <div className="flex items-center justify-between mb-1">
             <span className="text-[11px] font-black uppercase tracking-wider text-amber-800">
               Lever Torque Balance

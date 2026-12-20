@@ -232,7 +232,7 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
       </div>
 
       {/* 2. HIGH-CONTRAST DARK STUDIO 3D VOLCANO STAGE */}
-      <div className="relative flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_#1e293b_0%,_#0f172a_55%,_#020617_100%)]">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_#1e293b_0%,_#0f172a_55%,_#020617_100%)]">
         <VolcanoScene3D
           hasBakingSoda={hasBakingSoda}
           hasLavaDye={hasLavaDye}

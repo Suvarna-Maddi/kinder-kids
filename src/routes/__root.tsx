@@ -125,7 +125,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     return {
       meta: [
         { charSet: "utf-8" },
-        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+        { name: "mobile-web-app-capable", content: "yes" },
+        { name: "apple-mobile-web-app-capable", content: "yes" },
+        { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+        { name: "apple-mobile-web-app-title", content: "KinderKidsSpace" },
         {
           title:
             "KinderKidsspace – Interactive Learning Platform for Preschool & Kindergarten Kids",
@@ -169,6 +173,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "twitter:image", content: "https://kinderkidsspace.in/favicon.png" },
       ],
       links: [
+        { rel: "manifest", href: "/manifest.webmanifest" },
         { rel: "canonical", href: canonicalUrl },
         { rel: "alternate", hrefLang: "en", href: canonicalUrl },
         { rel: "stylesheet", href: appCss },

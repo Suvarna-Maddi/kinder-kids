@@ -1,8 +1,44 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import * as THREE from "three";
 import { sounds } from "../../utils/soundEffects";
 import { LanguageCode } from "../../types";
 import { CloudRain, Trash2, Sun, Wind, BatteryCharging, Zap } from "lucide-react";
+
+const WaterCycleExperiment = React.lazy(() =>
+  import("../experiments/Environment/WaterCycleExperiment").then((m) => ({
+    default: m.WaterCycleExperiment,
+  }))
+);
+
+const WasteSortingExperiment = React.lazy(() =>
+  import("../experiments/Environment/WasteSortingExperiment").then((m) => ({
+    default: m.WasteSortingExperiment,
+  }))
+);
+
+const CleanEnergyExperiment = React.lazy(() =>
+  import("../experiments/Environment/CleanEnergyExperiment").then((m) => ({
+    default: m.CleanEnergyExperiment,
+  }))
+);
+
+const SoilErosionExperiment = React.lazy(() =>
+  import("../experiments/Environment/SoilErosionExperiment").then((m) => ({
+    default: m.SoilErosionExperiment,
+  }))
+);
+
+const EcosystemBiodiversityExperiment = React.lazy(() =>
+  import("../experiments/Environment/EcosystemBiodiversityExperiment").then((m) => ({
+    default: m.EcosystemBiodiversityExperiment,
+  }))
+);
+
+const AirPollutionExperiment = React.lazy(() =>
+  import("../experiments/Environment/AirPollutionExperiment").then((m) => ({
+    default: m.AirPollutionExperiment,
+  }))
+);
 
 interface SimProps {
   experimentId: string;
@@ -13,18 +49,110 @@ interface SimProps {
 
 export const EnvironmentSimulations: React.FC<SimProps> = ({
   experimentId,
-  lang,
   onStepComplete,
   onExperimentComplete,
 }) => {
   if (experimentId === "env-water-cycle") {
-    return <WaterCycle3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-slate-50 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-sky-600 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-sky-900">Loading 3D Water Cycle Lab...</span>
+          </div>
+        }
+      >
+        <WaterCycleExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   if (experimentId === "env-recycling-sorting") {
-    return <Recycling3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-slate-50 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-emerald-900">Loading 3D Waste Sorting Facility...</span>
+          </div>
+        }
+      >
+        <WasteSortingExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   if (experimentId === "env-renewable-energy") {
-    return <RenewableEnergy3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-slate-50 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-emerald-900">Loading 3D Solar & Wind Microgrid...</span>
+          </div>
+        }
+      >
+        <CleanEnergyExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "env-soil-erosion") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-slate-50 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-emerald-900">Loading Soil Erosion & Land Conservation Lab...</span>
+          </div>
+        }
+      >
+        <SoilErosionExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "env-ecosystem-biodiversity") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-slate-50 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-emerald-900">Loading Ecosystem & Biodiversity Explorer...</span>
+          </div>
+        }
+      >
+        <EcosystemBiodiversityExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "env-air-pollution") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 bg-slate-50 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-sky-600 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-sky-900">Loading Air Pollution & AQI Monitoring Lab...</span>
+          </div>
+        }
+      >
+        <AirPollutionExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   return <div className="p-8 text-center text-slate-500 font-bold">3D Environment simulation initializing...</div>;
 };

@@ -238,7 +238,7 @@ export const AcidsBasesExperiment: React.FC<AcidsBasesExperimentProps> = ({
       </div>
 
       {/* 2. UNOBSTRUCTED 3D LABORATORY TEST TUBE RACK STAGE */}
-      <div className="relative flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 via-sky-50/40 to-slate-200/80">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 via-sky-50/40 to-slate-200/80">
         <AcidsBasesScene3D
           testedIds={testedIds}
           selectedIndex={selectedIndex}

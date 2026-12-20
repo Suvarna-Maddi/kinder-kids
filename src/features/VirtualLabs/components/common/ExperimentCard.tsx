@@ -1,6 +1,5 @@
 import React from "react";
 import { ExperimentData, LanguageCode } from "../../types";
-import { DifficultyBadge } from "./DifficultyBadge";
 import { XPIndicator } from "./XPIndicator";
 import { ExperimentLaunchButton } from "./ExperimentLaunchButton";
 import { Clock, CheckCircle2, Wrench } from "lucide-react";
@@ -36,24 +35,17 @@ export const ExperimentCard: React.FC<ExperimentCardProps> = ({
           : undefined,
       }}
     >
-      {/* Top Header Row: Badges & Rewards */}
+      {/* Top Header Row: Rewards & Completion */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <DifficultyBadge
-            difficulty={experiment.difficulty}
-            themeColor={themeColor}
-          />
+          <XPIndicator xp={experiment.xpReward} stars={experiment.starsReward} />
 
-          <div className="flex items-center gap-2">
-            <XPIndicator xp={experiment.xpReward} stars={experiment.starsReward} />
-
-            {isCompleted && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-black text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-full border border-emerald-300/80 shadow-2xs">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Done</span>
-              </span>
-            )}
-          </div>
+          {isCompleted && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-black text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-full border border-emerald-300/80 shadow-2xs">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Done</span>
+            </span>
+          )}
         </div>
 
         {/* Experiment Illustration & Title */}

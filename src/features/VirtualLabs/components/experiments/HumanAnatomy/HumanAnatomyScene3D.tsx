@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import { ANATOMY_BY_KEY, ATTRIBUTION, type AnatomySex } from "open-anatomy-3d";
+import { ANATOMY_BY_KEY, type AnatomySex } from "open-anatomy-3d";
 import gsap from "gsap";
 import { OrganId, ORGAN_SYSTEMS, SystemId } from "./humanAnatomyData";
 
@@ -279,21 +279,37 @@ export const HumanAnatomyScene3D = forwardRef<HumanAnatomySceneHandle, HumanAnat
       scene.add(rootGroup);
       ctrlRef.current.rootGroup = rootGroup;
 
-      // Fitted slate-navy underwear for External mode (hidden in Internal mode)
+      // Seamless fitted slate-navy athletic shorts for External mode (hidden in Internal mode)
       const underwearGroup = new THREE.Group();
-      const briefMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.04 });
-      const bandMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.5, metalness: 0.05 });
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.182, 0.188, 0.036, 32), bandMat);
-      band.scale.set(1.14, 1, 0.86);
-      band.position.set(0, 0.94, 0.008);
-      const brief = new THREE.Mesh(new THREE.CylinderGeometry(0.188, 0.165, 0.19, 32), briefMat);
-      brief.scale.set(1.14, 1, 0.88);
-      brief.position.set(0, 0.835, 0.008);
-      const thighL = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.084, 0.24, 24), briefMat);
-      thighL.position.set(-0.092, 0.68, 0.008);
+      const briefMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        roughness: 0.65,
+        metalness: 0.04,
+        side: THREE.DoubleSide,
+      });
+      const bandMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        roughness: 0.5,
+        metalness: 0.05,
+        side: THREE.DoubleSide,
+      });
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.184, 0.188, 0.038, 36), bandMat);
+      band.scale.set(1.12, 1, 0.94);
+      band.position.set(0, 0.945, 0.01);
+      const brief = new THREE.Mesh(new THREE.CylinderGeometry(0.188, 0.192, 0.23, 36), briefMat);
+      brief.scale.set(1.12, 1, 0.96);
+      brief.position.set(0, 0.83, 0.01);
+      // Solid seamless pelvis/crotch bridge so there are zero holes or gaps between waist and thighs
+      const crotchBridge = new THREE.Mesh(new THREE.SphereGeometry(0.155, 28, 20), briefMat);
+      crotchBridge.scale.set(1.14, 0.78, 1.05);
+      crotchBridge.position.set(0, 0.74, 0.014);
+      // Elliptical thigh sleeves (deeper in Z) so front quadriceps & back hamstrings never poke through
+      const thighL = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.098, 0.28, 28), briefMat);
+      thighL.scale.set(1.05, 1, 1.38);
+      thighL.position.set(-0.092, 0.675, 0.018);
       const thighR = thighL.clone();
       thighR.position.x = 0.092;
-      underwearGroup.add(band, brief, thighL, thighR);
+      underwearGroup.add(band, brief, crotchBridge, thighL, thighR);
       underwearGroup.visible = propsRef.current.mode === "external";
       rootGroup.add(underwearGroup);
       ctrlRef.current.underwearGroup = underwearGroup;
@@ -527,9 +543,6 @@ export const HumanAnatomyScene3D = forwardRef<HumanAnatomySceneHandle, HumanAnat
             {loadError}
           </div>
         )}
-        <div className="pointer-events-none absolute bottom-14 right-3 z-10 text-[9px] text-slate-400 max-w-[220px] text-right leading-tight">
-          {ATTRIBUTION}
-        </div>
       </div>
     );
   }

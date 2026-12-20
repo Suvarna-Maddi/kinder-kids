@@ -6,7 +6,7 @@ import {
   ExperimentGrid,
   ExperimentCard,
 } from "./common";
-import { Search, Filter, CheckCircle2, RotateCcw, Sparkles, Atom } from "lucide-react";
+import { Search, RotateCcw, Sparkles, Atom } from "lucide-react";
 import { sounds } from "../utils/soundEffects";
 import { PeriodicTable3DModal } from "./experiments/PeriodicTable3DModal";
 
@@ -25,7 +25,6 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
   completedExpIds,
   onSelectExperiment,
 }) => {
-  const [difficultyFilter, setDifficultyFilter] = useState<"all" | "beginner" | "intermediate" | "advanced">("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "completed" | "incomplete">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [showPeriodicTable, setShowPeriodicTable] = useState(false);
@@ -40,11 +39,6 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
 
   const filteredExperiments = useMemo(() => {
     return lab.experiments.filter((exp) => {
-      // Difficulty filter
-      if (difficultyFilter !== "all" && exp.difficulty !== difficultyFilter) {
-        return false;
-      }
-
       // Status filter
       const isDone = completedExpIds.has(exp.id);
       if (statusFilter === "completed" && !isDone) return false;
@@ -61,12 +55,7 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
 
       return true;
     });
-  }, [lab.experiments, difficultyFilter, statusFilter, searchQuery, completedExpIds, lang]);
-
-  const handleDifficultyClick = (lvl: "all" | "beginner" | "intermediate" | "advanced") => {
-    sounds.playPop();
-    setDifficultyFilter(lvl);
-  };
+  }, [lab.experiments, statusFilter, searchQuery, completedExpIds, lang]);
 
   const handleStatusClick = (st: "all" | "completed" | "incomplete") => {
     sounds.playPop();
@@ -75,7 +64,6 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
 
   const handleClearFilters = () => {
     sounds.playPop();
-    setDifficultyFilter("all");
     setStatusFilter("all");
     setSearchQuery("");
   };
@@ -147,11 +135,11 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
         </div>
       </div>
 
-      {/* Filter Toolbar: Search + Difficulty + Status */}
-      <div className="bg-white/95 backdrop-blur-md p-4 rounded-3xl border border-slate-200/90 shadow-2xs mb-6 sm:mb-8 flex flex-col gap-3">
+      {/* Filter Toolbar: Search + Status */}
+      <div className="bg-white/95 backdrop-blur-md p-4 rounded-3xl border border-slate-200/90 shadow-2xs mb-6 sm:mb-8">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Search Box */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative flex-1 max-w-lg">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -178,34 +166,6 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
               </button>
             ))}
           </div>
-        </div>
-
-        {/* Difficulty Level Tabs: All / Beginner / Intermediate / Advanced */}
-        <div className="flex items-center gap-2 pt-2 border-t border-slate-100 overflow-x-auto pb-1">
-          <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider shrink-0 flex items-center gap-1 mr-1">
-            <Filter className="w-3 h-3 text-slate-400" />
-            Difficulty:
-          </span>
-
-          {[
-            { id: "all", label: "All Levels", count: lab.experiments.length },
-            { id: "beginner", label: "Level 1 • Beginner", count: lab.experiments.filter((e) => e.difficulty === "beginner").length },
-            { id: "intermediate", label: "Level 2 • Intermediate", count: lab.experiments.filter((e) => e.difficulty === "intermediate").length },
-            { id: "advanced", label: "Level 3 • Advanced", count: lab.experiments.filter((e) => e.difficulty === "advanced").length },
-          ].map((lvl) => (
-            <button
-              key={lvl.id}
-              onClick={() => handleDifficultyClick(lvl.id as any)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all shrink-0 cursor-pointer ${
-                difficultyFilter === lvl.id
-                  ? "bg-blue-600 text-white shadow-xs shadow-blue-200"
-                  : "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80"
-              }`}
-            >
-              <span>{lvl.label}</span>
-              <span className="ml-1.5 text-[10px] opacity-80">({lvl.count})</span>
-            </button>
-          ))}
         </div>
       </div>
 
@@ -236,7 +196,7 @@ export const LabOverviewScreen: React.FC<LabOverviewScreenProps> = ({
             No experiments match your active filter
           </h4>
           <p className="text-xs text-slate-500 max-w-sm">
-            Try choosing a different difficulty level, clearing your search query, or viewing all experiments.
+            Try clearing your search query or switching the status filter to view all experiments.
           </p>
           <button
             onClick={handleClearFilters}

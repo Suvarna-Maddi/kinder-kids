@@ -211,9 +211,6 @@ export const MicroscopeCellExperiment: React.FC<MicroscopeCellExperimentProps> =
                       alt={sp.name}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute bottom-1.5 right-2 text-[10px] bg-black/65 text-white px-2 py-0.5 rounded">
-                      {sp.attribution} ({sp.license})
-                    </div>
                   </div>
                   <div className="p-2.5 text-xs text-slate-600 font-medium">
                     <strong className="text-slate-800">Shape:</strong> {sp.naturalShape}
@@ -326,7 +323,7 @@ export const MicroscopeCellExperiment: React.FC<MicroscopeCellExperimentProps> =
           </aside>
 
           {/* CENTER STAGE: Large Unobstructed Eyepiece OR 3D Cutaway */}
-          <main className="flex-1 min-h-0 relative bg-slate-900 flex flex-col items-center justify-center overflow-hidden">
+          <main className="flex-1 min-h-[320px] lg:min-h-0 relative bg-slate-100 flex flex-col items-center justify-center overflow-hidden">
             {viewMode === "microscope" ? (
               !isMounted ? (
                 <SlidePrepBench
@@ -389,11 +386,6 @@ export const MicroscopeCellExperiment: React.FC<MicroscopeCellExperimentProps> =
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                       <div className="h-full w-px bg-white/15" />
                     </div>
-                  </div>
-
-                  {/* Attribution footer */}
-                  <div className="absolute bottom-2 right-3 text-[10px] text-slate-400 bg-black/60 px-2 py-0.5 rounded">
-                    Source: {currentSpecimen.attribution} ({currentSpecimen.license})
                   </div>
                 </div>
               )

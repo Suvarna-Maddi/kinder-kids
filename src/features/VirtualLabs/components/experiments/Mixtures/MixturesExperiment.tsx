@@ -278,7 +278,7 @@ export const MixturesExperiment: React.FC<MixturesExperimentProps> = ({
       </div>
 
       {/* 2. 100% UNOBSTRUCTED CENTER 3D WEBGL WORKSPACE WITH CORNER TELEMETRY HUDS */}
-      <div className="relative flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
         <MixturesScene3D
           activity={activeActivityId}
           hasWater={hasWater}

@@ -13,7 +13,7 @@ export const LabPageContainer: React.FC<LabPageContainerProps> = ({
 }) => {
   return (
     <div
-      className={`relative w-full h-full flex flex-col pt-16 sm:pt-20 pb-12 px-4 sm:px-6 md:px-8 mx-auto overflow-y-auto select-none ${maxWidth} ${className}`}
+      className={`relative w-full h-full flex flex-col pt-2 sm:pt-3 pb-10 px-4 sm:px-6 md:px-8 mx-auto overflow-y-auto select-none ${maxWidth} ${className}`}
     >
       {children}
     </div>

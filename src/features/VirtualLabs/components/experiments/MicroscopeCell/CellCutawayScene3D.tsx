@@ -461,7 +461,7 @@ export const CellCutawayScene3D: React.FC<CellCutawayScene3DProps> = ({
     const height = container.clientHeight || 420;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf1f5f9);
+    scene.background = new THREE.Color(0xf0fdf4);
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     const defaultCamPos = new THREE.Vector3(0, 1.5, 7.2);

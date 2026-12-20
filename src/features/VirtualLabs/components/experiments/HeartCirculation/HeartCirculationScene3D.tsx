@@ -4,10 +4,15 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { HeartStructureId } from "./heartCirculationData";
-import { evaluateCardiovascularState } from "./cardiovascularEngine";
+import { evaluateCardiovascularState, CARDIAC_STAGES } from "./cardiovascularEngine";
+import { buildSectionalHeart3D } from "./SectionalHeartBuilder";
+import { buildDoubleCirculation3D, CirculationSubMode } from "./DoubleCirculationBuilder";
 
 export interface HeartSceneProps {
   viewMode: "pumping" | "circulation" | "gasExchange";
+  circulationMode?: CirculationSubMode;
+  activeTraceIdx?: number | null;
+  showLabels?: boolean;
   isPlaying: boolean;
   bpm: number; // 30..140
   slowMotion: boolean;
@@ -46,6 +51,7 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
     scene.background = new THREE.Color(0xf8fafc);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
+    renderer.localClippingEnabled = true;
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
 
@@ -96,8 +102,11 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
-    // Load sectioned cutaway heart (3dassets.dev 38953) for Heart Pumping view
-    gltfLoader.load("/models/anatomy/heart-cutaway.glb", (gltf) => {
+    // 1. EXTERNAL VIEW: 7.55MB ZBrush-sculpted realistic anatomical human heart (preserved 100% intact)
+    const externalHeartRoot = new THREE.Group();
+    root.add(externalHeartRoot);
+
+    gltfLoader.load("/models/anatomy/heart-organ.glb", (gltf) => {
       const m = gltf.scene;
       const box = new THREE.Box3().setFromObject(m);
       const size = new THREE.Vector3();
@@ -105,7 +114,7 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
       box.getSize(size);
       box.getCenter(center);
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const s = 3.2 / maxDim;
+      const s = 3.15 / maxDim;
       m.scale.setScalar(s);
       m.position.set(-center.x * s, -center.y * s, -center.z * s);
       m.traverse((c) => {
@@ -115,8 +124,17 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
           c.userData.structureId = "leftVentricle";
         }
       });
-      cutawayHeartRoot.add(m);
+      externalHeartRoot.add(m);
     });
+
+    // 2. INTERNAL CUTAWAY VIEW: Clean frontal longitudinal sectional heart exposing all 4 chambers & hinged valves
+    const sectionalHeart = buildSectionalHeart3D();
+    cutawayHeartRoot.add(sectionalHeart.root);
+
+    // 3. DOUBLE CIRCULATION VIEW: Complete connected Pulmonary + Systemic vessels & animated blood cells
+    const doubleCirc = buildDoubleCirculation3D();
+    doubleCirc.root.visible = false;
+    root.add(doubleCirc.root);
 
     let loadedHeart: THREE.Object3D | null = null;
     gltfLoader.load("/models/anatomy/heart-organ.glb", (gltf) => {
@@ -128,7 +146,7 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
       box.getCenter(center);
 
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = 2.6 / maxDim;
+      const scale = 1.85 / maxDim;
       loadedHeart.scale.setScalar(scale);
       loadedHeart.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
       loadedHeart.traverse((child) => {
@@ -209,9 +227,86 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
 
     chambersGroup.add(rightAtrium, leftAtrium, rightVentricle, leftVentricle, septum);
 
-    // --- 2. FOUR ANIMATED HEART VALVES ---
+    // --- 2. FOUR ANIMATED HEART VALVES + INTERNAL CUTAWAY BLOOD FLOW ---
     const valvesGroup = new THREE.Group();
-    root.add(valvesGroup);
+    cutawayHeartRoot.add(valvesGroup);
+
+    // Internal Cutaway Chamber Flow & Volume (attached to cutawayHeartRoot so it pumps in lockstep)
+    const internalFlowGroup = new THREE.Group();
+    cutawayHeartRoot.add(internalFlowGroup);
+
+    const makeInternalStream = (pts: [number, number, number][], hex: number, count = 8) => {
+      const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
+      const guide = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 28, 0.032, 10, false),
+        new THREE.MeshPhysicalMaterial({
+          color: hex,
+          roughness: 0.25,
+          transparent: true,
+          opacity: 0.32,
+        })
+      );
+      internalFlowGroup.add(guide);
+
+      const beads: THREE.Mesh[] = [];
+      const beadGeo = new THREE.SphereGeometry(0.052, 14, 10);
+      const beadMat = new THREE.MeshPhysicalMaterial({
+        color: hex,
+        emissive: hex,
+        emissiveIntensity: 0.35,
+        roughness: 0.2,
+      });
+      for (let i = 0; i < count; i++) {
+        const b = new THREE.Mesh(beadGeo, beadMat);
+        internalFlowGroup.add(b);
+        beads.push(b);
+      }
+      return { curve, guide, beads };
+    };
+
+    // Right side (Deoxygenated venous blue): Vena Cava -> RA -> Tricuspid -> RV -> Pulmonary Valve -> PA
+    const rvInflow = makeInternalStream(
+      [
+        [-0.42, 0.92, 0.14],
+        [-0.46, 0.42, 0.18],
+        [-0.44, 0.12, 0.20],
+        [-0.36, -0.35, 0.22],
+      ],
+      0x2563eb,
+      7
+    );
+    const rvEject = makeInternalStream(
+      [
+        [-0.32, -0.32, 0.22],
+        [-0.22, 0.12, 0.26],
+        [-0.18, 0.46, 0.26],
+        [-0.35, 0.96, 0.18],
+      ],
+      0x3b82f6,
+      7
+    );
+
+    // Left side (Oxygenated crimson red): Pulmonary Veins -> LA -> Mitral -> LV -> Aortic Valve -> Aorta
+    const lvInflow = makeInternalStream(
+      [
+        [0.58, 0.65, 0.14],
+        [0.44, 0.38, 0.18],
+        [0.40, 0.10, 0.20],
+        [0.32, -0.38, 0.22],
+      ],
+      0xdc2626,
+      7
+    );
+    const lvEject = makeInternalStream(
+      [
+        [0.28, -0.36, 0.22],
+        [0.18, 0.08, 0.24],
+        [0.14, 0.48, 0.22],
+        [0.06, 1.02, 0.14],
+      ],
+      0xef4444,
+      7
+    );
 
     const buildValve = (id: HeartStructureId, pos: [number, number, number], hex: number) => {
       const g = new THREE.Group();
@@ -367,15 +462,31 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
       const dt = Math.min(clock.getDelta(), 0.05);
       const p = propsRef.current;
 
-      // Visibility based on active learning viewMode
+      // Two clean, dedicated presentation modes:
+      // - External view: intact 7.55MB ZBrush human heart
+      // - Internal cutaway view: clean frontal longitudinal sectional heart
       const isPumping = p.viewMode === "pumping";
       const isCirc = p.viewMode === "circulation";
-      cutawayHeartRoot.visible = isPumping;
+      const isCutaway = isPumping && p.showChambers;
+      externalHeartRoot.visible = isPumping && !isCutaway;
+      cutawayHeartRoot.visible = isCutaway;
+      sectionalHeart.labelsGroup.visible = isCutaway && (p.showLabels ?? true);
       heartModelRoot.visible = isCirc;
+      doubleCirc.root.visible = isCirc;
       valvesGroup.visible = false;
+      internalFlowGroup.visible = false;
       lungsGroup.visible = false;
       realLungsRoot.visible = isCirc && p.showLungs;
       flowGroup.visible = false;
+
+      if (isCirc) {
+        doubleCirc.update(
+          p.isPlaying ? clock.elapsedTime * (p.slowMotion ? 0.35 : 1.0) : cycleT * 4,
+          p.circulationMode || "complete",
+          p.showLabels ?? true,
+          p.isPlaying ? null : p.activeTraceIdx
+        );
+      }
 
       // Highlight selected structure
       (Object.entries(structureMeshes) as [HeartStructureId, THREE.Object3D][]).forEach(([id, obj]) => {
@@ -387,23 +498,23 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
         });
       });
 
-      // Advance cardiac cycle
-      if (p.stepPhase !== null) {
-        cycleT = p.stepPhase * 0.25 + 0.12;
+      // Advance cardiac cycle (5 exact Wiggers stages)
+      if (p.stepPhase !== null && CARDIAC_STAGES[p.stepPhase]) {
+        cycleT = CARDIAC_STAGES[p.stepPhase].sampleCycleT;
       } else if (p.isPlaying) {
         const speedMult = p.slowMotion ? 0.35 : 1.0;
         const beatsPerSec = (p.bpm / 60) * speedMult;
         cycleT = (cycleT + dt * beatsPerSec) % 1;
       }
 
-      const phaseIdx = Math.min(3, Math.floor(cycleT * 4));
+      const phys = evaluateCardiovascularState(cycleT * (60 / Math.max(30, p.bpm)), p.bpm);
+      const phaseIdx = phys.stageIndex;
       if (phaseIdx !== lastPhase) {
         lastPhase = phaseIdx;
         p.onPhaseChange(phaseIdx);
       }
 
       // Realistic Wiggers-driven cardiac pumping (volume-coupled squeeze + subtle systolic twist)
-      const phys = evaluateCardiovascularState(cycleT * (60 / Math.max(30, p.bpm)), p.bpm);
       const volNorm = (phys.vLV - 50) / 70; // 0 (ejected) .. 1 (full)
       const sx = 0.91 + 0.09 * volNorm;
       const sy = 0.94 + 0.06 * volNorm;
@@ -411,17 +522,55 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
       const twistY = (1 - volNorm) * 0.09; // natural systolic apical twist
       const targetScale = new THREE.Vector3(sx, sy, sz);
       heartModelRoot.scale.lerp(targetScale, 0.3);
+      externalHeartRoot.scale.lerp(targetScale, 0.3);
       cutawayHeartRoot.scale.lerp(targetScale, 0.3);
       heartModelRoot.rotation.y = THREE.MathUtils.lerp(heartModelRoot.rotation.y, twistY, 0.25);
-      cutawayHeartRoot.rotation.y = THREE.MathUtils.lerp(cutawayHeartRoot.rotation.y, twistY, 0.25);
+      externalHeartRoot.rotation.y = THREE.MathUtils.lerp(externalHeartRoot.rotation.y, twistY, 0.25);
+      cutawayHeartRoot.rotation.y = THREE.MathUtils.lerp(cutawayHeartRoot.rotation.y, twistY * 0.35, 0.25);
 
-      // Valve opening / closing
-      const avOpen = phaseIdx === 0 || phaseIdx === 1;
-      const slOpen = phaseIdx === 2;
-      tricuspid.leaflet.scale.setScalar(avOpen ? 0.25 : 1.0);
-      mitral.leaflet.scale.setScalar(avOpen ? 0.25 : 1.0);
-      pulmonaryValve.leaflet.scale.setScalar(slOpen ? 0.25 : 1.0);
-      aorticValve.leaflet.scale.setScalar(slOpen ? 0.25 : 1.0);
+      // Animate ventricular walls contracting inward during Systole & relaxing during Diastole
+      const vScaleX = 0.90 + 0.10 * volNorm;
+      const vScaleY = 0.94 + 0.06 * volNorm;
+      sectionalHeart.ventricleWalls.scale.lerp(new THREE.Vector3(vScaleX, vScaleY, 1), 0.28);
+
+      // Animate hinged anatomical multi-leaflet valves in sectional heart (synced to Wiggers pressures)
+      const avOpen = phys.valves.tricuspid || phys.valves.mitral;
+      const slOpen = phys.valves.pulmonary || phys.valves.aortic;
+      const animateHingedValve = (
+        v: typeof sectionalHeart.valves.tricuspid,
+        isOpen: boolean
+      ) => {
+        const targetAngle = isOpen ? 0.85 * v.openSign : 0;
+        v.leftLeaflet.rotation.z = THREE.MathUtils.lerp(v.leftLeaflet.rotation.z, -targetAngle, 0.28);
+        v.rightLeaflet.rotation.z = THREE.MathUtils.lerp(v.rightLeaflet.rotation.z, targetAngle, 0.28);
+      };
+      animateHingedValve(sectionalHeart.valves.tricuspid, phys.valves.tricuspid);
+      animateHingedValve(sectionalHeart.valves.mitral, phys.valves.mitral);
+      animateHingedValve(sectionalHeart.valves.pulmonary, phys.valves.pulmonary);
+      animateHingedValve(sectionalHeart.valves.aortic, phys.valves.aortic);
+
+      // Animate laminar red/blue blood streams strictly inside the 4 cavities & vessels
+      const updateSectionalStream = (
+        s: typeof sectionalHeart.streams.rvInflow,
+        active: boolean,
+        speed: number
+      ) => {
+        (s.tube.material as THREE.MeshPhysicalMaterial).opacity = active ? 0.55 : 0.08;
+        s.droplets.forEach((d, idx) => {
+          d.visible = active;
+          if (active) {
+            const u = (cycleT * speed + idx / s.droplets.length) % 1;
+            const pos = s.curve.getPointAt(u);
+            const tan = s.curve.getTangentAt(u);
+            d.position.copy(pos);
+            d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan.normalize());
+          }
+        });
+      };
+      updateSectionalStream(sectionalHeart.streams.rvInflow, avOpen, 1.8);
+      updateSectionalStream(sectionalHeart.streams.lvInflow, avOpen, 1.8);
+      updateSectionalStream(sectionalHeart.streams.rvEject, slOpen, 2.4);
+      updateSectionalStream(sectionalHeart.streams.lvEject, slOpen, 2.4);
 
       // Floating unaligned particle animation removed — requires cutaway/rigged heart GLB with vessel centerlines
       void pulmonaryPath;
@@ -436,13 +585,15 @@ export const HeartCirculationScene3D: React.FC<HeartSceneProps> = (props) => {
       void pulmVeins;
       void aorta;
 
-      // Update camera
+      // Auto-frame camera distance for Full-Body Blood Circulation vs. Close-Up Heart Pumping
+      const targetDist = isCirc ? Math.max(orbit.dist, 7.6) : orbit.dist;
+      const targetY = isCirc ? -0.15 : 0.15;
       camera.position.set(
-        orbit.dist * Math.sin(orbit.yaw) * Math.cos(orbit.pitch),
-        orbit.dist * Math.sin(orbit.pitch) + 0.2,
-        orbit.dist * Math.cos(orbit.yaw) * Math.cos(orbit.pitch)
+        targetDist * Math.sin(orbit.yaw) * Math.cos(orbit.pitch),
+        targetDist * Math.sin(orbit.pitch) + targetY,
+        targetDist * Math.cos(orbit.yaw) * Math.cos(orbit.pitch)
       );
-      camera.lookAt(0, 0.15, 0);
+      camera.lookAt(0, targetY, 0);
 
       renderer.render(scene, camera);
     };

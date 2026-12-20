@@ -905,6 +905,68 @@ export const LABORATORIES: LaboratoryInfo[] = [
         ],
         xpReward: 200,
         starsReward: 3
+      },
+      {
+        id: "bio-digestive-system",
+        labCategory: "biology",
+        title: {
+          en: "Human Digestive System & Nutrition Explorer",
+          te: "మానవ జీర్ణవ్యవస్థ & పోషకాహార అన్వేషణ",
+          hi: "मानव पाचन तंत्र और पोषण अन्वेषक"
+        },
+        tagline: {
+          en: "Trace food through every digestive organ and zoom into microscopic villi nutrient absorption!",
+          te: "ఆహారం జీర్ణమయ్యే విధానం మరియు పోషకాల శోషణను 3D లో చూడండి!",
+          hi: "भोजन की पाचन यात्रा और विली (villi) द्वारा पोषक तत्वों के अवशोषण को 3D में देखें!"
+        },
+        description: {
+          en: "Explore realistic 3D human digestive organs—mouth, salivary glands, esophagus, stomach, liver, gallbladder, pancreas, small & large intestines, and rectum. Select foods like Bread, Eggs, or Fruits to watch digestion and inspect microscopic villi absorbing glucose, amino acids, and fats.",
+          te: "నోరు, అన్నవాహిక, జీర్ణాశయం, కాలేయం, క్లోమం మరియు ప్రేగుల ద్వారా ఆహారం ఎలా జీర్ణమవుతుందో 3D లో అన్వేషించండి.",
+          hi: "मुंह, ग्रासनली, आमाशय, यकृत, अग्न्याशय और आंतों के माध्यम से भोजन के पाचन और पोषक तत्वों के अवशोषण का 3D अनुभव करें।"
+        },
+        minAgeLevel: "level2",
+        difficulty: "intermediate",
+        estimatedMinutes: 10,
+        badgeId: "badge-digestion-master",
+        learningObjective: {
+          en: "Understand how mechanical and chemical digestion break down carbohydrates, proteins, and fats into absorbable nutrients.",
+          te: "ఆహారంలోని కార్బోహైడ్రేట్లు, ప్రోటీన్లు, కొవ్వులు శరీరానికి ఉపయోగపడే పోషకాలుగా ఎలా మారతాయో తెలుసుకోండి.",
+          hi: "समझें कि यांत्रिक और रासायनिक पाचन कार्बोहाइड्रेट, प्रोटीन और वसा को अवशोषित होने योग्य पोषक तत्वों में कैसे बदलते हैं।"
+        },
+        scientificExplanation: {
+          en: "Digestion starts in the mouth with chewing and salivary amylase, continues in the stomach with HCl and pepsin, and finishes in the small intestine using bile and pancreatic enzymes. Millions of microscopic villi absorb glucose and amino acids into blood capillaries and fats into lacteals, while the large intestine reabsorbs water.",
+          te: "జీర్ణక్రియ నోటిలో లాలాజలంతో మొదలై, జీర్ణాశయంలో ఆమ్లాలతో కొనసాగి, చిన్న ప్రేగులోని విల్లై ద్వారా పోషకాలను రక్తంలోకి చేరుస్తుంది.",
+          hi: "पाचन मुंह में लार से शुरू होता है, आमाशय में अम्ल और पेप्सिन से आगे बढ़ता है, और छोटी आंत के विली द्वारा पोषक तत्व रक्त में अवशोषित होते हैं।"
+        },
+        realWorldApplication: {
+          en: "Understanding digestion helps us choose balanced meals rich in complex carbs, proteins, healthy fats, and fiber for lifelong energy and gut health!",
+          te: "జీర్ణక్రియను అర్థం చేసుకోవడం వల్ల సమతుల్య పోషకాహారం తీసుకోవడానికి సహాయపడుతుంది!",
+          hi: "पाचन तंत्र को समझने से हमें संतुलित और पौष्टिक आहार चुनने में मदद मिलती है!"
+        },
+        equipment: [
+          { id: "digestive-3d", name: { en: "3D Human Digestive Model", te: "3D జీర్ణవ్యవస్థ నమూనా", hi: "3D पाचन तंत्र मॉडल" }, icon: "Activity", color: "#e11d48", description: { en: "Interactive 10-organ tract", te: "10 అవయవాల నమూనా", hi: "10 अंगों का 3D मॉडल" } },
+          { id: "villi-scope", name: { en: "Villi Nutrient Microscope", te: "విల్లై మైక్రోస్కోప్", hi: "विली माइक्रोस्कोप" }, icon: "Microscope", color: "#10b981", description: { en: "Capillary & lacteal absorption", te: "పోషకాల శోషణ", hi: "पोषक तत्व अवशोषण" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Select a Food & Start Journey", te: "ఆహారాన్ని ఎంచుకుని ప్రారంభించండి", hi: "भोजन चुनें और यात्रा शुरू करें" }, instruction: { en: "Pick Bread, Eggs, Fruits, Vegetables, Milk, or Rice and press Start Digestion to trace the bolus.", te: "ఏదైనా ఆహారాన్ని ఎంచుకుని Start Digestion నొక్కండి.", hi: "कोई भी भोजन चुनें और Start Digestion दबाएं।" } },
+          { stepNumber: 2, title: { en: "Inspect Each 3D Organ", te: "ప్రతి అవయవాన్ని పరిశీలించండి", hi: "प्रत्येक अंग का निरीक्षण करें" }, instruction: { en: "Click organs in the 3D scene (Stomach, Liver, Pancreas, Intestines) to zoom in and learn their enzymes.", te: "3D లో జీర్ణాశయం, కాలేయం, క్లోమం పై క్లిక్ చేసి వాటి పనితీరును తెలుసుకోండి.", hi: "3D में आमाशय, यकृत, अग्न्याशय पर क्लिक करें और उनके एंजाइम जानें।" } },
+          { stepNumber: 3, title: { en: "Zoom Into Microscopic Villi", te: "విల్లై శోషణను చూడండి", hi: "सूक्ष्म विली अवशोषण देखें" }, instruction: { en: "Switch to the Villi Absorption Microscope to watch glucose, amino acids, and fats enter capillaries and lacteals.", te: "Villi Microscope లో పోషకాలు రక్తంలోకి ఎలా చేరుతాయో చూడండి.", hi: "विली माइक्रोस्कोप में ग्लूकोज, अमीनो एसिड और वसा का अवशोषण देखें।" } }
+        ],
+        quiz: [
+          {
+            id: "q-digest-1",
+            question: { en: "Where does most nutrient absorption into the bloodstream take place?", te: "పోషకాల శోషణ ప్రధానంగా ఎక్కడ జరుగుతుంది?", hi: "रक्तप्रवाह में अधिकांश पोषक तत्वों का अवशोषण कहाँ होता है?" },
+            options: [
+              { en: "Small intestine (via microscopic villi)", te: "చిన్న ప్రేగు (విల్లై ద్వారా)", hi: "छोटी आंत (सूक्ष्म विली द्वारा)" },
+              { en: "Esophagus", te: "అన్నవాహిక", hi: "ग्रासनली" },
+              { en: "Salivary glands", te: "లాలాజల గ్రంథులు", hi: "लार ग्रंथियाँ" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "The small intestine is lined with millions of finger-like villi that absorb glucose, amino acids, and fats into blood and lymph!", te: "చిన్న ప్రేగులోని విల్లై పోషకాలను రక్తంలోకి శోషిస్తాయి!", hi: "छोटी आंत में मौजूद लाखों विली पोषक तत्वों को रक्त और लसीका में अवशोषित करते हैं!" }
+          }
+        ],
+        xpReward: 220,
+        starsReward: 4
       }
     ]
   },
@@ -1009,96 +1071,6 @@ export const LABORATORIES: LaboratoryInfo[] = [
         starsReward: 3
       },
       {
-        id: "chem-mixtures",
-        labCategory: "chemistry",
-        title: { en: "The Mystery of Mixtures", te: "మిశ్రమాల రహస్యం", hi: "मिश्रण का रहस्य" },
-        tagline: { en: "Discover how scientists separate different materials!", te: "శాస్త్రవేత్తలు పదార్థాలను ఎలా వేరు చేస్తారో కనుగొనండి!", hi: "वैज्ञानिक पदार्थों को कैसे अलग करते हैं, यह जानें!" },
-        description: {
-          en: "Explore physical mixtures and master separation techniques! Sift stones with a mesh sieve, filter insoluble sand using laboratory filter paper, and recover dissolved salt crystals through evaporation.",
-          te: "భౌతిక మిశ్రమాలను పరిశీలించండి మరియు విభజన పద్ధతులను నేర్చుకోండి! జల్లెడతో రాళ్లను, ఫిల్టర్ పేపర్‌తో ఇసుకను మరియు బాష్పీభవనం ద్వారా ఉప్పును వేరు చేయండి.",
-          hi: "मिश्रणों का अन्वेषण करें और पृथक्करण तकनीकें सीखें! छलनी से पत्थरों को, फिल्टर पेपर से रेत को और वाष्पीकरण से नमक को अलग करें।"
-        },
-        minAgeLevel: "level1",
-        difficulty: "beginner",
-        estimatedMinutes: 12,
-        badgeId: "badge-mixtures-master",
-        learningObjective: { en: "Understand mixtures, soluble vs. insoluble materials, sieving, filtration, and evaporative recovery.", te: "మిశ్రమాలు, ద్రావణీయత, జల్లెడ, వడపోత మరియు బాష్పీభవనాన్ని అర్థం చేసుకోండి.", hi: "मिश्रण, घुलनशीलता, छानना और वाष्पीकरण को समझें।" },
-        scientificExplanation: { en: "Mixtures combine substances physically without chemical bonds. Separation exploits differences in physical properties: particle size, solubility, and boiling point.", te: "మిశ్రమాలు భౌతికంగా మాత్రమే కలుస్తాయి. పరిమాణం, కరిగే గుణం, మరిగే స్థానాల ఆధారంగా వాటిని వేరు చేయవచ్చు.", hi: "मिश्रण में पदार्थ भौतिक रूप से मिलते हैं और उनके गुणों के आधार पर उन्हें अलग किया जा सकता है।" },
-        realWorldApplication: { en: "Water treatment plants use filtration to clean river water, gold prospectors sieve gravel, and sea salt is harvested using evaporation ponds!", te: "నీటి శుద్ధి కేంద్రాలు వడపోతను, సముద్రపు ఉప్పు తయారీకి బాష్పీభవనాన్ని ఉపయోగిస్తారు!", hi: "जल शोधन में फिल्ट्रेशन और समुद्र से नमक बनाने में वाष्पीकरण का उपयोग होता है!" },
-        equipment: [
-          { id: "funnel-stand", name: { en: "Laboratory Funnel & Ring Stand", te: "గరాటు & స్టాండ్", hi: "फनल और रिंग स्टैंड" }, icon: "Filter", color: "#2563eb", description: { en: "Apparatus for filtration", te: "వడపోత పరికరం", hi: "छानने का उपकरण" } },
-          { id: "sieve", name: { en: "Wire Mesh Sieve", te: "తీగ జల్లెడ", hi: "तार की छलनी" }, icon: "Grid", color: "#d97706", description: { en: "Sifts by particle size", te: "పరిమాణం ఆధారంగా వేరు చేస్తుంది", hi: "कणों के आकार से अलग करता है" } },
-          { id: "evaporating-dish", name: { en: "Porcelain Evaporating Dish", te: "ఎవాపరేటింగ్ డిష్", hi: "वाष्पीकरण डिश" }, icon: "Flame", color: "#ea580c", description: { en: "Heated crucible bowl", te: "వేడి చేసే పింగాణీ గిన్నె", hi: "गर्म करने का पात्र" } },
-          { id: "beaker", name: { en: "Borosilicate Beaker", te: "గాజు బీకర్", hi: "कांच का बीकर" }, icon: "FlaskConical", color: "#38bdf8", description: { en: "Glass mixing vessel", te: "గాజు పాత్ర", hi: "कांच का पात्र" } }
-        ],
-        steps: [
-          { stepNumber: 1, title: { en: "The Mystery Mixture", te: "రహస్య మిశ్రమం", hi: "रहस्यमयी मिश्रण" }, instruction: { en: "Mix water, sand, and stones to observe an insoluble physical mixture.", te: "నీరు, ఇసుక మరియు రాళ్లను కలిపి మిశ్రమాన్ని గమనించండి.", hi: "पानी, रेत और पत्थर मिलाकर अघुलनशील मिश्रण देखें।" } },
-          { stepNumber: 2, title: { en: "The Filtration Challenge", te: "వడపోత సవాలు", hi: "फिल्ट्रेशन की चुनौती" }, instruction: { en: "Use filter paper in a funnel to separate sand from water.", te: "ఫిల్టర్ పేపర్‌తో ఇసుకను నీటి నుండి వేరు చేయండి.", hi: "फिल्टर पेपर से रेत को पानी से अलग करें।" } },
-          { stepNumber: 3, title: { en: "The Sieving Station", te: "జల్లెడ స్టేషన్", hi: "छलनी स्टेशन" }, instruction: { en: "Shake the wire mesh sieve to separate large stones from fine sand.", te: "జల్లెడను ఊపి రాళ్లను ఇసుక నుండి వేరు చేయండి.", hi: "छलनी को हिलाकर पत्थरों को रेत से अलग करें।" } },
-          { stepNumber: 4, title: { en: "Recover Hidden Salt", te: "ఉప్పును వెలికితీయండి", hi: "छिपा हुआ नमक निकालें" }, instruction: { en: "Evaporate salt water to recover sparkling dry salt crystals.", te: "ఉప్పు నీటిని ఆవిరి చేసి ఉప్పు స్ఫటికాలను పొందండి.", hi: "नमक के पानी को उबालकर नमक के क्रिस्टल प्राप्त करें।" } },
-          { stepNumber: 5, title: { en: "Scientist's Challenge", te: "శాస్త్రవేత్త సవాలు", hi: "वैज्ञानिक की अंतिम चुनौती" }, instruction: { en: "Choose and execute the correct separation technique for each challenge.", te: "ప్రతి సవాలుకు సరైన విభజన పద్ధతిని ఎంచుకోండి.", hi: "प्रत्येक चुनौती के लिए सही विधि का चयन करें।" } }
-        ],
-        quiz: [
-          {
-            id: "q-mix-1",
-            question: { en: "What is a mixture in science?", te: "శాస్త్రంలో మిశ్రమం అంటే ఏమిటి?", hi: "विज्ञान में मिश्रण क्या है?" },
-            options: [
-              { en: "Two or more substances combined physically without forming a new chemical", te: "రసాయన చర్య లేకుండా భౌతికంగా కలిసిన పదార్థాలు", hi: "दो या अधिक पदार्थ जो भौतिक रूप से मिले हों" },
-              { en: "A single pure substance that cannot be broken down", te: "విడదీయలేని ఒకే స్వచ్ఛమైన పదార్థం", hi: "एक अकेला शुद्ध पदार्थ" },
-              { en: "A material that is always hot and boiling", te: "ఎల్లప్పుడూ మరిగే పదార్థం", hi: "हमेशा उबलने वाला पदार्थ" }
-            ],
-            correctIndex: 0,
-            explanation: { en: "A mixture consists of substances physically combined without chemical bonding.", te: "మిశ్రమంలో పదార్థాలు భౌతికంగా మాత్రమే కలుస్తాయి.", hi: "मिश्रण में पदार्थ भौतिक रूप से मिलते हैं और रासायनिक रूप से नहीं बंधते।" }
-          },
-          {
-            id: "q-mix-2",
-            question: { en: "Which method is best for separating insoluble sand from water?", te: "నీటి నుండి ఇసుకను వేరు చేయడానికి ఏ పద్ధతి ఉత్తమమైనది?", hi: "पानी से रेत को अलग करने के लिए कौन सी विधि सर्वोत्तम है?" },
-            options: [
-              { en: "Freezing it into ice", te: "మంచుగా గడ్డకట్టించడం", hi: "उसे जमाकर बर्फ बनाना" },
-              { en: "Filtration using a funnel and filter paper", te: "గరాటు మరియు ఫిల్టర్ పేపర్‌తో వడపోత", hi: "फनल और फिल्टर पेपर से छानना" },
-              { en: "Coloring it with dye", te: "రంగు వేయడం", hi: "रंग मिलाना" }
-            ],
-            correctIndex: 1,
-            explanation: { en: "Filtration traps insoluble sand on the paper while letting clear water pass through.", te: "వడపోత ద్వారా ఇసుక కాగితంపై ఆగిపోతుంది, నీరు కిందకు వెళుతుంది.", hi: "फिल्ट्रेशन में रेत फिल्टर पेपर पर रुक जाती है और पानी छन जाता है।" }
-          },
-          {
-            id: "q-mix-3",
-            question: { en: "Which method easily separates large river stones from fine sand?", te: "సన్నని ఇసుక నుండి పెద్ద రాళ్లను వేరు చేయడానికి ఏ పద్ధతి పనిచేస్తుంది?", hi: "बारीक रेत से बड़े पत्थरों को अलग करने के लिए क्या काम आता है?" },
-            options: [
-              { en: "Sieving with a mesh grid", te: "జల్లెడ పట్టడం (Sieving)", hi: "जालीदार छलनी से छानना" },
-              { en: "Evaporation using heat", te: "వేడి చేసి ఆవిరి చేయడం", hi: "वाष्पीकरण" },
-              { en: "Stirring with a wooden spoon", te: "గరిటెతో కలపడం", hi: "चम्मच से हिलाना" }
-            ],
-            correctIndex: 0,
-            explanation: { en: "Sieving separates solid particles based on size differences.", te: "జల్లెడ పరిమాణాల ఆధారంగా వేరు చేస్తుంది.", hi: "छलनी कणों के आकार के आधार पर उन्हें अलग करती है।" }
-          },
-          {
-            id: "q-mix-4",
-            question: { en: "How can you recover solid salt from a clear salt-water solution?", te: "ఉప్పు నీటి ద్రావణం నుండి ఉప్పును ఎలా పొందవచ్చు?", hi: "नमक के पानी के घोल से ठोस नमक कैसे प्राप्त किया जाता है?" },
-            options: [
-              { en: "Sieving it through a wire mesh", te: "తీగ జల్లెడతో జల్లించడం", hi: "तार की छलनी से" },
-              { en: "Evaporation: heating the water until it turns into vapor", te: "బాష్పీభవనం: నీరు ఆవిరయ్యే వరకు వేడి చేయడం", hi: "वाष्पीकरण: पानी को भाप बनने तक गर्म करके" },
-              { en: "Shaking the container very quickly", te: "పాత్రను వేగంగా ఊపడం", hi: "बर्तन को बहुत जोर से हिलाकर" }
-            ],
-            correctIndex: 1,
-            explanation: { en: "Evaporation vaporizes water into gas, leaving solid salt crystals behind.", te: "బాష్పీభవనంలో నీరు ఆవిరైపోతుంది, ఉప్పు స్ఫటికాలు మిగిలిపోతాయి.", hi: "वाष्पीकरण में पानी उड़ जाता है और नमक के क्रिस्टल बच जाते हैं।" }
-          },
-          {
-            id: "q-mix-5",
-            question: { en: "Does ordinary filtration remove dissolved salt or microscopic bacteria from water?", te: "సాధారణ వడపోత నీటిలో కరిగిన ఉప్పును లేదా సూక్ష్మక్రిములను తొలగిస్తుందా?", hi: "क्या साधारण फिल्टर से छानने पर घुला नमक या कीटाणु निकल जाते हैं?" },
-            options: [
-              { en: "No, dissolved particles and germs pass right through the filter pores", te: "లేదు, కరిగిన పదార్థాలు మరియు క్రిములు రంధ్రాల గుండా వెళ్లిపోతాయి", hi: "नहीं, घुले कण और जीवाणु छिद्रों से निकल जाते हैं" },
-              { en: "Yes, filter paper turns any dirty liquid into safe drinking water", te: "అవును, ఫిల్టర్ పేపర్ ఏ నీటినైనా తాగునీరుగా మారుస్తుంది", hi: "हाँ, फिल्टर पेपर किसी भी पानी को पीने लायक बना देता है" },
-              { en: "It turns the water into gasoline", te: "ఇది పెట్రోల్‌గా మారుస్తుంది", hi: "यह पेट्रोल बना देता है" }
-            ],
-            correctIndex: 0,
-            explanation: { en: "Filtration only removes insoluble particles; dissolved molecules and microbes pass through.", te: "వడపోత కరగని పదార్థాలను మాత్రమే తొలగిస్తుంది.", hi: "फिल्ट्रेशन केवल अघुलनशील कणों को हटाता है।" }
-          }
-        ],
-        xpReward: 180,
-        starsReward: 3
-      },
-      {
         id: "space-moon-phases",
         labCategory: "space",
         title: { en: "Lunar Phases: From New Moon to Full Moon", te: "చంద్రుని దశలు: అమావాస్య నుండి పౌర్ణమి వరకు", hi: "चंद्रमा की कलाएं: अमावस्या से पूर्णिमा तक" },
@@ -1178,6 +1150,126 @@ export const LABORATORIES: LaboratoryInfo[] = [
         ],
         xpReward: 220,
         starsReward: 3
+      },
+      {
+        id: "space-satellite-orbit",
+        labCategory: "space",
+        title: {
+          en: "Satellite Orbit & Space Communication",
+          te: "ఉపగ్రహ కక్ష్య & అంతరిక్ష కమ్యూనికేషన్",
+          hi: "उपग्रह कक्षा और अंतरिक्ष संचार"
+        },
+        tagline: {
+          en: "Explore LEO, MEO, and GEO orbits and beam signals to ground stations!",
+          te: "LEO, MEO, GEO కక్ష్యలను పరిశీలించి భూమి స్టేషన్లకు సిగ్నల్స్ పంపండి!",
+          hi: "LEO, MEO और GEO कक्षाओं का अन्वेषण करें और पृथ्वी स्टेशन से संचार करें!"
+        },
+        description: {
+          en: "Launch and adjust artificial satellites around a realistic 3D Earth. Compare Low Earth (LEO), Medium Earth (MEO), and Geostationary (GEO) orbits, calculate Keplerian orbital velocity and period, and observe live communication beams!",
+          te: "భూమి చుట్టూ ఉపగ్రహాల కక్ష్య వేగం, ఎత్తు మరియు కమ్యూనికేషన్ సిగ్నల్స్‌ను 3D లో అర్థం చేసుకోండి.",
+          hi: "पृथ्वी के चारों ओर कृत्रिम उपग्रहों की कक्षा, गति, आवर्तकाल और संचार सिग्नल का 3D अनुभव करें।"
+        },
+        minAgeLevel: "level2",
+        difficulty: "intermediate",
+        estimatedMinutes: 8,
+        badgeId: "badge-satellite-master",
+        learningObjective: {
+          en: "Understand how orbital altitude determines satellite velocity, orbital period, and communication coverage across LEO, MEO, and GEO.",
+          te: "ఉపగ్రహ ఎత్తు ఆధారంగా కక్ష్య వేగం మరియు కమ్యూనికేషన్ ఎలా మారుతుందో తెలుసుకోండి.",
+          hi: "समझें कि ऊंचाई से उपग्रह की गति, आवर्तकाल और संचार क्षेत्र कैसे बदलता है।"
+        },
+        scientificExplanation: {
+          en: "Gravity weakens with distance: satellites in LEO (420 km) orbit Earth in ~93 minutes at 7.66 km/s, while GEO satellites (35,786 km) take 24 hours—matching Earth's spin to hover over one region!",
+          te: "LEO ఉపగ్రహాలు 93 నిమిషాల్లో భూమి చుట్టూ తిరుగుతాయి; GEO ఉపగ్రహాలు 24 గంటల్లో తిరుగుతూ ఒకే ప్రాంతంపై స్థిరంగా కనిపిస్తాయి!",
+          hi: "LEO उपग्रह ~93 मिनट में चक्कर लगाते हैं जबकि GEO उपग्रह 24 घंटे में पृथ्वी के साथ घूमते हुए एक ही क्षेत्र के ऊपर स्थिर रहते हैं!"
+        },
+        realWorldApplication: {
+          en: "GPS navigation, weather forecasting, satellite TV, and global internet all rely on LEO, MEO, and GEO satellite networks!",
+          te: "GPS నావిగేషన్, వాతావరణ అంచనాలు మరియు ఇంటర్నెట్ ఉపగ్రహాలపై ఆధారపడి ఉంటాయి.",
+          hi: "GPS नेविगेशन, मौसम पूर्वानुमान और उपग्रह टीवी इन कक्षाओं पर काम करते हैं!"
+        },
+        equipment: [
+          { id: "comms-sat", name: { en: "Communication Satellite", te: "కమ్యూనికేషన్ ఉపగ్రహం", hi: "संचार उपग्रह" }, icon: "Radio", color: "#38bdf8", description: { en: "Solar-powered orbital relay", te: "సౌర ఉపగ్రహం", hi: "सौर उपग्रह" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Explore LEO (420 km)", te: "LEO కక్ష్యను చూడండి", hi: "LEO कक्षा देखें" }, instruction: { en: "Observe how fast a Low Earth Orbit satellite completes an orbit (~93 min).", te: "LEO ఉపగ్రహం ఎంత వేగంగా భూమి చుట్టూ తిరుగుతుందో చూడండి.", hi: "देखें कि LEO उपग्रह कितनी तेजी से (~93 मिनट) चक्कर लगाता है।" } },
+          { stepNumber: 2, title: { en: "Switch to MEO & GEO", te: "MEO & GEO కక్ష్యలను మార్చండి", hi: "MEO और GEO चुनें" }, instruction: { en: "Compare 12-hour GPS (MEO) and 24-hour Geostationary (GEO) orbits.", te: "MEO (12 గంటలు) మరియు GEO (24 గంటలు) కక్ష్యలను పోల్చండి.", hi: "12 घंटे की MEO और 24 घंटे की GEO कक्षाओं की तुलना करें।" } },
+          { stepNumber: 3, title: { en: "Observe Signal Beams", te: "సిగ్నల్ బీమ్‌లను పరిశీలించండి", hi: "संचार सिग्नल देखें" }, instruction: { en: "Watch live radio links connect the satellite to Earth ground stations!", te: "ఉపగ్రహం నుండి భూమి స్టేషన్‌కు వెళ్లే సిగ్నల్స్‌ను గమనించండి!", hi: "उपग्रह और पृथ्वी स्टेशन के बीच रेडियो सिग्नल जुड़ते देखें!" } }
+        ],
+        quiz: [
+          {
+            id: "q-sat-1",
+            question: { en: "Why does a Geostationary (GEO) satellite appear to hover over the same spot on Earth?", te: "GEO ఉపగ్రహం భూమిపై ఒకే ప్రాంతంలో స్థిరంగా ఉన్నట్లు ఎందుకు కనిపిస్తుంది?", hi: "भू-स्थिर (GEO) उपग्रह पृथ्वी के एक ही स्थान के ऊपर स्थिर क्यों दिखाई देता है?" },
+            options: [
+              { en: "Its 24-hour orbital period matches Earth's 24-hour rotation", te: "దాని 24 గంటల కక్ష్య కాలం భూమి భ్రమణ కాలానికి సమానం", hi: "इसका 24 घंटे का आवर्तकाल पृथ्वी के घूर्णन से मेल खाता है" },
+              { en: "It does not move in space at all", te: "అది అంతరిక్షంలో కదలదు", hi: "यह अंतरिक्ष में बिल्कुल नहीं हिलता" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "At 35,786 km altitude, a satellite orbits once every 24 hours—staying synchronized with Earth's spin!", te: "35,786 కి.మీ ఎత్తులో ఉపగ్రహం 24 గంటల్లో ఒక భ్రమణం పూర్తి చేస్తుంది!", hi: "35,786 किमी की ऊंचाई पर उपग्रह 24 घंटे में एक परिक्रमा पूरी करता है!" }
+          }
+        ],
+        xpReward: 195,
+        starsReward: 4
+      },
+      {
+        id: "space-asteroids-comets",
+        labCategory: "space",
+        title: {
+          en: "Asteroids, Comets & Meteor Impact Simulator",
+          te: "గ్రహశకలాలు, తోకచుక్కలు & ఉల్కాపాత సిమ్యులేటర్",
+          hi: "क्षुद्रग्रह, धूमकेतु और उल्का प्रभाव सिम्युलेटर"
+        },
+        tagline: {
+          en: "Explore the Asteroid Belt, watch comet tails, and simulate planetary impacts!",
+          te: "గ్రహశకల వలయం, తోకచుక్క తోక మరియు ఉల్కాపాత శక్తిని 3D లో చూడండి!",
+          hi: "क्षुद्रग्रह बेल्ट, धूमकेतु की पूंछ देखें और ग्रह पर उल्का प्रभाव का परीक्षण करें!"
+        },
+        description: {
+          en: "Tour the rocky Asteroid Belt between Mars and Jupiter, watch a comet's glowing ion tail point away from the Sun, and launch asteroids of varying size, composition, and speed to calculate kinetic energy and crater size!",
+          te: "అంగారకుడు మరియు బృహస్పతి మధ్య గ్రహశకలాలను, తోకచుక్కను మరియు ఉల్కాపాత గతిశక్తిని 3D లో పరిశీలించండి.",
+          hi: "मंगल और बृहस्पति के बीच क्षुद्रग्रह बेल्ट देखें और विभिन्न आकार व गति के उल्कापिंडों की गतिज ऊर्जा और क्रेटर का विश्लेषण करें।"
+        },
+        minAgeLevel: "level3",
+        difficulty: "advanced",
+        estimatedMinutes: 9,
+        badgeId: "badge-asteroid-master",
+        learningObjective: {
+          en: "Understand asteroids, comets, solar-wind comet tails, and how mass and velocity determine kinetic impact energy (E = ½mv²).",
+          te: "గ్రహశకలాలు, తోకచుక్కలు మరియు ఉల్కాపాత గతిశక్తి (E = ½mv²) గురించి తెలుసుకోండి.",
+          hi: "क्षुद्रग्रहों, धूमकेतु की पूंछ और गतिज ऊर्जा (E = ½mv²) के प्रभाव को समझें।"
+        },
+        scientificExplanation: {
+          en: "Comet tails always point away from the Sun due to solar wind and radiation pressure. In planetary impacts, kinetic energy E = ½mv² grows with the square of velocity—making fast asteroids extraordinarily energetic!",
+          te: "సౌర గాలుల వల్ల తోకచుక్క తోక ఎల్లప్పుడూ సూర్యునికి వ్యతిరేక దిశలో ఉంటుంది. గతిశక్తి E = ½mv² వేగం పెరిగేకొద్దీ భారీగా పెరుగుతుంది!",
+          hi: "सौर पवन के कारण धूमकेतु की पूंछ हमेशा सूर्य से दूर की ओर रहती है, और गतिज ऊर्जा E = ½mv² वेग के वर्ग के साथ बढ़ती है!"
+        },
+        realWorldApplication: {
+          en: "NASA's DART mission and planetary defense observatories track near-Earth asteroids to protect our planet!",
+          te: "NASA యొక్క DART మిషన్ భూమికి దగ్గరగా వచ్చే గ్రహశకలాలను పర్యవేక్షిస్తుంది.",
+          hi: "NASA का DART मिशन पृथ्वी के करीब आने वाले क्षुद्रग्रहों से ग्रह की सुरक्षा का अध्ययन करता है!"
+        },
+        equipment: [
+          { id: "impact-lab", name: { en: "Kinetic Impact Simulator", te: "గతిశక్తి ఇంపాక్ట్ సిమ్యులేటర్", hi: "गतिज प्रभाव सिम्युलेटर" }, icon: "Flame", color: "#f97316", description: { en: "E = ½mv² crater lab", te: "క్రేటర్ ల్యాబ్", hi: "क्रेटर सिम्युलेटर" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Tour Asteroid Belt & Comet", te: "గ్రహశకల వలయాన్ని చూడండి", hi: "क्षुद्रग्रह बेल्ट और धूमकेतु देखें" }, instruction: { en: "Watch the rocky belt orbit between Mars & Jupiter and notice the comet tail pointing away from the Sun.", te: "సూర్యునికి వ్యతిరేక దిశలో ఉండే తోకచుక్క తోకను గమనించండి.", hi: "देखें कि धूमकेतु की पूंछ हमेशा सूर्य से दूर क्यों रहती है।" } },
+          { stepNumber: 2, title: { en: "Set Asteroid Size & Speed", te: "పరిమాణం & వేగాన్ని ఎంచుకోండి", hi: "आकार और वेग चुनें" }, instruction: { en: "Choose Rocky, Iron, or Icy composition and adjust diameter & velocity.", te: "రాయి, ఇనుము లేదా మంచు గ్రహశకలాన్ని ఎంచుకుని వేగాన్ని మార్చండి.", hi: "चट्टानी, लोहा या बर्फीला प्रकार चुनें और व्यास व वेग सेट करें।" } },
+          { stepNumber: 3, title: { en: "Launch Planetary Impact", te: "ఉల్కాపాతాన్ని ప్రయోగించండి", hi: "प्रभाव परीक्षण करें" }, instruction: { en: "Launch the asteroid and compare kinetic energy (MT TNT) and crater diameter!", te: "ఉల్కాపాతాన్ని ప్రయోగించి గతిశక్తి మరియు క్రేటర్ పరిమాణాన్ని పరిశీలించండి!", hi: "उल्कापिंड लॉन्च करें और गतिज ऊर्जा व क्रेटर का आकार देखें!" } }
+        ],
+        quiz: [
+          {
+            id: "q-ast-1",
+            question: { en: "Which direction does a comet's glowing ion tail always point?", te: "తోకచుక్క తోక ఎల్లప్పుడూ ఏ దిశలో ఉంటుంది?", hi: "धूमकेतु की चमकती पूंछ हमेशा किस दिशा में होती है?" },
+            options: [
+              { en: "Away from the Sun (pushed by solar wind)", te: "సూర్యునికి వ్యతిరేక దిశలో (సౌర గాలుల వల్ల)", hi: "सूर्य से दूर की ओर (सौर पवन के कारण)" },
+              { en: "Directly toward the Sun", te: "సూర్యుని వైపు", hi: "सीधे सूर्य की ओर" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "Solar wind and radiation pressure push ionized gas directly away from the Sun regardless of the comet's travel direction!", te: "సౌర గాలులు తోకచుక్క వాయువులను ఎల్లప్పుడూ సూర్యునికి వ్యతిరేక దిశలో నెడతాయి!", hi: "सौर पवन हमेशा आयनित गैस को सूर्य से दूर धकेलती है!" }
+          }
+        ],
+        xpReward: 210,
+        starsReward: 4
       }
     ]
   },
@@ -1284,96 +1376,6 @@ export const LABORATORIES: LaboratoryInfo[] = [
         starsReward: 3
       },
       {
-        id: "chem-mixtures",
-        labCategory: "chemistry",
-        title: { en: "The Mystery of Mixtures", te: "మిశ్రమాల రహస్యం", hi: "मिश्रण का रहस्य" },
-        tagline: { en: "Discover how scientists separate different materials!", te: "శాస్త్రవేత్తలు పదార్థాలను ఎలా వేరు చేస్తారో కనుగొనండి!", hi: "वैज्ञानिक पदार्थों को कैसे अलग करते हैं, यह जानें!" },
-        description: {
-          en: "Explore physical mixtures and master separation techniques! Sift stones with a mesh sieve, filter insoluble sand using laboratory filter paper, and recover dissolved salt crystals through evaporation.",
-          te: "భౌతిక మిశ్రమాలను పరిశీలించండి మరియు విభజన పద్ధతులను నేర్చుకోండి! జల్లెడతో రాళ్లను, ఫిల్టర్ పేపర్‌తో ఇసుకను మరియు బాష్పీభవనం ద్వారా ఉప్పును వేరు చేయండి.",
-          hi: "मिश्रणों का अन्वेषण करें और पृथक्करण तकनीकें सीखें! छलनी से पत्थरों को, फिल्टर पेपर से रेत को और वाष्पीकरण से नमक को अलग करें।"
-        },
-        minAgeLevel: "level1",
-        difficulty: "beginner",
-        estimatedMinutes: 12,
-        badgeId: "badge-mixtures-master",
-        learningObjective: { en: "Understand mixtures, soluble vs. insoluble materials, sieving, filtration, and evaporative recovery.", te: "మిశ్రమాలు, ద్రావణీయత, జల్లెడ, వడపోత మరియు బాష్పీభవనాన్ని అర్థం చేసుకోండి.", hi: "मिश्रण, घुलनशीलता, छानना और वाष्पीकरण को समझें।" },
-        scientificExplanation: { en: "Mixtures combine substances physically without chemical bonds. Separation exploits differences in physical properties: particle size, solubility, and boiling point.", te: "మిశ్రమాలు భౌతికంగా మాత్రమే కలుస్తాయి. పరిమాణం, కరిగే గుణం, మరిగే స్థానాల ఆధారంగా వాటిని వేరు చేయవచ్చు.", hi: "मिश्रण में पदार्थ भौतिक रूप से मिलते हैं और उनके गुणों के आधार पर उन्हें अलग किया जा सकता है।" },
-        realWorldApplication: { en: "Water treatment plants use filtration to clean river water, gold prospectors sieve gravel, and sea salt is harvested using evaporation ponds!", te: "నీటి శుద్ధి కేంద్రాలు వడపోతను, సముద్రపు ఉప్పు తయారీకి బాష్పీభవనాన్ని ఉపయోగిస్తారు!", hi: "जल शोधन में फिल्ट्रेशन और समुद्र से नमक बनाने में वाष्पीकरण का उपयोग होता है!" },
-        equipment: [
-          { id: "funnel-stand", name: { en: "Laboratory Funnel & Ring Stand", te: "గరాటు & స్టాండ్", hi: "फनल और रिंग स्टैंड" }, icon: "Filter", color: "#2563eb", description: { en: "Apparatus for filtration", te: "వడపోత పరికరం", hi: "छानने का उपकरण" } },
-          { id: "sieve", name: { en: "Wire Mesh Sieve", te: "తీగ జల్లెడ", hi: "तार की छलनी" }, icon: "Grid", color: "#d97706", description: { en: "Sifts by particle size", te: "పరిమాణం ఆధారంగా వేరు చేస్తుంది", hi: "कणों के आकार से अलग करता है" } },
-          { id: "evaporating-dish", name: { en: "Porcelain Evaporating Dish", te: "ఎవాపరేటింగ్ డిష్", hi: "वाष्पीकरण डिश" }, icon: "Flame", color: "#ea580c", description: { en: "Heated crucible bowl", te: "వేడి చేసే పింగాణీ గిన్నె", hi: "गर्म करने का पात्र" } },
-          { id: "beaker", name: { en: "Borosilicate Beaker", te: "గాజు బీకర్", hi: "कांच का बीकर" }, icon: "FlaskConical", color: "#38bdf8", description: { en: "Glass mixing vessel", te: "గాజు పాత్ర", hi: "कांच का पात्र" } }
-        ],
-        steps: [
-          { stepNumber: 1, title: { en: "The Mystery Mixture", te: "రహస్య మిశ్రమం", hi: "रहस्यमयी मिश्रण" }, instruction: { en: "Mix water, sand, and stones to observe an insoluble physical mixture.", te: "నీరు, ఇసుక మరియు రాళ్లను కలిపి మిశ్రమాన్ని గమనించండి.", hi: "पानी, रेत और पत्थर मिलाकर अघुलनशील मिश्रण देखें।" } },
-          { stepNumber: 2, title: { en: "The Filtration Challenge", te: "వడపోత సవాలు", hi: "फिल्ट्रेशन की चुनौती" }, instruction: { en: "Use filter paper in a funnel to separate sand from water.", te: "ఫిల్టర్ పేపర్‌తో ఇసుకను నీటి నుండి వేరు చేయండి.", hi: "फिल्टर पेपर से रेत को पानी से अलग करें।" } },
-          { stepNumber: 3, title: { en: "The Sieving Station", te: "జల్లెడ స్టేషన్", hi: "छलनी स्टेशन" }, instruction: { en: "Shake the wire mesh sieve to separate large stones from fine sand.", te: "జల్లెడను ఊపి రాళ్లను ఇసుక నుండి వేరు చేయండి.", hi: "छलनी को हिलाकर पत्थरों को रेत से अलग करें।" } },
-          { stepNumber: 4, title: { en: "Recover Hidden Salt", te: "ఉప్పును వెలికితీయండి", hi: "छिपा हुआ नमक निकालें" }, instruction: { en: "Evaporate salt water to recover sparkling dry salt crystals.", te: "ఉప్పు నీటిని ఆవిరి చేసి ఉప్పు స్ఫటికాలను పొందండి.", hi: "नमक के पानी को उबालकर नमक के क्रिस्टल प्राप्त करें।" } },
-          { stepNumber: 5, title: { en: "Scientist's Challenge", te: "శాస్త్రవేత్త సవాలు", hi: "वैज्ञानिक की अंतिम चुनौती" }, instruction: { en: "Choose and execute the correct separation technique for each challenge.", te: "ప్రతి సవాలుకు సరైన విభజన పద్ధతిని ఎంచుకోండి.", hi: "प्रत्येक चुनौती के लिए सही विधि का चयन करें।" } }
-        ],
-        quiz: [
-          {
-            id: "q-mix-1",
-            question: { en: "What is a mixture in science?", te: "శాస్త్రంలో మిశ్రమం అంటే ఏమిటి?", hi: "विज्ञान में मिश्रण क्या है?" },
-            options: [
-              { en: "Two or more substances combined physically without forming a new chemical", te: "రసాయన చర్య లేకుండా భౌతికంగా కలిసిన పదార్థాలు", hi: "दो या अधिक पदार्थ जो भौतिक रूप से मिले हों" },
-              { en: "A single pure substance that cannot be broken down", te: "విడదీయలేని ఒకే స్వచ్ఛమైన పదార్థం", hi: "एक अकेला शुद्ध पदार्थ" },
-              { en: "A material that is always hot and boiling", te: "ఎల్లప్పుడూ మరిగే పదార్థం", hi: "हमेशा उबलने वाला पदार्थ" }
-            ],
-            correctIndex: 0,
-            explanation: { en: "A mixture consists of substances physically combined without chemical bonding.", te: "మిశ్రమంలో పదార్థాలు భౌతికంగా మాత్రమే కలుస్తాయి.", hi: "मिश्रण में पदार्थ भौतिक रूप से मिलते हैं और रासायनिक रूप से नहीं बंधते।" }
-          },
-          {
-            id: "q-mix-2",
-            question: { en: "Which method is best for separating insoluble sand from water?", te: "నీటి నుండి ఇసుకను వేరు చేయడానికి ఏ పద్ధతి ఉత్తమమైనది?", hi: "पानी से रेत को अलग करने के लिए कौन सी विधि सर्वोत्तम है?" },
-            options: [
-              { en: "Freezing it into ice", te: "మంచుగా గడ్డకట్టించడం", hi: "उसे जमाकर बर्फ बनाना" },
-              { en: "Filtration using a funnel and filter paper", te: "గరాటు మరియు ఫిల్టర్ పేపర్‌తో వడపోత", hi: "फनल और फिल्टर पेपर से छानना" },
-              { en: "Coloring it with dye", te: "రంగు వేయడం", hi: "रंग मिलाना" }
-            ],
-            correctIndex: 1,
-            explanation: { en: "Filtration traps insoluble sand on the paper while letting clear water pass through.", te: "వడపోత ద్వారా ఇసుక కాగితంపై ఆగిపోతుంది, నీరు కిందకు వెళుతుంది.", hi: "फिल्ट्रेशन में रेत फिल्टर पेपर पर रुक जाती है और पानी छन जाता है।" }
-          },
-          {
-            id: "q-mix-3",
-            question: { en: "Which method easily separates large river stones from fine sand?", te: "సన్నని ఇసుక నుండి పెద్ద రాళ్లను వేరు చేయడానికి ఏ పద్ధతి పనిచేస్తుంది?", hi: "बारीक रेत से बड़े पत्थरों को अलग करने के लिए क्या काम आता है?" },
-            options: [
-              { en: "Sieving with a mesh grid", te: "జల్లెడ పట్టడం (Sieving)", hi: "जालीदार छलनी से छानना" },
-              { en: "Evaporation using heat", te: "వేడి చేసి ఆవిరి చేయడం", hi: "वाष्पीकरण" },
-              { en: "Stirring with a wooden spoon", te: "గరిటెతో కలపడం", hi: "चम्मच से हिलाना" }
-            ],
-            correctIndex: 0,
-            explanation: { en: "Sieving separates solid particles based on size differences.", te: "జల్లెడ పరిమాణాల ఆధారంగా వేరు చేస్తుంది.", hi: "छलनी कणों के आकार के आधार पर उन्हें अलग करती है।" }
-          },
-          {
-            id: "q-mix-4",
-            question: { en: "How can you recover solid salt from a clear salt-water solution?", te: "ఉప్పు నీటి ద్రావణం నుండి ఉప్పును ఎలా పొందవచ్చు?", hi: "नमक के पानी के घोल से ठोस नमक कैसे प्राप्त किया जाता है?" },
-            options: [
-              { en: "Sieving it through a wire mesh", te: "తీగ జల్లెడతో జల్లించడం", hi: "तार की छलनी से" },
-              { en: "Evaporation: heating the water until it turns into vapor", te: "బాష్పీభవనం: నీరు ఆవిరయ్యే వరకు వేడి చేయడం", hi: "वाष्पीकरण: पानी को भाप बनने तक गर्म करके" },
-              { en: "Shaking the container very quickly", te: "పాత్రను వేగంగా ఊపడం", hi: "बर्तन को बहुत जोर से हिलाकर" }
-            ],
-            correctIndex: 1,
-            explanation: { en: "Evaporation vaporizes water into gas, leaving solid salt crystals behind.", te: "బాష్పీభవనంలో నీరు ఆవిరైపోతుంది, ఉప్పు స్ఫటికాలు మిగిలిపోతాయి.", hi: "वाष्पीकरण में पानी उड़ जाता है और नमक के क्रिस्टल बच जाते हैं।" }
-          },
-          {
-            id: "q-mix-5",
-            question: { en: "Does ordinary filtration remove dissolved salt or microscopic bacteria from water?", te: "సాధారణ వడపోత నీటిలో కరిగిన ఉప్పును లేదా సూక్ష్మక్రిములను తొలగిస్తుందా?", hi: "क्या साधारण फिल्टर से छानने पर घुला नमक या कीटाणु निकल जाते हैं?" },
-            options: [
-              { en: "No, dissolved particles and germs pass right through the filter pores", te: "లేదు, కరిగిన పదార్థాలు మరియు క్రిములు రంధ్రాల గుండా వెళ్లిపోతాయి", hi: "नहीं, घुले कण और जीवाणु छिद्रों से निकल जाते हैं" },
-              { en: "Yes, filter paper turns any dirty liquid into safe drinking water", te: "అవును, ఫిల్టర్ పేపర్ ఏ నీటినైనా తాగునీరుగా మారుస్తుంది", hi: "हाँ, फिल्टर पेपर किसी भी पानी को पीने लायक बना देता है" },
-              { en: "It turns the water into gasoline", te: "ఇది పెట్రోల్‌గా మారుస్తుంది", hi: "यह पेट्रोल बना देता है" }
-            ],
-            correctIndex: 0,
-            explanation: { en: "Filtration only removes insoluble particles; dissolved molecules and microbes pass through.", te: "వడపోత కరగని పదార్థాలను మాత్రమే తొలగిస్తుంది.", hi: "फिल्ट्रेशन केवल अघुलनशील कणों को हटाता है।" }
-          }
-        ],
-        xpReward: 180,
-        starsReward: 3
-      },
-      {
         id: "env-renewable-energy",
         labCategory: "environment",
         title: { en: "Clean Energy: Solar & Wind Turbine Grid", te: "స్వచ్ఛమైన ఇంధనం: సౌర & పవన విద్యుత్", hi: "स्वच्छ ऊर्जा: सौर और पवन चक्की ग्रिड" },
@@ -1426,6 +1428,187 @@ export const LABORATORIES: LaboratoryInfo[] = [
         ],
         xpReward: 180,
         starsReward: 3
+      },
+      {
+        id: "env-soil-erosion",
+        labCategory: "environment",
+        title: {
+          en: "Soil Erosion & Land Conservation",
+          te: "నేల కోత & భూ సంరక్షణ",
+          hi: "मृदा अपरदन और भूमि संरक्षण"
+        },
+        tagline: {
+          en: "Compare forested vs. bare hillsides under rain and protect topsoil!",
+          te: "అడవులు మరియు బంజరు కొండలపై వర్షం ప్రభావాన్ని పోల్చి నేలను రక్షించండి!",
+          hi: "बारिश में वन और नंगी पहाड़ियों की तुलना करें और मिट्टी को बचाएं!"
+        },
+        description: {
+          en: "Simulate rainfall and wind across two adjacent hillsides—one forested and one exposed. Measure soil runoff and apply tree planting, contour terraces, and ground vegetation to stop erosion!",
+          te: "రెండు కొండలపై వర్షం మరియు గాలి ప్రభావాన్ని పరిశీలించి చెట్లు నాటడం, టెర్రస్ వ్యవసాయం ద్వారా నేల కోతను అరికట్టండి.",
+          hi: "दो पहाड़ियों पर बारिश और हवा के प्रभाव की तुलना करें और वृक्षारोपण व सीढ़ीदार खेती से मृदा अपरदन रोकें।"
+        },
+        minAgeLevel: "level2",
+        difficulty: "intermediate",
+        estimatedMinutes: 9,
+        badgeId: "badge-soil-master",
+        learningObjective: {
+          en: "Understand how rainfall and wind erode topsoil and how tree roots and contour terraces protect land.",
+          te: "వర్షం మరియు గాలి వల్ల నేల కోత ఎలా జరుగుతుందో మరియు చెట్ల వేర్లు నేలను ఎలా కాపాడుతాయో తెలుసుకోండి.",
+          hi: "समझें कि वर्षा और हवा मिट्टी को कैसे बहाती है और पेड़ों की जड़ें इसे कैसे रोकती हैं।"
+        },
+        scientificExplanation: {
+          en: "Plant roots bind soil particles together while foliage cushions raindrops. Without vegetation, heavy rain dislodges topsoil and washes muddy sediment into rivers.",
+          te: "మొక్కల వేర్లు మట్టిని గట్టిగా పట్టి ఉంచుతాయి. చెట్లు లేకపోతే వర్షపు నీరు సారవంతమైన మట్టిని కొట్టుకుపోతుంది.",
+          hi: "पेड़ों की जड़ें मिट्टी के कणों को बांधकर रखती हैं और पत्तियां बारिश की बूंदों के वेग को कम करती हैं।"
+        },
+        realWorldApplication: {
+          en: "Farmers use contour terracing, cover crops, and reforestation worldwide to prevent landslides and protect fertile farmland.",
+          te: "రైతులు కొండ ప్రాంతాల్లో టెర్రస్ వ్యవసాయం మరియు అడవుల పెంపకం ద్వారా నేలను కాపాడుతారు.",
+          hi: "किसान पहाड़ी क्षेत्रों में सीढ़ीदार खेती और वृक्षारोपण से उपजाऊ मिट्टी बचाते हैं!"
+        },
+        equipment: [
+          { id: "rain-sim", name: { en: "Rainfall & Wind Simulator", te: "వర్షం & గాలి సిమ్యులేటర్", hi: "वर्षा और पवन सिम्युलेटर" }, icon: "CloudRain", color: "#3b82f6", description: { en: "Adjustable storm simulator", te: "వర్షపు తీవ్రత నియంత్రణ", hi: "वर्षा तीव्रता नियंत्रण" } },
+          { id: "conservation-kit", name: { en: "Conservation Toolkit", te: "భూ సంరక్షణ కిట్", hi: "संरक्षण किट" }, icon: "Trees", color: "#16a34a", description: { en: "Trees, terraces & grass", te: "చెట్లు & టెర్రస్‌లు", hi: "पेड़ और सीढ़ीदार खेत" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Compare Both Hillsides", te: "రెండు కొండలను పోల్చండి", hi: "दोनों पहाड़ियों की तुलना करें" }, instruction: { en: "Observe clear runoff from the forested left hill vs. muddy sediment from the bare right hill.", te: "ఎడమ కొండ నుండి స్వచ్ఛమైన నీరు, కుడి కొండ నుండి బురద నీరు రావడాన్ని గమనించండి.", hi: "बाईं हरी पहाड़ी से साफ पानी और दाईं पहाड़ी से मिट्टी के बहाव को देखें।" } },
+          { stepNumber: 2, title: { en: "Adjust Storm Intensity", te: "వర్షం & గాలిని మార్చండి", hi: "वर्षा और हवा बदलें" }, instruction: { en: "Increase rainfall and wind speed to see how erosion accelerates on exposed soil.", te: "వర్షం మరియు గాలిని పెంచి నేల కోత ఎలా పెరుగుతుందో చూడండి.", hi: "वर्षा और हवा बढ़ाकर देखें कि नंगी मिट्टी पर अपरदन कैसे बढ़ता है।" } },
+          { stepNumber: 3, title: { en: "Conserve the Hillside", te: "భూ సంరక్షణ చర్యలు చేపట్టండి", hi: "भूमि संरक्षण लागू करें" }, instruction: { en: "Choose contour terraces or plant deep-rooted trees to reduce soil loss!", te: "నేల కోతను తగ్గించడానికి టెర్రస్‌లు లేదా చెట్లను నాటండి!", hi: "मृदा अपरदन रोकने के लिए सीढ़ीदार खेत बनाएं या पेड़ लगाएं!" } }
+        ],
+        quiz: [
+          {
+            id: "q-soil-1",
+            question: { en: "How do trees and vegetation help prevent soil erosion?", te: "చెట్లు మరియు మొక్కలు నేల కోతను ఎలా నివారిస్తాయి?", hi: "पेड़ और वनस्पति मृदा अपरदन को कैसे रोकते हैं?" },
+            options: [
+              { en: "Their roots bind soil together and leaves slow down raindrop impact", te: "వేర్లు మట్టిని పట్టి ఉంచుతాయి మరియు ఆకులు వర్షపు వేగాన్ని తగ్గిస్తాయి", hi: "उनकी जड़ें मिट्टी को बांधती हैं और पत्तियां बारिश की गति कम करती हैं" },
+              { en: "They stop rain from ever falling", te: "అవి వర్షం పడకుండా ఆపుతాయి", hi: "वे बारिश को रोक देते हैं" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "Roots anchor topsoil in place while canopies absorb raindrop energy!", te: "వేర్లు మట్టిని గట్టిగా పట్టి ఉంచి కోతను నివారిస్తాయి!", hi: "जड़ें मिट्टी को जकड़े रखती हैं और पानी के बहाव को धीमा करती हैं!" }
+          }
+        ],
+        xpReward: 180,
+        starsReward: 3
+      },
+      {
+        id: "env-ecosystem-biodiversity",
+        labCategory: "environment",
+        title: {
+          en: "Ecosystem & Biodiversity Explorer",
+          te: "పర్యావరణ వ్యవస్థ & జీవవైవిధ్యం",
+          hi: "पारिस्थितिकी तंत्र और जैव विविधता"
+        },
+        tagline: {
+          en: "Build food chains and test how species & water quality balance nature!",
+          te: "ఆహార గొలుసులను నిర్మించి ప్రకృతి సమతుల్యతను పరిశీలించండి!",
+          hi: "खाद्य श्रृंखला बनाएं और प्रकृति के संतुलन का अन्वेषण करें!"
+        },
+        description: {
+          en: "Explore a 3D forest and pond ecosystem with producers, consumers, apex predators, and decomposers. Build the Grass → Grasshopper → Frog → Snake → Eagle food chain and test ecological disruptions!",
+          te: "అడవి మరియు చెరువు పర్యావరణ వ్యవస్థలో ఆహార గొలుసును నిర్మించి జీవుల మధ్య సంబంధాలను తెలుసుకోండి.",
+          hi: "3D वन और तालाब पारिस्थितिकी तंत्र में खाद्य श्रृंखला बनाएं और पर्यावरणीय परिवर्तनों का प्रभाव देखें।"
+        },
+        minAgeLevel: "level2",
+        difficulty: "intermediate",
+        estimatedMinutes: 9,
+        badgeId: "badge-ecosystem-master",
+        learningObjective: {
+          en: "Classify producers, consumers, and decomposers, build food chains, and observe predator-prey balance.",
+          te: "ఉత్పత్తిదారులు, వినియోగదారులు, విచ్ఛిన్నకారులను గుర్తించి ఆహార గొలుసులను అర్థం చేసుకోండి.",
+          hi: "उत्पादक, उपभोक्ता और अपघटक को पहचानें तथा खाद्य श्रृंखला का संतुलन समझें।"
+        },
+        scientificExplanation: {
+          en: "Energy flows from the Sun to producers (plants), then to herbivores, carnivores, and apex predators, while decomposers recycle nutrients back to the soil.",
+          te: "శక్తి సూర్యుని నుండి మొక్కలకు, అక్కడి నుండి శాకాహారులు, మాంసాహారులకు ప్రవహిస్తుంది.",
+          hi: "ऊर्जा सूर्य से पौधों (उत्पादक) और फिर उपभोक्ताओं तक पहुंचती है, जबकि अपघटक पोषक तत्व मिट्टी में लौटाते हैं।"
+        },
+        realWorldApplication: {
+          en: "Conservation biologists protect keystone predators and wetlands to keep entire ecosystems healthy and resilient.",
+          te: "పర్యావరణ శాస్త్రవేత్తలు అడవులు మరియు నీటి వనరులను రక్షించి జీవవైవిధ్యాన్ని కాపాడుతారు.",
+          hi: "संरक्षण वैज्ञानिक जैव विविधता और खाद्य जाल को संतुलित रखने के लिए वनों और जल स्रोतों की रक्षा करते हैं।"
+        },
+        equipment: [
+          { id: "food-chain-builder", name: { en: "Food Chain Builder", te: "ఆహార గొలుసు నిర్మాణం", hi: "खाद्य श्रृंखला निर्माता" }, icon: "Leaf", color: "#16a34a", description: { en: "Connect trophic levels", te: "పోషక స్థాయిలను కలపండి", hi: "पोषी स्तरों को जोड़ें" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Build the Food Chain", te: "ఆహార గొలుసు నిర్మించండి", hi: "खाद्य श्रृंखला बनाएं" }, instruction: { en: "Connect Grass → Grasshopper → Frog → Snake → Eagle in order.", te: "గడ్డి → మిడత → కప్ప → పాము → గద్ద క్రమంలో కలపండి.", hi: "घास → टिड्डा → मेंढक → सांप → बाज को क्रम से जोड़ें।" } },
+          { stepNumber: 2, title: { en: "Test Predator Removal", te: "వేటగాడిని తొలగించి చూడండి", hi: "शीर्ष शिकारी हटाकर देखें" }, instruction: { en: "Remove the Eagle and observe how connected populations shift.", te: "గద్దను తొలగించినప్పుడు ఇతర జీవుల సంఖ్య ఎలా మారుతుందో చూడండి.", hi: "बाज को हटाकर देखें कि अन्य जीवों की संख्या कैसे बदलती है।" } },
+          { stepNumber: 3, title: { en: "Test Water Pollution", te: "నీటి కాలుష్యాన్ని పరీక్షించండి", hi: "जल प्रदूषण का प्रभाव देखें" }, instruction: { en: "Pollute the pond and see how amphibians and predators are affected.", te: "చెరువు కలుషితమైతే కప్పలు మరియు పర్యావరణ ఆరోగ్యంపై ప్రభావాన్ని చూడండి.", hi: "तालाब प्रदूषित होने पर मेंढकों और पारिस्थितिकी पर प्रभाव देखें।" } }
+        ],
+        quiz: [
+          {
+            id: "q-eco-1",
+            question: { en: "In a forest food chain, what role do green plants and grass play?", te: "ఆహార గొలుసులో ఆకుపచ్చ మొక్కలు ఏ పాత్ర పోషిస్తాయి?", hi: "वन खाद्य श्रृंखला में हरे पौधे और घास की क्या भूमिका है?" },
+            options: [
+              { en: "Producers (they make food using sunlight)", te: "ఉత్పత్తిదారులు (సూర్యరశ్మితో ఆహారం తయారు చేస్తాయి)", hi: "उत्पादक (वे धूप से भोजन बनाते हैं)" },
+              { en: "Apex Predators", te: "అగ్ర వేటగాళ్లు", hi: "शीर्ष शिकारी" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "Plants are producers—they capture solar energy via photosynthesis to fuel the entire food web!", te: "మొక్కలు ఉత్పత్తిదారులు—అవి కిరణజన్య సంయోగక్రియ ద్వారా ఆహారాన్ని ఉత్పత్తి చేస్తాయి!", hi: "पौधे उत्पादक हैं जो प्रकाश संश्लेषण से पूरे खाद्य जाल को ऊर्जा देते हैं!" }
+          }
+        ],
+        xpReward: 180,
+        starsReward: 3
+      },
+      {
+        id: "env-air-pollution",
+        labCategory: "environment",
+        title: {
+          en: "Air Pollution & Air Quality Monitoring",
+          te: "వాయు కాలుష్యం & గాలి నాణ్యత పర్యవేక్షణ",
+          hi: "वायु प्रदूषण और वायु गुणवत्ता निगरानी"
+        },
+        tagline: {
+          en: "Monitor PM2.5, PM10, CO, NO₂ & AQI and clean up a 3D city!",
+          te: "PM2.5, AQI లను పర్యవేక్షించి నగర గాలిని శుభ్రపరచండి!",
+          hi: "PM2.5, PM10, CO, NO₂ और AQI मापें और शहर की हवा साफ करें!"
+        },
+        description: {
+          en: "Control vehicle traffic, industrial factory emissions, and urban green cover in a 3D city. Watch simulated AQI and pollutant levels respond in real time and apply clean-air solutions!",
+          te: "నగరంలో వాహనాల రద్దీ, పరిశ్రమల పొగ మరియు చెట్ల సంఖ్యను మార్చి గాలి నాణ్యత (AQI) ఎలా మారుతుందో పరిశీలించండి.",
+          hi: "3D शहर में यातायात, कारखानों के धुएं और हरियाली को नियंत्रित कर AQI को 50 से नीचे लाएं।"
+        },
+        minAgeLevel: "level3",
+        difficulty: "advanced",
+        estimatedMinutes: 11,
+        badgeId: "badge-air-master",
+        learningObjective: {
+          en: "Identify major air pollutants (PM2.5, PM10, CO, NO₂), interpret AQI, and evaluate pollution reduction strategies.",
+          te: "ప్రధాన వాయు కాలుష్య కారకాలు (PM2.5, CO, NO₂) మరియు AQI గురించి తెలుసుకోండి.",
+          hi: "प्रमुख वायु प्रदूषकों (PM2.5, PM10, CO, NO₂) और AQI को समझें तथा स्वच्छ हवा के उपाय सीखें।"
+        },
+        scientificExplanation: {
+          en: "Burning fossil fuels in vehicles and factories releases fine particulate matter (PM2.5/PM10) and gases (CO, NO₂). Public transit, factory scrubbers, and urban trees drastically lower AQI.",
+          te: "వాహనాలు మరియు కర్మాగారాల నుండి వచ్చే పొగలో PM2.5, CO ఉంటాయి. చెట్లు మరియు ప్రజా రవాణా గాలిని శుభ్రపరుస్తాయి.",
+          hi: "वाहनों और कारखानों से PM2.5 और हानिकारक गैसें निकलती हैं; सार्वजनिक परिवहन, स्क्रबर और पेड़ हवा को शुद्ध करते हैं।"
+        },
+        realWorldApplication: {
+          en: "Cities worldwide deploy air quality monitoring stations to warn residents and guide clean-energy and public-transit policies.",
+          te: "ప్రపంచవ్యాప్తంగా నగరాలు గాలి నాణ్యత కేంద్రాల ద్వారా కాలుష్యాన్ని నియంత్రిస్తున్నాయి.",
+          hi: "दुनिया भर के शहर वायु गुणवत्ता निगरानी स्टेशनों से प्रदूषण कम करने की नीतियां बनाते हैं।"
+        },
+        equipment: [
+          { id: "aqi-station", name: { en: "AQI Monitoring Station", te: "AQI పర్యవేక్షణ కేంద్రం", hi: "AQI निगरानी स्टेशन" }, icon: "Activity", color: "#0284c7", description: { en: "Measures PM2.5, PM10, CO, NO₂", te: "గాలి నాణ్యత కొలత", hi: "प्रदूषण मापक" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Inspect City Emissions", te: "నగర కాలుష్యాన్ని పరిశీలించండి", hi: "शहर का प्रदूषण देखें" }, instruction: { en: "Observe how high traffic and factory smoke raise PM2.5 and AQI.", te: "ఎక్కువ వాహనాలు మరియు పొగ వల్ల AQI ఎలా పెరుగుతుందో చూడండి.", hi: "देखें कि अधिक यातायात और धुएं से PM2.5 और AQI कैसे बढ़ते हैं।" } },
+          { stepNumber: 2, title: { en: "Apply Clean-Air Actions", te: "శుభ్రమైన గాలి చర్యలు తీసుకోండి", hi: "स्वच्छ हवा के उपाय अपनाएं" }, instruction: { en: "Add public transit, install factory scrubbers, and plant urban trees.", te: "ప్రజా రవాణా, ఫ్యాక్టరీ స్క్రబ్బర్లు మరియు చెట్లను పెంచండి.", hi: "सार्वजनिक परिवहन, स्क्रबर और शहरी वन बढ़ाएं।" } },
+          { stepNumber: 3, title: { en: "Achieve Good Air (AQI ≤ 50)", te: "మంచి గాలి నాణ్యత సాధించండి", hi: "अच्छी हवा (AQI ≤ 50) प्राप्त करें" }, instruction: { en: "Bring the simulated AQI into the green Good zone (≤ 50)!", te: "AQI ను 50 కంటే తక్కువకు తీసుకురండి!", hi: "सिम्युलेटेड AQI को 50 या उससे कम (अच्छा) स्तर पर लाएं!" } }
+        ],
+        quiz: [
+          {
+            id: "q-air-1",
+            question: { en: "Which Air Quality Index (AQI) range is classified as 'Good' and healthy to breathe?", te: "ఏ AQI స్థాయిని 'మంచి' (Good) గాలి నాణ్యతగా పరిగణిస్తారు?", hi: "कौन सा AQI स्तर सांस लेने के लिए 'अच्छा' (Good) माना जाता है?" },
+            options: [
+              { en: "0 – 50 (Good)", te: "0 – 50 (మంచిది)", hi: "0 – 50 (अच्छा)" },
+              { en: "151 – 200 (Unhealthy)", te: "151 – 200 (అనారోగ్యకరం)", hi: "151 – 200 (अस्वस्थ)" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "An AQI of 0–50 indicates clean, healthy air with minimal pollution risk!", te: "0–50 AQI అంటే శుభ్రమైన మరియు ఆరోగ్యకరమైన గాలి!", hi: "0–50 का AQI स्वच्छ और सुरक्षित हवा को दर्शाता है!" }
+          }
+        ],
+        xpReward: 200,
+        starsReward: 4
       }
     ]
   },
@@ -1584,6 +1767,192 @@ export const LABORATORIES: LaboratoryInfo[] = [
         ],
         xpReward: 190,
         starsReward: 4
+      },
+      {
+        id: "math-coordinate-3d",
+        labCategory: "math",
+        title: {
+          en: "3D Coordinate Geometry & Graph Plotter",
+          te: "3D నిరూపక జ్యామితి & గ్రాఫ్ ప్లాటర్",
+          hi: "3D निर्देशांक ज्यामिति और ग्राफ प्लॉटर"
+        },
+        tagline: {
+          en: "Plot points on X, Y, and Z axes in 2D and 3D Cartesian space!",
+          te: "2D మరియు 3D కార్టీసియన్ అక్షాలపై బిందువులను గుర్తించండి!",
+          hi: "2D और 3D कार्तीय अक्षों (X, Y, Z) पर बिंदु प्लॉट करें!"
+        },
+        description: {
+          en: "Explore an interactive 3D Cartesian coordinate system with positive and negative X, Y, and Z axes. Plot points like (2,3), (-2,4), and (2,3,4), inspect quadrants and octants, and solve coordinate challenges!",
+          te: "ధన మరియు ఋణ X, Y, Z అక్షాలతో 3D కార్టీసియన్ వ్యవస్థను పరిశీలించండి. బిందువులను గుర్తించి క్వాడ్రంట్లను అర్థం చేసుకోండి.",
+          hi: "धनात्मक और ऋणात्मक X, Y और Z अक्षों वाले 3D कार्तीय तल में बिंदु प्लॉट करें, चतुर्थांश समझें और चुनौतियां हल करें।"
+        },
+        minAgeLevel: "level2",
+        difficulty: "intermediate",
+        estimatedMinutes: 7,
+        badgeId: "badge-coordinate-master",
+        learningObjective: {
+          en: "Understand how Cartesian coordinates (x, y) and (x, y, z) uniquely define any point's position relative to the origin (0,0,0).",
+          te: "మూలబిందువు (0,0,0) నుండి ఏ బిందువు స్థానాన్నైనా నిరూపకాల ద్వారా ఎలా గుర్తించాలో నేర్చుకోండి.",
+          hi: "समझें कि मूल बिंदु (0,0,0) के सापेक्ष निर्देशांक (x, y, z) किसी बिंदु की सटीक स्थिति कैसे तय करते हैं।"
+        },
+        scientificExplanation: {
+          en: "René Descartes invented the Cartesian coordinate system so algebraic numbers can represent geometric locations. Moving along X (left/right), Y (up/down), and Z (forward/back) pinpoints any point in 3D space.",
+          te: "రెనే డెకార్ట్ కనుగొన్న కార్టీసియన్ వ్యవస్థలో X, Y, Z అక్షాల ద్వారా 3D అంతరిక్షంలోని ఏ స్థానాన్నైనా ఖచ్చితంగా సూచించవచ్చు.",
+          hi: "कार्तीय निर्देशांक प्रणाली में X (क्षैतिज), Y (ऊर्ध्वाधर) और Z (गहराई) अक्ष मिलकर 3D अंतरिक्ष में हर बिंदु की स्थिति बताते हैं।"
+        },
+        realWorldApplication: {
+          en: "GPS navigation, 3D animation, robotics, flight control, and video game physics engines all use 3D Cartesian coordinates!",
+          te: "GPS నావిగేషన్, 3D యానిమేషన్, రోబోటిక్స్ మరియు వీడియో గేమ్‌లు 3D నిరూపకాలను ఉపయోగిస్తాయి.",
+          hi: "GPS नेविगेशन, 3D एनिमेशन, रोबोटिक्स और वीडियो गेम इंजन 3D निर्देशांक प्रणाली पर काम करते हैं!"
+        },
+        equipment: [
+          { id: "cartesian-grid", name: { en: "3D Cartesian Axes", te: "3D కార్టీసియన్ అక్షాలు", hi: "3D कार्तीय अक्ष" }, icon: "Compass", color: "#f59e0b", description: { en: "X, Y, and Z coordinate grid", te: "X, Y, Z నిరూపక గ్రిడ్", hi: "X, Y, Z निर्देशांक ग्रिड" } },
+          { id: "point-plotter", name: { en: "Point Plotter", te: "బిందు ప్లాటర్", hi: "बिंदु प्लॉटर" }, icon: "Target", color: "#3b82f6", description: { en: "Plot (x, y, z) markers", te: "(x, y, z) బిందువులను గుర్తించండి", hi: "(x, y, z) बिंदु चिह्नित करें" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Explore the Origin & Axes", te: "మూలబిందువు & అక్షాలను చూడండి", hi: "मूल बिंदु और अक्ष देखें" }, instruction: { en: "Locate the origin (0,0,0) where the red X, green Y, and blue Z axes intersect.", te: "ఎరుపు X, ఆకుపచ్చ Y, నీలం Z అక్షాలు కలిసే మూలబిందువు (0,0,0) ను గుర్తించండి.", hi: "लाल X, हरे Y और नीले Z अक्ष के मिलन बिंदु (0,0,0) को पहचानें।" } },
+          { stepNumber: 2, title: { en: "Plot 2D & 3D Points", te: "2D & 3D బిందువులను గుర్తించండి", hi: "2D और 3D बिंदु प्लॉट करें" }, instruction: { en: "Plot (2,3), (-2,4), and (2,3,4) and observe their quadrants and octants.", te: "(2,3), (-2,4) మరియు (2,3,4) బిందువులను ప్లాట్ చేసి వాటి స్థానాలను పరిశీలించండి.", hi: "(2,3), (-2,4) और (2,3,4) प्लॉट करें और उनके चतुर्थांश देखें।" } },
+          { stepNumber: 3, title: { en: "Solve Coordinate Challenge", te: "నిరూపక సవాలును పూర్తి చేయండి", hi: "निर्देशांक चुनौती हल करें" }, instruction: { en: "Adjust X, Y, and Z sliders to hit the target coordinate!", te: "లక్ష్య నిరూపకాన్ని చేరుకోవడానికి X, Y, Z స్లైడర్లను సర్దుబాటు చేయండి!", hi: "लक्ष्य निर्देशांक पर पहुंचने के लिए X, Y और Z स्लाइडर सेट करें!" } }
+        ],
+        quiz: [
+          {
+            id: "q-coord-1",
+            question: { en: "In which quadrant does the point (-2, 4) lie on the 2D XY plane?", te: "2D XY తలంలో (-2, 4) బిందువు ఏ క్వాడ్రంట్‌లో ఉంటుంది?", hi: "2D XY तल में बिंदु (-2, 4) किस चतुर्थांश (Quadrant) में स्थित है?" },
+            options: [
+              { en: "Quadrant II (-X, +Y)", te: "క్వాడ్రంట్ II (-X, +Y)", hi: "चतुर्थांश II (-X, +Y)" },
+              { en: "Quadrant I (+X, +Y)", te: "క్వాడ్రంట్ I (+X, +Y)", hi: "चतुर्थांश I (+X, +Y)" },
+              { en: "Quadrant IV (+X, -Y)", te: "క్వాడ్రంట్ IV (+X, -Y)", hi: "चतुर्थांश IV (+X, -Y)" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "Because X = -2 is negative and Y = 4 is positive, (-2, 4) lies in Quadrant II!", te: "X ఋణాత్మకం (-2) మరియు Y ధనాత్మకం (+4) కాబట్టి ఇది క్వాడ్రంట్ II లో ఉంటుంది!", hi: "क्योंकि X ऋणात्मक (-2) और Y धनात्मक (+4) है, यह चतुर्थांश II में है!" }
+          }
+        ],
+        xpReward: 185,
+        starsReward: 4
+      },
+      {
+        id: "math-angles-triangles",
+        labCategory: "math",
+        title: {
+          en: "Geometry Explorer – Angles & Triangles",
+          te: "జ్యామితి అన్వేషకుడు – కోణాలు & త్రిభుజాలు",
+          hi: "ज्यामिति एक्सप्लोरर – कोण और त्रिभुज"
+        },
+        tagline: {
+          en: "Measure 360° angles with a protractor and prove every triangle sums to 180°!",
+          te: "360° కోణమానినితో కోణాలను కొలిచి త్రిభుజ కోణాల మొత్తం 180° అని నిరూపించండి!",
+          hi: "360° चांदे से कोण मापें और सिद्ध करें कि हर त्रिभुज के कोणों का योग 180° होता है!"
+        },
+        description: {
+          en: "Spin an interactive 360-degree protractor to classify acute, right, obtuse, straight, and reflex angles. Then reshape equilateral, isosceles, and scalene triangles using side sliders to see their interior angles always total 180°!",
+          te: "అల్ప, లంబ, అధిక, సరళ మరియు పరావర్తన కోణాలను పరిశీలించండి. త్రిభుజ భుజాలను మార్చి అంతర కోణాల మొత్తం 180° అని చూడండి.",
+          hi: "न्यून, सम, अधिक, ऋजु और प्रतिवर्ती कोणों का अन्वेषण करें और समबाहु, समद्विबाहु व विषमबाहु त्रिभुजों के कोणों का योग 180° सत्यापित करें।"
+        },
+        minAgeLevel: "level1",
+        difficulty: "beginner",
+        estimatedMinutes: 6,
+        badgeId: "badge-angles-master",
+        learningObjective: {
+          en: "Classify all 5 angle types (acute, right, obtuse, straight, reflex) and 3 triangle types (equilateral, isosceles, scalene) while verifying the 180° triangle angle sum theorem.",
+          te: "5 రకాల కోణాలు మరియు 3 రకాల త్రిభుజాలను గుర్తించి త్రిభుజ అంతర కోణాల మొత్తం 180° సిద్ధాంతాన్ని నేర్చుకోండి.",
+          hi: "सभी 5 प्रकार के कोणों और 3 प्रकार के त्रिभुजों को पहचानें तथा त्रिभुज के 180° कोण योग प्रमेय को समझें।"
+        },
+        scientificExplanation: {
+          en: "A full circle measures 360°. A right angle is 90°, a straight angle is 180°, and by the Law of Cosines, the three interior angles of any flat triangle always add up to exactly 180°!",
+          te: "పూర్తి వృత్తం 360°. లంబ కోణం 90°, సరళ కోణం 180°, మరియు ఏ త్రిభుజం యొక్క మూడు అంతర కోణాల మొత్తం ఎల్లప్పుడూ 180° అవుతుంది!",
+          hi: "एक पूर्ण वृत्त 360° का होता है। समकोण 90° का होता है और किसी भी त्रिभुज के तीनों अंतःकोणों का योग हमेशा ठीक 180° होता है!"
+        },
+        realWorldApplication: {
+          en: "Bridge trusses, roof architecture, solar panel tilt angles, and sports trajectories rely on precise angle and triangle geometry!",
+          te: "వంతెనల నిర్మాణం, భవన పైకప్పులు మరియు సోలార్ ప్యానెల్ కోణాలలో త్రిభుజ జ్యామితి ఉపయోగిస్తారు.",
+          hi: "पुलों की संरचना, वास्तुकला और इंजीनियरिंग में कोणों और त्रिभुजों का व्यापक उपयोग होता है!"
+        },
+        equipment: [
+          { id: "protractor-360", name: { en: "360° Protractor", te: "360° కోణమానిని", hi: "360° चांदा" }, icon: "Compass", color: "#f97316", description: { en: "Interactive angle measurer", te: "కోణాల కొలత పరికరం", hi: "कोण मापक" } },
+          { id: "triangle-builder", name: { en: "Triangle Builder", te: "త్రిభుజ నిర్మాణం", hi: "त्रिभुज निर्माता" }, icon: "Shapes", color: "#f59e0b", description: { en: "Live side & angle analyzer", te: "భుజాలు & కోణాల విశ్లేషకం", hi: "भुजा और कोण विश्लेषक" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Explore 360° Angles", te: "360° కోణాలను పరిశీలించండి", hi: "360° कोणों का अन्वेषण करें" }, instruction: { en: "Slide the protractor through acute (<90°), right (90°), obtuse, straight (180°), and reflex (>180°) angles.", te: "అల్ప, లంబ, అధిక, సరళ మరియు పరావర్తన కోణాలను స్లైడర్ ద్వారా మార్చి చూడండి.", hi: "स्लाइडर से न्यून, सम, अधिक, ऋजु और प्रतिवर्ती कोण देखें।" } },
+          { stepNumber: 2, title: { en: "Classify Triangles", te: "త్రిభుజాలను వర్గీకరించండి", hi: "त्रिभुजों का वर्गीकरण करें" }, instruction: { en: "Adjust sides a, b, and c to build Equilateral, Isosceles, and Scalene triangles.", te: "a, b, c భుజాలను మార్చి సమబాహు, సమద్విబాహు మరియు విషమబాహు త్రిభుజాలను నిర్మించండి.", hi: "भुजाओं a, b, c को बदलकर समबाहु, समद्विबाहु और विषमबाहु त्रिभुज बनाएं।" } },
+          { stepNumber: 3, title: { en: "Verify 180° Sum", te: "180° మొత్తాన్ని నిరూపించండి", hi: "180° योग सत्यापित करें" }, instruction: { en: "Check that ∠A + ∠B + ∠C always equals 180° and complete a geometry challenge!", te: "∠A + ∠B + ∠C ఎల్లప్పుడూ 180° అని నిర్ధారించుకుని సవాలును పూర్తి చేయండి!", hi: "जांचें कि ∠A + ∠B + ∠C हमेशा 180° है और चुनौती हल करें!" } }
+        ],
+        quiz: [
+          {
+            id: "q-angle-1",
+            question: { en: "What is the sum of the three interior angles of ANY triangle?", te: "ఏదైనా త్రిభుజంలోని మూడు అంతర కోణాల మొత్తం ఎంత?", hi: "किसी भी त्रिभुज के तीनों अंतःकोणों का योग कितना होता है?" },
+            options: [
+              { en: "180°", te: "180°", hi: "180°" },
+              { en: "90°", te: "90°", hi: "90°" },
+              { en: "360°", te: "360°", hi: "360°" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "Whether equilateral, isosceles, or scalene, the interior angles of every triangle always add up to 180°!", te: "ఏ రకమైన త్రిభుజమైనా మూడు అంతర కోణాల మొత్తం ఎల్లప్పుడూ 180° ఉంటుంది!", hi: "चाहे त्रिभुज कैसा भी हो, उसके तीनों अंतःकोणों का योग हमेशा 180° होता है!" }
+          }
+        ],
+        xpReward: 175,
+        starsReward: 3
+      },
+      {
+        id: "math-probability-stats",
+        labCategory: "math",
+        title: {
+          en: "Probability & Statistics Simulator",
+          te: "సంభావ్యత & గణాంకాల సిమ్యులేటర్",
+          hi: "प्रायिकता और सांख्यिकी सिम्युलेटर"
+        },
+        tagline: {
+          en: "Toss coins, roll dice 100×, spin wheels, and compare theoretical vs. experimental probability!",
+          te: "నాణేలు, పాచికలు మరియు స్పిన్నర్‌తో ప్రయోగాలు చేసి సంభావ్యతను విశ్లేషించండి!",
+          hi: "सिक्के उछालें, 100 बार पासा फेंकें, स्पिनर घुमाएं और सैद्धांतिक बनाम प्रायोगिक प्रायिकता की तुलना करें!"
+        },
+        description: {
+          en: "Run interactive trials with a virtual coin, a 6-sided die, and a 4-color probability spinner. Perform 1, 10, or 100 trials at once and watch frequency tables and bar charts converge toward theoretical probability!",
+          te: "నాణెం, 6 ముఖాల పాచిక మరియు స్పిన్నర్‌తో 1, 10 లేదా 100 ప్రయోగాలు చేసి పౌనఃపున్య పట్టికలు మరియు బార్ చార్ట్‌లను పరిశీలించండి.",
+          hi: "वर्चुअल सिक्के, 6-फलक पासे और स्पिनर के साथ 1, 10 या 100 परीक्षण करें और बार चार्ट व आवृत्ति तालिका का विश्लेषण करें।"
+        },
+        minAgeLevel: "level3",
+        difficulty: "advanced",
+        estimatedMinutes: 8,
+        badgeId: "badge-probability-master",
+        learningObjective: {
+          en: "Distinguish theoretical probability from experimental probability and observe the Law of Large Numbers across repeated trials.",
+          te: "సైద్ధాంతిక సంభావ్యత మరియు ప్రయోగాత్మక సంభావ్యత మధ్య తేడాను మరియు పెద్ద సంఖ్యల నియమాన్ని అర్థం చేసుకోండి.",
+          hi: "सैद्धांतिक और प्रायोगिक प्रायिकता के बीच अंतर समझें और बड़ी संख्या के नियम (Law of Large Numbers) का अवलोकन करें।"
+        },
+        scientificExplanation: {
+          en: "Theoretical probability predicts what should happen (e.g., 50% for an even die roll: 2, 4, or 6 out of 6). Experimental probability is what actually happens in trials—and as you run 100+ trials, experimental results converge closer to theory!",
+          te: "సైద్ధాంతిక సంభావ్యత ఏమి జరగాలో అంచనా వేస్తుంది. ఎక్కువ ప్రయోగాలు (100+) చేసిన కొద్దీ ప్రయోగాత్మక ఫలితాలు సైద్ధాంతిక విలువకు దగ్గరగా వస్తాయి!",
+          hi: "सैद्धांतिक प्रायिकता अपेक्षित परिणाम बताती है, जबकि प्रायोगिक प्रायिकता वास्तविक परीक्षणों पर आधारित होती है। 100+ परीक्षणों के साथ दोनों करीब आने लगते हैं!"
+        },
+        realWorldApplication: {
+          en: "Weather forecasting, medical clinical trials, data science, AI machine learning, and sports analytics all depend on probability and statistics!",
+          te: "వాతావరణ అంచనాలు, వైద్య పరిశోధనలు, డేటా సైన్స్ మరియు AI లో సంభావ్యత, గణాంకాలు కీలక పాత్ర పోషిస్తాయి.",
+          hi: "मौसम पूर्वानुमान, डेटा साइंस, चिकित्सा परीक्षण और AI में प्रायिकता और सांख्यिकी का उपयोग होता है!"
+        },
+        equipment: [
+          { id: "sim-coin-die", name: { en: "Coin, Die & Spinner", te: "నాణెం, పాచిక & స్పిన్నర్", hi: "सिक्का, पासा और स्पिनर" }, icon: "Sparkles", color: "#f59e0b", description: { en: "Random trial generators", te: "యాదృచ్ఛిక ప్రయోగ పరికరాలు", hi: "यादृच्छिक परीक्षण उपकरण" } },
+          { id: "freq-chart", name: { en: "Frequency Analyzer", te: "పౌనఃపున్య విశ్లేషకం", hi: "आवृत्ति विश्लेषक" }, icon: "BarChart3", color: "#ea580c", description: { en: "Live bar chart & table", te: "లైవ్ బార్ చార్ట్ & పట్టిక", hi: "लाइव बार चार्ट और तालिका" } }
+        ],
+        steps: [
+          { stepNumber: 1, title: { en: "Run Single Trials", te: "ఒక్కో ప్రయోగం చేయండి", hi: "एकल परीक्षण चलाएं" }, instruction: { en: "Toss the coin, roll the 6-sided die, or spin the color wheel and watch the frequency table update.", te: "నాణెం ఎగరవేయండి లేదా పాచిక వేసి పౌనఃపున్య పట్టిక ఎలా మారుతుందో చూడండి.", hi: "सिक्का उछालें, पासा फेंकें या स्पिनर घुमाएं और आवृत्ति तालिका देखें।" } },
+          { stepNumber: 2, title: { en: "Run 100 Trials", te: "100 ప్రయోగాలు చేయండి", hi: "100 परीक्षण चलाएं" }, instruction: { en: "Click +100× to see experimental bar heights approach the theoretical probability line!", te: "+100× క్లిక్ చేసి ప్రయోగాత్మక ఫలితాలు సైద్ధాంతిక విలువకు ఎలా దగ్గరవుతాయో చూడండి!", hi: "+100× पर क्लिक करें और देखें कि प्रायोगिक मान सैद्धांतिक मान के करीब कैसे आते हैं!" } },
+          { stepNumber: 3, title: { en: "Check Even Probability", te: "సరి సంఖ్య సంభావ్యతను పరిశీలించండి", hi: "सम संख्या की प्रायिकता जांचें" }, instruction: { en: "In Dice mode, compare the experimental P(Even) with the theoretical 50% (3/6)!", te: "పాచిక మోడ్‌లో సరి సంఖ్య (2, 4, 6) సంభావ్యతను సైద్ధాంతిక 50% తో పోల్చండి!", hi: "पासा मोड में सम संख्या (2, 4, 6) की प्रायोगिक प्रायिकता की तुलना 50% से करें!" } }
+        ],
+        quiz: [
+          {
+            id: "q-prob-1",
+            question: { en: "What is the theoretical probability of rolling an even number (2, 4, or 6) on a fair 6-sided die?", te: "ఒక 6 ముఖాల పాచికపై సరి సంఖ్య (2, 4, లేదా 6) వచ్చే సైద్ధాంతిక సంభావ్యత ఎంత?", hi: "एक निष्पक्ष 6-फलक पासे पर सम संख्या (2, 4, या 6) आने की सैद्धांतिक प्रायिकता क्या है?" },
+            options: [
+              { en: "50% (3/6 = 1/2)", te: "50% (3/6 = 1/2)", hi: "50% (3/6 = 1/2)" },
+              { en: "16.7% (1/6)", te: "16.7% (1/6)", hi: "16.7% (1/6)" },
+              { en: "33.3% (2/6)", te: "33.3% (2/6)", hi: "33.3% (2/6)" }
+            ],
+            correctIndex: 0,
+            explanation: { en: "There are 3 even numbers (2, 4, 6) out of 6 equally likely outcomes: 3/6 = 1/2 = 50%!", te: "6 ఫలితాలలో 3 సరి సంఖ్యలు (2, 4, 6) ఉన్నాయి: 3/6 = 1/2 = 50%!", hi: "6 संभावित परिणामों में से 3 सम संख्याएं (2, 4, 6) हैं: 3/6 = 1/2 = 50%!" }
+          }
+        ],
+        xpReward: 200,
+        starsReward: 5
       }
     ]
   }
@@ -1608,19 +1977,28 @@ export const ALL_BADGES: Badge[] = [
   { id: "badge-botany-master", title: { en: "Green Sprout Botanist", te: "మొక్కల సంరక్షకుడు", hi: "वनस्पति वैज्ञानिक" }, description: { en: "Nurtured a seed into full flower bloom", te: "విత్తనం నుండి పువ్వు వరకు మొక్కను పెంచారు", hi: "बीज से फूल उगाया" }, icon: "Sprout", labCategory: "biology", rarity: "common" },
   { id: "badge-photo-master", title: { en: "Solar Sugar Synthesizer", te: "సౌర ఆహార నిపుణుడు", hi: "प्रकाश संश्लेषण मास्टर" }, description: { en: "Manufactured oxygen and glucose via photosynthesis", te: "కిరణజన్య సంయోగక్రియ ద్వారా ఆక్సిజన్ ఉత్పత్తి చేశారు", hi: "धूप से ऑक्सीजन बनाई" }, icon: "Leaf", labCategory: "biology", rarity: "rare" },
   { id: "badge-cell-master", title: { en: "Microscopic Detective", te: "సూక్ష్మ కణ శోధకుడు", hi: "कोशिका खोजी" }, description: { en: "Examined plant and animal cells under 1000x", te: "మైక్రోస్కోప్ కింద కణ భాగాలను పరిశీలించారు", hi: "कोशिकाओं का अध्ययन किया" }, icon: "Search", labCategory: "biology", rarity: "epic" },
+  { id: "badge-dna-master", title: { en: "Genetics Pioneer", te: "జన్యుశాస్త్ర నిపుణుడు", hi: "आनुवंशिकी विशेषज्ञ" }, description: { en: "Explored 3D DNA double helix, replication, chromosomes & Punnett genetics", te: "3D DNA, క్రోమోజోమ్‌లు మరియు పున్నెట్ జన్యుశాస్త్రాన్ని పూర్తి చేశారు", hi: "3D DNA, गुणसूत्र और पुनेट वंशागति में महारत हासिल की" }, icon: "Dna", labCategory: "biology", rarity: "epic" },
 
   { id: "badge-solar-master", title: { en: "Cosmic Voyager", te: "ఖగోళ యాత్రికుడు", hi: "अंतरिक्ष यात्री" }, description: { en: "Toured all 8 planetary orbits around the Sun", te: "సౌర కుటుంబంలోని 8 గ్రహాలను సందర్శించారు", hi: "8 ग्रहों की यात्रा पूरी की" }, icon: "Globe", labCategory: "space", rarity: "rare" },
   { id: "badge-rotation-master", title: { en: "Earth Spinner", te: "భూభ్రమణ వీక్షకుడు", hi: "दिन-रात चक्र विजेता" }, description: { en: "Mastered Earth's 24-hour day and night cycle", te: "భూభ్రమణం ద్వారా పగలు రాత్రుల రహస్యాన్ని తెలుసుకున్నారు", hi: "पृथ्वी का घूर्णन समझा" }, icon: "SunMoon", labCategory: "space", rarity: "common" },
   { id: "badge-moon-master", title: { en: "Lunar Master", te: "చంద్రకళా ప్రవీణుడు", hi: "चंद्रमा मास्टर" }, description: { en: "Observed New Moon to Full Moon phases", te: "చంద్రుని దశలను పరిశీలించారు", hi: "चंद्रमा की 8 कलाएं सीखीं" }, icon: "Moon", labCategory: "space", rarity: "rare" },
   { id: "badge-rocket-master", title: { en: "Deep Space Pioneer", te: "రాకెట్ శాస్త్రవేత్త", hi: "रॉकेट वैज्ञानिक" }, description: { en: "Launched rockets across 4 different planetary gravities", te: "వివిధ గ్రహాలపై రాకెట్లను విజయవంతంగా ప్రయోగించారు", hi: "चार ग्रहों पर रॉकेट लॉन्च किया" }, icon: "Rocket", labCategory: "space", rarity: "legendary" },
+  { id: "badge-satellite-master", title: { en: "Orbital Engineer", te: "కక్ష్య ఇంజనీర్", hi: "कक्षीय अभियंता" }, description: { en: "Mastered LEO, MEO, and GEO satellite orbits and communications", te: "LEO, MEO, GEO ఉపగ్రహ కక్ష్యలను అర్థం చేసుకున్నారు", hi: "LEO, MEO और GEO उपग्रह कक्षाओं में महारत हासिल की" }, icon: "Radio", labCategory: "space", rarity: "epic" },
+  { id: "badge-asteroid-master", title: { en: "Planetary Defender", te: "గ్రహ రక్షకుడు", hi: "ग्रह रक्षक" }, description: { en: "Simulated comet orbits, kinetic energy, and planetary impacts", te: "తోకచుక్కలు మరియు ఉల్కాపాత గతిశక్తిని విశ్లేషించారు", hi: "धूमकेतु कक्षाओं और उल्का प्रभावों का विश्लेषण किया" }, icon: "Flame", labCategory: "space", rarity: "epic" },
 
   { id: "badge-water-master", title: { en: "Cloudmaker", te: "మేఘాల సృష్టికర్త", hi: "जल चक्र मास्टर" }, description: { en: "Guided water through evaporation and precipitation", te: "జల చక్రాన్ని విజయవంతంగా పూర్తి చేశారు", hi: "जल चक्र पूरा किया" }, icon: "CloudRain", labCategory: "environment", rarity: "common" },
   { id: "badge-recycle-master", title: { en: "Planet Protector", te: "భూమి రక్షకుడు", hi: "पर्यावरण रक्षक" }, description: { en: "Sorted plastics, compost, and paper for zero waste", te: "చెత్తను సమర్థవంతంగా వేరు చేసి రీసైకిల్ చేశారు", hi: "कचरा प्रबंधन सीखा" }, icon: "Recycle", labCategory: "environment", rarity: "rare" },
   { id: "badge-energy-master", title: { en: "Clean Energy Pioneer", te: "హరిత ఇంధన రక్షకుడు", hi: "स्वच्छ ऊर्जा अग्रणी" }, description: { en: "Powered an eco-city with 100% wind & solar grid", te: "సౌర మరియు పవన విద్యుత్‌తో నగరానికి వెలుగులు ఇచ్చారు", hi: "सौर और पवन ऊर्जा ग्रिड चालू किया" }, icon: "Sun", labCategory: "environment", rarity: "epic" },
+  { id: "badge-soil-master", title: { en: "Soil Guardian", te: "నేల సంరక్షకుడు", hi: "मृदा रक्षक" }, description: { en: "Protected hillsides from erosion using trees and terraces", te: "చెట్లు మరియు టెర్రస్‌లతో నేల కోతను అరికట్టారు", hi: "पेड़ों और सीढ़ीदार खेती से मृदा अपरदन रोका" }, icon: "Trees", labCategory: "environment", rarity: "rare" },
+  { id: "badge-ecosystem-master", title: { en: "Biodiversity Steward", te: "జీవవైవిధ్య రక్షకుడు", hi: "जैव विविधता संरक्षक" }, description: { en: "Built a balanced forest food chain and tested ecosystem health", te: "అటవీ ఆహార గొలుసును నిర్మించి పర్యావరణ సమతుల్యతను పరీక్షించారు", hi: "वन खाद्य श्रृंखला बनाकर पारिस्थितिकी संतुलन सीखा" }, icon: "Leaf", labCategory: "environment", rarity: "rare" },
+  { id: "badge-air-master", title: { en: "Clean Air Champion", te: "స్వచ్ఛ వాయు విజేత", hi: "स्वच्छ वायु चैंपियन" }, description: { en: "Reduced city emissions and achieved Good AQI (≤ 50)", te: "నగర కాలుష్యాన్ని తగ్గించి మంచి AQI సాధించారు", hi: "शहर का प्रदूषण कम कर अच्छा AQI हासिल किया" }, icon: "Activity", labCategory: "environment", rarity: "epic" },
 
   { id: "badge-geometry-master", title: { en: "Geometry Architect", te: "జ్యామితి శిల్పి", hi: "ज्यामिति वास्तुकार" }, description: { en: "Mastered 3D polyhedra vertices, edges and faces", te: "3D ఘన ఆకారాల లక్షణాలను నేర్చుకున్నారు", hi: "3D पॉलीहेड्रा के फलक और शीर्ष सीखे" }, icon: "Shapes", labCategory: "math", rarity: "rare" },
   { id: "badge-fractions-master", title: { en: "Fraction Wizard", te: "భిన్నాల మాంత్రికుడు", hi: "भिन्न जादूगर" }, description: { en: "Mastered visual fraction slices and equivalence", te: "పిజ్జా భిన్నాలు మరియు శాతాలలో ప్రావీణ్యం సాధించారు", hi: "पिज्जा के टुकड़ों से भिन्न सीखे" }, icon: "PieChart", labCategory: "math", rarity: "common" },
   { id: "badge-algebra-master", title: { en: "Equivalence Sage", te: "సమీకరణాల విజేత", hi: "बीजगणित संतुलन मास्टर" }, description: { en: "Balanced equations on a scale to isolate mystery X", te: "త్రాసుపై సమతూకం సాధించి X విలువను కనుగొన్నారు", hi: "तराजू को संतुलित कर अज्ञात X ज्ञात किया" }, icon: "Award", labCategory: "math", rarity: "epic" },
+  { id: "badge-coordinate-master", title: { en: "Coordinate Navigator", te: "నిరూపక నావిగేటర్", hi: "निर्देशांक नेविगेटर" }, description: { en: "Plotted 2D & 3D points across Cartesian axes", te: "2D & 3D కార్టీసియన్ అక్షాలపై బిందువులను గుర్తించారు", hi: "2D और 3D कार्तीय अक्षों पर बिंदु प्लॉट किए" }, icon: "Compass", labCategory: "math", rarity: "rare" },
+  { id: "badge-angles-master", title: { en: "Angle Architect", te: "కోణాల శిల్పి", hi: "कोण वास्तुकार" }, description: { en: "Mastered 360° angles and the 180° triangle theorem", te: "360° కోణాలు మరియు 180° త్రిభుజ సిద్ధాంతాన్ని నేర్చుకున్నారు", hi: "360° कोण और 180° त्रिभुज प्रमेय में महारत हासिल की" }, icon: "Shapes", labCategory: "math", rarity: "common" },
+  { id: "badge-probability-master", title: { en: "Data Statistician", te: "గణాంక శాస్త్రవేత్త", hi: "प्रायिकता विशेषज्ञ" }, description: { en: "Simulated 100+ trials to verify probability distributions", te: "100+ ప్రయోగాలతో సంభావ్యత విశ్లేషణ పూర్తి చేశారు", hi: "100+ परीक्षणों से प्रायिकता वितरण सत्यापित किया" }, icon: "BarChart3", labCategory: "math", rarity: "epic" },
 
   { id: "badge-butterfly-master", title: { en: "Metamorphosis Sage", te: "రూపాంతర విజేత", hi: "तितली जीवन चक्र विजेता" }, description: { en: "Guided a caterpillar from egg to winged butterfly", te: "సీతాకోకచిలుక 4 దశల జీవిత చక్రాన్ని పూర్తి చేశారు", hi: "तितली का जीवन चक्र पूरा किया" }, icon: "Sparkle", labCategory: "nature", rarity: "common" },
   { id: "badge-habitat-master", title: { en: "Biome Ranger", te: "ఆవాసాల సంరక్షకుడు", hi: "आवास रेंजर" }, description: { en: "Matched world creatures to their native climates", te: "జంతువులను వాటి సహజ ఆవాసాలకు చేర్చారు", hi: "जानवरों को सही आवास में पहुंचाया" }, icon: "TreePine", labCategory: "nature", rarity: "rare" }

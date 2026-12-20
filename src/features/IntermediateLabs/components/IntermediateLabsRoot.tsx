@@ -99,8 +99,13 @@ const IntermediateLabsShell: React.FC<IntermediateLabsRootProps> = ({
 
   return (
     <div className="w-full h-full flex flex-col overflow-hidden bg-[#F7F8FA] text-slate-800">
-      {/* Top Intermediate Sub-Navigation Bar */}
-      <div className="shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-20">
+      {/* Top Intermediate Sub-Navigation Bar — clearly separated below the main navbar */}
+      <div className="shrink-0 w-full pt-3 sm:pt-4 pb-1 px-3 sm:px-6 lg:px-8 z-20">
+        <div
+          className={`${
+            isInteractiveLabActive ? "max-w-7xl" : "max-w-6xl"
+          } mx-auto bg-white rounded-2xl border border-slate-200/90 shadow-xs px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2`}
+        >
         {/* Left: Back to 3D Labs Landing + Interactive Breadcrumbs */}
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 overflow-x-auto">
           <button
@@ -202,14 +207,15 @@ const IntermediateLabsShell: React.FC<IntermediateLabsRootProps> = ({
             </button>
           )}
         </div>
+        </div>
       </div>
 
       {/* Main Scrollable Workspace */}
-      <div className="flex-1 min-h-0 overflow-y-auto">
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
         <div
           className={`${
             isInteractiveLabActive ? "max-w-7xl" : "max-w-6xl"
-          } mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7`}
+          } mx-auto px-3 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-10`}
         >
           {viewMode === "dashboard" ? (
             <StudentDashboard onGoToCatalogue={() => setViewMode("explore")} />

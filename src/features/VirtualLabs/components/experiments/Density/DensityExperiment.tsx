@@ -390,7 +390,7 @@ export const DensityExperiment: React.FC<DensityExperimentProps> = ({
       </div>
 
       {/* 2. CENTER 3D WEBGL WORKSPACE WITH NON-OVERLAPPING CORNER TELEMETRY HUD */}
-      <div className="relative flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
         <DensityScene3D
           key="density-3d-engine-v2"
           activity={activeActivityId}
@@ -409,8 +409,8 @@ export const DensityExperiment: React.FC<DensityExperimentProps> = ({
           showForceArrows={showForceArrows}
         />
 
-        {/* TOP-LEFT SCIENTIFIC TELEMETRY CARD (Pointer-Events-None so 3D Drag Always Works) */}
-        <div className="pointer-events-none absolute top-3 left-3 z-10 w-60 sm:w-64 rounded-2xl bg-white/88 backdrop-blur-md border border-white/90 shadow-md px-3 py-2.5 text-slate-800">
+        {/* TOP-LEFT SCIENTIFIC TELEMETRY CARD (Desktop/Tablet only so mobile 3D canvas stays unobstructed) */}
+        <div className="hidden md:block pointer-events-none absolute top-3 left-3 z-10 w-60 sm:w-64 rounded-2xl bg-white/88 backdrop-blur-md border border-white/90 shadow-md px-3 py-2.5 text-slate-800">
           {/* ACTIVITY 1: FLOAT OR SINK */}
           {activeActivityId === "float_sink" && (
             <div>

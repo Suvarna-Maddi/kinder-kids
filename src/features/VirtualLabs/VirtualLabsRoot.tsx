@@ -2,7 +2,6 @@ import React, { useState, useEffect, Suspense } from "react";
 import { ScienceCenter3D } from "./components/ScienceCenter3D";
 import { LabOverviewScreen } from "./components/LabOverviewScreen";
 import { HUDOverlay } from "./components/HUDOverlay";
-import { MascotGuide } from "./components/MascotGuide";
 import { RewardModal } from "./components/RewardModal";
 import { BadgesDrawer } from "./components/BadgesDrawer";
 import { AdminLabsModal } from "./components/AdminLabsModal";
@@ -423,7 +422,7 @@ export const VirtualLabsRoot: React.FC = () => {
 
   if (hubSection === "intermediate") {
     return (
-      <div className="relative w-full h-[calc(100dvh-58px)] lg:h-[calc(100dvh-76px)] min-h-[520px] overflow-hidden bg-[#F7F8FA] font-sans text-slate-800 select-none animate-in fade-in zoom-in-[0.98] duration-500 ease-out">
+      <div className="relative w-full h-[calc(100dvh-64px)] lg:h-[calc(100dvh-76px)] min-h-[520px] flex flex-col overflow-hidden bg-[#F7F8FA] font-sans text-slate-800 select-none animate-in fade-in zoom-in-[0.98] duration-500 ease-out">
         <Suspense
           fallback={
             <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 font-bold p-8">
@@ -443,18 +442,15 @@ export const VirtualLabsRoot: React.FC = () => {
   }
 
   return (
-    <div className="relative w-full h-[calc(100dvh-58px)] lg:h-[calc(100dvh-76px)] min-h-[500px] overflow-hidden bg-[#F5F2EB] font-sans text-slate-800 select-none animate-in fade-in zoom-in-[0.98] duration-500 ease-out">
-      {/* Subtle Return-to-Labs-Landing Button on the 3D Science Center Hub */}
-      {currentLab === null && (
-        <button
-          onClick={() => navigateHubSection("landing")}
-          className="absolute top-3 left-3 z-30 px-3 py-1.5 rounded-2xl bg-white/92 hover:bg-white border border-slate-200 shadow-sm text-xs font-black text-slate-800 flex items-center gap-1.5 cursor-pointer transition-all hover:scale-105 active:scale-95"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>3D Labs Home</span>
-        </button>
-      )}
-
+    <div
+      className={`relative w-full ${
+        activeExperiment
+          ? "min-h-[calc(100dvh-64px)] lg:h-[calc(100dvh-76px)] flex flex-col overflow-y-auto lg:overflow-hidden"
+          : currentLab !== null
+            ? "h-[calc(100dvh-64px)] lg:h-[calc(100dvh-76px)] min-h-[500px] flex flex-col overflow-hidden"
+            : "h-[calc(100dvh-64px)] lg:h-[calc(100dvh-76px)] min-h-[500px] flex flex-col overflow-hidden"
+      } bg-[#F5F5F0] font-sans text-slate-800 select-none animate-in fade-in zoom-in-[0.98] duration-500 ease-out`}
+    >
       {/* In-Lab Breadcrumb Secondary Navigation ONLY when inside a lab or experiment */}
       {currentLab !== null && currentLabData && (
         <LabSecondaryNavigation
@@ -476,25 +472,28 @@ export const VirtualLabsRoot: React.FC = () => {
 
       {/* Main View Router */}
       {currentLab === null ? (
-        // 1. Full 3D Science Discovery Center Central Hub (Matches Reference Image Exactly)
-        <ScienceCenter3D
-          onSelectLab={handleSelectLab}
-          returnFromLab={returnFromLab}
-          onReturnComplete={() => setReturnFromLab(null)}
-          lang={lang}
-          onSetLang={setLang}
-          ageLevel={ageLevel}
-          onSetAgeLevel={setAgeLevel}
-          isMuted={isMuted}
-          onToggleMute={handleToggleMute}
-          totalXp={totalXp}
-          totalStars={totalStars}
-          onOpenBadges={() => setShowBadgesModal(true)}
-          onOpenAdmin={() => setShowAdminModal(true)}
-        />
+        // 1. Full 3D Science Discovery Center Central Hub (Cleanly below the top bar, zero overlap)
+        <div className="relative flex-1 min-h-0 w-full overflow-hidden">
+          <ScienceCenter3D
+            onSelectLab={handleSelectLab}
+            onBackToHome={() => navigateHubSection("landing")}
+            returnFromLab={returnFromLab}
+            onReturnComplete={() => setReturnFromLab(null)}
+            lang={lang}
+            onSetLang={setLang}
+            ageLevel={ageLevel}
+            onSetAgeLevel={setAgeLevel}
+            isMuted={isMuted}
+            onToggleMute={handleToggleMute}
+            totalXp={totalXp}
+            totalStars={totalStars}
+            onOpenBadges={() => setShowBadgesModal(true)}
+            onOpenAdmin={() => setShowAdminModal(true)}
+          />
+        </div>
       ) : activeExperiment === null && currentLabData ? (
         // 2. Laboratory Overview (Clean, peaceful background with no background animations)
-        <div className="relative w-full h-full overflow-y-auto bg-[#F5F2EB]">
+        <div className="relative w-full flex-1 min-h-0 overflow-y-auto bg-[#F5F5F0]">
           <LabOverviewScreen
             lab={currentLabData}
             ageLevel={ageLevel}
@@ -505,8 +504,8 @@ export const VirtualLabsRoot: React.FC = () => {
           />
         </div>
       ) : activeExperiment ? (
-        // 3. 10-Step Interactive Experiment Workspace (Clean background, no background animations)
-        <div className="relative w-full h-full bg-[#F5F2EB]">
+        // 3. Interactive Experiment Workspace (Clean scrollable mobile / full-height desktop)
+        <div className="relative w-full flex-1 min-h-0 bg-[#F5F5F0] flex flex-col">
           <Suspense
             fallback={
               <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-500 font-bold p-8">
@@ -526,8 +525,11 @@ export const VirtualLabsRoot: React.FC = () => {
         </div>
       ) : null}
 
-      {/* Dr. Nova Animated AI Mascot Guide (Available during lab & experiment exploration) */}
-      {currentLab !== null && <MascotGuide message={getMascotMessage()} lang={lang} />}
+      {/* Dr. Nova Animated AI Mascot Guide (Hidden on mobile inside active experiments so it never overlaps controls) */}
+      {currentLab !== null && (
+        <div className={activeExperiment ? "hidden md:block" : ""}>
+        </div>
+      )}
 
       {/* Reward Completion Celebration Modal */}
       {recentReward && (

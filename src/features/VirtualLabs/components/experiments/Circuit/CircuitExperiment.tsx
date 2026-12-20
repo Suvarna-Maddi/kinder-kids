@@ -400,7 +400,7 @@ export const CircuitExperiment: React.FC<CircuitExperimentProps> = ({
       </div>
 
       {/* 2. UNOBSTRUCTED 3D WORKBENCH + NON-OVERLAPPING CORNER TELEMETRY HUDS */}
-      <div className="relative flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden bg-slate-950">
+      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-slate-950">
         <CircuitScene3D
           activity={activeActivity}
           hasBattery={hasBattery}
@@ -422,8 +422,8 @@ export const CircuitExperiment: React.FC<CircuitExperimentProps> = ({
           flowMode={flowMode}
         />
 
-        {/* TOP-LEFT LIVE CIRCUIT TELEMETRY HUD */}
-        <div className="pointer-events-none absolute top-3 left-3 z-10 w-60 sm:w-64 rounded-2xl bg-slate-900/86 backdrop-blur-md border border-slate-700/80 shadow-xl px-3 py-2.5 text-slate-100">
+        {/* TOP-LEFT LIVE CIRCUIT TELEMETRY HUD (Desktop/Tablet only so mobile 3D canvas stays unobstructed) */}
+        <div className="hidden md:block pointer-events-none absolute top-3 left-3 z-10 w-60 sm:w-64 rounded-2xl bg-slate-900/86 backdrop-blur-md border border-slate-700/80 shadow-xl px-3 py-2.5 text-slate-100">
           {/* ACT 1: ASSEMBLY CHECKLIST */}
           {activeActivity === "build_circuit" && (
             <div>

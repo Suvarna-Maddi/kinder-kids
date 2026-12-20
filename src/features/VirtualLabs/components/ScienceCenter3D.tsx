@@ -14,6 +14,7 @@ import {
   X,
   CheckCircle2,
   Lock,
+  ArrowLeft,
   ArrowRight,
   FlaskConical,
   Atom,
@@ -24,10 +25,13 @@ import {
   Volume2,
   VolumeX,
   Languages,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 interface ScienceCenter3DProps {
   onSelectLab: (labId: LabCategory) => void;
+  onBackToHome?: () => void;
   returnFromLab?: LabCategory | null;
   onReturnComplete?: () => void;
   lang: LanguageCode;
@@ -327,6 +331,7 @@ export const GATE_CONFIGS: {
 
 export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
   onSelectLab,
+  onBackToHome,
   returnFromLab,
   onReturnComplete,
   lang,
@@ -348,16 +353,41 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
   const [showLangMenu, setShowLangMenu] = useState(false);
   const [labPositions, setLabPositions] = useState<Record<string, { x: number; y: number }>>({});
   const [isEnteringRoom, setIsEnteringRoom] = useState(false);
+  // Mobile 3-slide carousel: 0 = Chemistry & Physics, 1 = Center (Biology + Atom Orbits + Space), 2 = Math & Environment
+  const [mobileSlideIdx, setMobileSlideIdx] = useState(1);
+  const mobileSlideIdxRef = useRef(1);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const triggerLabEntryRef = useRef<((cat: LabCategory) => void) | null>(null);
   const hoveredLabIdRef = useRef<LabCategory | null>(null);
+
+  useEffect(() => {
+    mobileSlideIdxRef.current = mobileSlideIdx;
+  }, [mobileSlideIdx]);
+
+  const handleMobilePrev = () => {
+    sounds.playPop();
+    setMobileSlideIdx((prev) => (prev - 1 + 3) % 3);
+  };
+
+  const handleMobileNext = () => {
+    sounds.playPop();
+    setMobileSlideIdx((prev) => (prev + 1) % 3);
+  };
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
+    let cancelled = false;
+    let cleanupFn: (() => void) | null = null;
+
+    // Yield 1 animation frame so the page & header paint immediately (matching Intermediate Labs' instant transition feel)
+    const initRaf = requestAnimationFrame(() => {
+      if (cancelled || !container) return;
+
     // --- 1. Scene, Camera, High-Fidelity Renderer ---
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf5f2eb); // Pale Beige background (#F5F2EB)
+    scene.background = null; // Transparent canvas so page #F5F2EB background is 100% uniform with zero seam
 
     const camera = new THREE.PerspectiveCamera(
       46,
@@ -368,14 +398,17 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
     // Responsive Default Camera Positioning (Adapts smoothly across Mobile, Tablet, Laptop, and Desktop)
     const defaultCamPos = new THREE.Vector3(0, 3.8, 15.0);
     const defaultCamTarget = new THREE.Vector3(0, 3.1, -1.0);
+    const currentCamTarget = defaultCamTarget.clone();
     camera.position.copy(defaultCamPos);
-    camera.lookAt(defaultCamTarget);
+    camera.lookAt(currentCamTarget);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
+      alpha: true,
       powerPreference: "high-performance",
       precision: "highp",
     });
+    renderer.setClearColor(0x000000, 0);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
     // Shadows removed for clean, crisp, modern aesthetic
@@ -413,32 +446,7 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
     const atriumGroup = new THREE.Group();
     scene.add(atriumGroup);
 
-    // Pristine pale beige architectural backdrop dome (#F5F2EB - clean, neat, no grid lines)
-    const domeGeo = new THREE.SphereGeometry(36, 32, 24, 0, Math.PI * 2, 0, Math.PI / 2);
-    const domeMat = new THREE.MeshBasicMaterial({
-      color: 0xf5f2eb,
-      side: THREE.BackSide,
-    });
-    const skyDome = new THREE.Mesh(domeGeo, domeMat);
-    atriumGroup.add(skyDome);
-
-    // --- 4. Polished Terrazzo Marble Floor (High-anisotropy physical material) ---
-    const floorTex = createProceduralMarbleTexture();
-    floorTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-
-    const floorGeo = new THREE.CylinderGeometry(28, 29, 0.8, 128);
-    const floorMat = new THREE.MeshPhysicalMaterial({
-      map: floorTex,
-      color: 0xffffff,
-      roughness: 0.12,
-      metalness: 0.05,
-      clearcoat: 0.65,
-      clearcoatRoughness: 0.12,
-      reflectivity: 0.45,
-    });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
-    floor.position.y = -0.4;
-    atriumGroup.add(floor);
+    // Transparent backdrop & floor removed so the unified #F5F5F0 page background shows through seamlessly with zero seam
 
     // --- 5. Glowing Central Holographic Atom (Centerpiece Animation in Plaza Center) ---
     const atomGroup = new THREE.Group();
@@ -456,41 +464,55 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
     );
     atomGroup.add(nucleusCore, nucleusHalo);
 
-    // 3 Inclined Holographic Electron Orbital Rings
-    const orbitMat = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
-      transparent: true,
-      opacity: 0.75,
-      blending: THREE.AdditiveBlending,
-      side: THREE.DoubleSide,
+    // 3 Inclined Electron Orbital Rings (Normal blending + rich high-contrast colors on #F5F5F0)
+    const orbitMat1 = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.25,
+      roughness: 0.25,
+      metalness: 0.2,
+    });
+    const orbitMat2 = new THREE.MeshStandardMaterial({
+      color: 0x4f46e5,
+      emissive: 0x4f46e5,
+      emissiveIntensity: 0.25,
+      roughness: 0.25,
+      metalness: 0.2,
+    });
+    const orbitMat3 = new THREE.MeshStandardMaterial({
+      color: 0x9333ea,
+      emissive: 0x9333ea,
+      emissiveIntensity: 0.25,
+      roughness: 0.25,
+      metalness: 0.2,
     });
 
     const ring1Group = new THREE.Group();
     ring1Group.rotation.set(Math.PI / 3, 0, Math.PI / 6);
-    const ring1Mesh = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.024, 12, 64), orbitMat);
+    const ring1Mesh = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.028, 12, 64), orbitMat1);
     const electron1 = new THREE.Mesh(
-      new THREE.SphereGeometry(0.09, 16, 16),
-      new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      new THREE.SphereGeometry(0.1, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.4 })
     );
     ring1Group.add(ring1Mesh, electron1);
     atomGroup.add(ring1Group);
 
     const ring2Group = new THREE.Group();
     ring2Group.rotation.set(-Math.PI / 3, 0, -Math.PI / 6);
-    const ring2Mesh = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.024, 12, 64), orbitMat);
+    const ring2Mesh = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.028, 12, 64), orbitMat2);
     const electron2 = new THREE.Mesh(
-      new THREE.SphereGeometry(0.09, 16, 16),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+      new THREE.SphereGeometry(0.1, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.4 })
     );
     ring2Group.add(ring2Mesh, electron2);
     atomGroup.add(ring2Group);
 
     const ring3Group = new THREE.Group();
     ring3Group.rotation.set(0, Math.PI / 2.2, Math.PI / 8);
-    const ring3Mesh = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.024, 12, 64), orbitMat);
+    const ring3Mesh = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.028, 12, 64), orbitMat3);
     const electron3 = new THREE.Mesh(
-      new THREE.SphereGeometry(0.09, 16, 16),
-      new THREE.MeshBasicMaterial({ color: 0xa855f7 })
+      new THREE.SphereGeometry(0.1, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xec4899, emissive: 0xdb2777, emissiveIntensity: 0.4 })
     );
     ring3Group.add(ring3Mesh, electron3);
     atomGroup.add(ring3Group);
@@ -1736,10 +1758,49 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
       frameId = requestAnimationFrame(animate);
       const elapsedTime = (performance.now() - startTime) * 0.001;
 
-      // Keep dashboard constant & steady (No moving motion on mouse movement)
+      // Keep dashboard constant & steady on desktop; on mobile dynamically compute distance from aspect ratio so BOTH complete lab doors fit 100% in frame
       if (!isTransitioning) {
-        camera.position.copy(defaultCamPos);
-        camera.lookAt(defaultCamTarget);
+        const isMobileView = container.clientWidth < 768;
+        if (isMobileView) {
+          const slide = mobileSlideIdxRef.current;
+          const aspect = Math.max(0.38, container.clientWidth / Math.max(1, container.clientHeight));
+          const tanHalfV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+          let desiredPos: THREE.Vector3;
+          let desiredLook: THREE.Vector3;
+
+          if (slide === 0) {
+            // Left pair: Chemistry + Physics (full span ~ 10.6 units -> halfSpan 5.7)
+            const d = Math.max(11.5, 5.7 / (tanHalfV * aspect));
+            const ang = 0.48;
+            desiredLook = new THREE.Vector3(-9.65, 2.75, -2.8);
+            desiredPos = new THREE.Vector3(-9.65 + Math.sin(ang) * d, 3.6, -2.8 + Math.cos(ang) * d);
+          } else if (slide === 2) {
+            // Right pair: Math + Environment (full span ~ 10.6 units -> halfSpan 5.7)
+            const d = Math.max(11.5, 5.7 / (tanHalfV * aspect));
+            const ang = -0.48;
+            desiredLook = new THREE.Vector3(9.65, 2.75, -2.8);
+            desiredPos = new THREE.Vector3(9.65 + Math.sin(ang) * d, 3.6, -2.8 + Math.cos(ang) * d);
+          } else {
+            // Center (Default): BOTH complete Biology & Space doors + Central Orbits Atom (outer edges at ±5.4 -> halfSpan 6.2)
+            const dFromDoors = Math.max(11.5, 6.2 / (tanHalfV * aspect));
+            desiredLook = new THREE.Vector3(0, 2.75, -4.5);
+            desiredPos = new THREE.Vector3(0, 3.6, -5.2 + dFromDoors);
+          }
+
+          const moved =
+            camera.position.distanceTo(desiredPos) > 0.015 ||
+            currentCamTarget.distanceTo(desiredLook) > 0.015;
+          camera.position.lerp(desiredPos, 0.11);
+          currentCamTarget.lerp(desiredLook, 0.11);
+          camera.lookAt(currentCamTarget);
+          if (moved) {
+            updateLabelPositions();
+          }
+        } else {
+          camera.position.copy(defaultCamPos);
+          currentCamTarget.copy(defaultCamTarget);
+          camera.lookAt(defaultCamTarget);
+        }
       }
 
       // 2. Central Holographic Atom Dynamics
@@ -1844,7 +1905,7 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
 
     animate();
 
-    return () => {
+    cleanupFn = () => {
       activeEntryTimeline?.kill();
       clearTimeout(timer1);
       clearTimeout(timer2);
@@ -1863,12 +1924,85 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
         container.removeChild(renderer.domElement);
       }
     };
+    });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(initRaf);
+      cleanupFn?.();
+    };
   }, [onSelectLab, returnFromLab]);
 
+  const mobileSlides = [
+    { label: "Chemistry & Physics" },
+    { label: "Biology & Space" },
+    { label: "Math & Environment" },
+  ];
+
   return (
-    <div className="relative w-full h-full overflow-hidden select-none flex items-center justify-center bg-[#F5F2EB]">
-      {/* 1. Procedural 3D WebGL Canvas (No static background image!) */}
-      <div ref={mountRef} className="w-full h-full" />
+    <div className="relative w-full h-full flex flex-col overflow-hidden select-none bg-[#F5F5F0]">
+      {/* 3D Discovery Viewport (takes all remaining space between secondary header and bottom navigation) */}
+      <div
+        className="relative flex-1 min-h-0 w-full overflow-hidden flex items-center justify-center touch-pan-y"
+        onTouchStart={(e) => {
+          if (window.innerWidth >= 768 || e.touches.length !== 1) return;
+          touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }}
+        onTouchEnd={(e) => {
+          if (!touchStartRef.current || window.innerWidth >= 768) return;
+          const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+          const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+          touchStartRef.current = null;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) handleMobileNext();
+            else handleMobilePrev();
+          }
+        }}
+      >
+        {/* 1. Procedural 3D WebGL Canvas (No static background image!) */}
+        <div ref={mountRef} className="w-full h-full" />
+
+      {/* Mobile-Only 3D Lab Carousel Navigation Arrows & Active Lab Pill */}
+      {!isEnteringRoom && (
+        <>
+          <button
+            type="button"
+            onClick={handleMobilePrev}
+            aria-label="Previous Lab"
+            className="md:hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/90 hover:bg-white active:scale-95 text-slate-900 shadow-lg border border-slate-200/90 flex items-center justify-center backdrop-blur-sm transition"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleMobileNext}
+            aria-label="Next Lab"
+            className="md:hidden absolute right-2.5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/90 hover:bg-white active:scale-95 text-slate-900 shadow-lg border border-slate-200/90 flex items-center justify-center backdrop-blur-sm transition"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+
+          <div className="md:hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow border border-slate-200/80">
+            <span className="text-[11px] font-black text-slate-800 whitespace-nowrap">
+              {mobileSlides[mobileSlideIdx].label}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {mobileSlides.map((s, i) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  aria-label={s.label}
+                  onClick={() => setMobileSlideIdx(i)}
+                  className={`h-2 rounded-full transition-all ${
+                    i === mobileSlideIdx ? "w-5 bg-slate-900" : "w-2 bg-slate-400/70"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </>
+      )}
 
       {/* 3D-Projected Lab Names Fitted Directly on the Lab Top Side (Pure Code Text - No Rectangles) */}
       <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden">
@@ -1951,24 +2085,36 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
         })}
       </div>
 
-      {/* 2. Central Overhead Luminous Stadium Fixture */}
-      <div className="absolute top-6 sm:top-8 md:top-10 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex flex-col items-center max-w-[92vw]">
+      {/* 2. Top-Left Back to 3D Labs Home Button — aligned straight with Virtual Labs title */}
+      {onBackToHome && (
+        <button
+          onClick={onBackToHome}
+          className="absolute top-6 sm:top-7 left-3 sm:left-5 z-30 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/92 hover:bg-white backdrop-blur-md border border-slate-200 shadow-md text-[11px] sm:text-xs font-black text-slate-800 flex items-center gap-1.5 cursor-pointer transition-all hover:scale-105 active:scale-95 pointer-events-auto"
+        >
+          <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+          <span className="hidden sm:inline">Back to 3D Labs Home</span>
+          <span className="sm:hidden">Home</span>
+        </button>
+      )}
+
+      {/* 3. Central Overhead Luminous Stadium Fixture */}
+      <div className="absolute top-5 sm:top-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex flex-col items-center max-w-[92vw]">
         {/* Curved Ceiling Title Fixture */}
-        <div className="bg-gradient-to-r from-purple-600/90 via-indigo-600/95 to-blue-600/90 backdrop-blur-md px-4 sm:px-8 py-2 sm:py-3.5 rounded-full border border-white/40 shadow-lg flex flex-col items-center gap-0.5">
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <FlaskConical className="w-4 sm:w-6 h-4 sm:h-6 text-cyan-300 animate-pulse shrink-0" />
-            <h1 className="text-sm sm:text-xl md:text-2xl font-black text-white tracking-wide drop-shadow-md whitespace-nowrap">
+        <div className="bg-gradient-to-r from-purple-600/90 via-indigo-600/95 to-blue-600/90 backdrop-blur-md px-4 sm:px-7 py-1.5 sm:py-2.5 rounded-full border border-white/40 shadow-lg flex flex-col items-center gap-0.5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <FlaskConical className="w-4 sm:w-5 h-4 sm:h-5 text-cyan-300 animate-pulse shrink-0" />
+            <h1 className="text-sm sm:text-lg md:text-xl font-black text-white tracking-wide drop-shadow-md whitespace-nowrap">
               Virtual Labs
             </h1>
           </div>
-          <div className="text-[8.5px] sm:text-[11px] font-bold text-cyan-100 tracking-wider text-center">
+          <div className="text-[8.5px] sm:text-[10.5px] font-bold text-cyan-100 tracking-wider text-center">
             Explore • Experiment • Learn • Discover
           </div>
         </div>
       </div>
 
       {/* 3. Top-Right Audio & Badge Controls */}
-      <div className="absolute top-6 sm:top-8 md:top-10 right-4 sm:right-6 z-30 flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+      <div className="absolute top-6 sm:top-7 right-3 sm:right-5 z-30 flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
         {onToggleMute && (
           <button
             onClick={onToggleMute}
@@ -1990,8 +2136,12 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
         )}
       </div>
 
-      {/* 5. Bottom Floating Action Dock (Exact match to reference image) */}
-      <div className="absolute bottom-[2.5%] sm:bottom-[3.5%] left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2 sm:gap-4 px-4 sm:px-6 py-2 rounded-full bg-slate-950/80 backdrop-blur-md border border-cyan-400/40 shadow-md text-white max-w-[94vw] overflow-x-auto scrollbar-none pointer-events-auto">
+      </div>
+      {/* End 3D Discovery Viewport */}
+
+      {/* 5. Dedicated Non-Overlapping Bottom Navigation Dock */}
+      <div className="shrink-0 w-full px-2 sm:px-3 py-2 bg-[#F5F5F0] flex items-center justify-center z-20">
+        <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1 sm:gap-4 px-2.5 sm:px-6 py-1.5 sm:py-2 rounded-2xl sm:rounded-full bg-slate-950/90 backdrop-blur-md border border-cyan-400/40 shadow-md text-white max-w-full pointer-events-auto">
         <button
           onClick={() => {
             sounds.playPop();
@@ -2041,6 +2191,7 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
           <Award className="w-4 h-4 text-purple-400" />
           <span>Certificates</span>
         </button>
+        </div>
       </div>
 
       {/* --- Action Modals --- */}
@@ -2168,7 +2319,7 @@ export const ScienceCenter3D: React.FC<ScienceCenter3DProps> = ({
 
       {/* Immersive Walk-In Portal Entrance Veil */}
       <div
-        className={`absolute inset-0 pointer-events-none transition-opacity duration-300 z-50 bg-[#F5F2EB] ${
+        className={`absolute inset-0 pointer-events-none transition-opacity duration-300 z-50 bg-[#F5F5F0] ${
           isEnteringRoom ? "opacity-100" : "opacity-0"
         }`}
       />

@@ -1,0 +1,24 @@
+{
+  "name": "KinderKidsSpace – Interactive Learning & 3D Virtual Labs",
+  "short_name": "KinderKidsSpace",
+  "description": "Interactive learning platform for kids with ABC, 123, Math, Telugu, Space, PlayZone, and 3D Virtual Science Labs.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdfbf7",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,8 +1,44 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import * as THREE from "three";
 import { sounds } from "../../utils/soundEffects";
 import { LanguageCode } from "../../types";
 import { Globe, Sun, Moon, Rocket, RotateCcw } from "lucide-react";
+
+const SolarSystemExperiment = React.lazy(() =>
+  import("../experiments/SolarSystem/SolarSystemExperiment").then((m) => ({
+    default: m.SolarSystemExperiment,
+  }))
+);
+
+const EarthRotationExperiment = React.lazy(() =>
+  import("../experiments/EarthRotation/EarthRotationExperiment").then((m) => ({
+    default: m.EarthRotationExperiment,
+  }))
+);
+
+const LunarPhasesExperiment = React.lazy(() =>
+  import("../experiments/LunarPhases/LunarPhasesExperiment").then((m) => ({
+    default: m.LunarPhasesExperiment,
+  }))
+);
+
+const RocketGravityExperiment = React.lazy(() =>
+  import("../experiments/RocketGravity/RocketGravityExperiment").then((m) => ({
+    default: m.RocketGravityExperiment,
+  }))
+);
+
+const SatelliteOrbitExperiment = React.lazy(() =>
+  import("../experiments/Space/SatelliteOrbitExperiment").then((m) => ({
+    default: m.SatelliteOrbitExperiment,
+  }))
+);
+
+const AsteroidsCometsExperiment = React.lazy(() =>
+  import("../experiments/Space/AsteroidsCometsExperiment").then((m) => ({
+    default: m.AsteroidsCometsExperiment,
+  }))
+);
 
 interface SimProps {
   experimentId: string;
@@ -18,16 +54,106 @@ export const SpaceSimulations: React.FC<SimProps> = ({
   onExperimentComplete,
 }) => {
   if (experimentId === "space-solar-system") {
-    return <SolarSystem3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-300 bg-slate-950 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-amber-300">Loading 3D Solar System...</span>
+          </div>
+        }
+      >
+        <SolarSystemExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   if (experimentId === "space-earth-rotation") {
-    return <EarthRotation3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-300 bg-slate-950 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-sky-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-sky-300">Loading 3D Earth Rotation &amp; Axial Tilt Lab...</span>
+          </div>
+        }
+      >
+        <EarthRotationExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   if (experimentId === "space-moon-phases") {
-    return <MoonPhases3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-300 bg-slate-950 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-sky-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-sky-300">Loading 3D Lunar Phases Simulator...</span>
+          </div>
+        }
+      >
+        <LunarPhasesExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   if (experimentId === "space-gravity-rocket") {
-    return <RocketGravity3DSimulation lang={lang} onComplete={onExperimentComplete} onStepComplete={onStepComplete} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-300 bg-slate-950 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-orange-300">Loading 3D Space Gravity &amp; Rocket Lab...</span>
+          </div>
+        }
+      >
+        <RocketGravityExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "space-satellite-orbit") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-300 bg-slate-950 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-sky-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-sky-300">Loading 3D Satellite Orbit &amp; Space Communication...</span>
+          </div>
+        }
+      >
+        <SatelliteOrbitExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
+  }
+  if (experimentId === "space-asteroids-comets") {
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-300 bg-slate-950 font-bold p-8">
+            <div className="w-9 h-9 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-black text-amber-300">Loading 3D Asteroids, Comets &amp; Impact Simulator...</span>
+          </div>
+        }
+      >
+        <AsteroidsCometsExperiment
+          onComplete={onExperimentComplete}
+          onStepComplete={onStepComplete}
+        />
+      </Suspense>
+    );
   }
   return <div className="p-8 text-center text-slate-500 font-bold">3D Space simulation initializing...</div>;
 };

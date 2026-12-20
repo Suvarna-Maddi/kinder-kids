@@ -13,6 +13,12 @@ import { sounds } from "../../../utils/soundEffects";
 import { LanguageCode } from "../../../types";
 import { HeartCirculationScene3D } from "./HeartCirculationScene3D";
 import {
+  GasExchangeScene3D,
+  GasFocusMode,
+  GasZoomLevel,
+  GAS_EXCHANGE_STEPS,
+} from "./GasExchangeScene3D";
+import {
   HEART_STRUCTURES,
   HEART_STRUCTURE_LIST,
   CARDIAC_PHASES,
@@ -20,7 +26,8 @@ import {
   HEART_QUIZ,
   HeartStructureId,
 } from "./heartCirculationData";
-import { evaluateCardiovascularState } from "./cardiovascularEngine";
+import { evaluateCardiovascularState, CARDIAC_STAGES } from "./cardiovascularEngine";
+import { CirculationSubMode } from "./DoubleCirculationBuilder";
 
 interface HeartCirculationExperimentProps {
   lang: LanguageCode;
@@ -42,6 +49,12 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
   const [currentPhase, setCurrentPhase] = useState(0);
   const [selectedId, setSelectedId] = useState<HeartStructureId>("leftVentricle");
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const [isCutaway, setIsCutaway] = useState(true);
+  const [circulationMode, setCirculationMode] = useState<CirculationSubMode>("complete");
+  const [gasFocus, setGasFocus] = useState<GasFocusMode>("both");
+  const [gasZoom, setGasZoom] = useState<GasZoomLevel>("lungs");
+  const [gasStepIdx, setGasStepIdx] = useState<number>(0);
+  const [showLabels, setShowLabels] = useState(true);
   const [traceIdx, setTraceIdx] = useState(0);
   const [simTime, setSimTime] = useState(0);
 
@@ -60,8 +73,11 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
   }, [isPlaying, slowMotion, stepPhase]);
 
   const effectiveTime =
-    stepPhase !== null ? (stepPhase * 0.25 + 0.1) * (60 / bpm) : simTime;
+    stepPhase !== null && CARDIAC_STAGES[stepPhase]
+      ? CARDIAC_STAGES[stepPhase].sampleCycleT * (60 / bpm)
+      : simTime;
   const phys = evaluateCardiovascularState(effectiveTime, bpm);
+  const activeStage = CARDIAC_STAGES[phys.stageIndex];
 
   const [quizIdx, setQuizIdx] = useState(0);
   const [quizChoice, setQuizChoice] = useState<number | null>(null);
@@ -94,7 +110,7 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
   const handleStepNext = () => {
     sounds.playClick?.();
     setIsPlaying(false);
-    setStepPhase((prev) => (prev === null ? 0 : (prev + 1) % 4));
+    setStepPhase((prev) => (prev === null ? 0 : (prev + 1) % CARDIAC_STAGES.length));
     onStepComplete?.();
   };
 
@@ -222,38 +238,45 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
       ) : (
         <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
           {/* CENTRAL UNOBSTRUCTED VIEWPORT */}
-          <div className="relative flex-1 min-h-[320px] lg:h-full flex flex-col">
-            <div className="relative flex-1 min-h-0">
+          <div className="relative flex-1 min-h-[320px] lg:min-h-0 lg:h-full flex flex-col overflow-hidden">
+            <div className="relative flex-1 min-h-[260px] sm:min-h-[300px] lg:min-h-0 overflow-hidden">
+              {/* Compact Non-Overlapping Color Legend */}
+              <div className="pointer-events-none absolute top-2.5 left-2.5 z-10 flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200 shadow-xs text-[10px] font-extrabold text-slate-700">
+                <span className="flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-red-600" />
+                  O₂-Rich
+                </span>
+                <span className="text-slate-300">|</span>
+                <span className="flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-blue-600" />
+                  O₂-Poor
+                </span>
+              </div>
+              <div className="hidden sm:block pointer-events-none absolute bottom-2 right-2.5 z-10 px-2 py-0.5 rounded-full bg-slate-900/70 text-white text-[10px] font-bold">
+                Drag to Rotate · Scroll to Zoom
+              </div>
               {viewMode === "gasExchange" ? (
-                <div className="w-full h-full flex items-center justify-center p-6 bg-gradient-to-b from-sky-50 to-white">
-                  <div className="max-w-lg w-full rounded-3xl bg-white border border-sky-200 shadow-lg p-6 space-y-4 text-center">
-                    <h3 className="text-lg font-display font-extrabold text-slate-900">
-                      Alveolar-Capillary Gas Exchange
-                    </h3>
-                    <p className="text-sm text-slate-700 leading-relaxed">
-                      Deoxygenated (blue) blood from the <strong>Pulmonary Artery</strong> flows through capillaries wrapping each lung alveolus.
-                    </p>
-                    <div className="grid grid-cols-2 gap-3 text-xs font-bold">
-                      <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-emerald-900">
-                        O₂ diffuses: Alveoli → Blood (Blue → Red)
-                      </div>
-                      <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-amber-900">
-                        CO₂ diffuses: Blood → Alveoli (Exhaled)
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <GasExchangeScene3D
+                  isPlaying={isPlaying}
+                  slowMotion={slowMotion}
+                  showLabels={showLabels}
+                  gasFocus={gasFocus}
+                  zoomLevel={gasZoom}
+                />
               ) : (
                 <HeartCirculationScene3D
                   viewMode={viewMode}
+                  circulationMode={circulationMode}
+                  activeTraceIdx={viewMode === "circulation" ? traceIdx : null}
+                  showLabels={showLabels}
                   isPlaying={isPlaying}
                   bpm={bpm}
                   slowMotion={slowMotion}
                   stepPhase={stepPhase}
                   selectedId={selectedId}
-                  showBloodFlow={false}
-                  showChambers={true}
-                  showValves={false}
+                  showBloodFlow={true}
+                  showChambers={isCutaway}
+                  showValves={true}
                   showLungs={viewMode === "circulation"}
                   showCompleteCirculation={viewMode === "circulation"}
                   onSelectStructure={(id) => {
@@ -263,15 +286,14 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
                   }}
                   onPhaseChange={(phase) => {
                     setCurrentPhase(phase);
-                    if (soundEnabled && phase === 2) sounds.playHeartbeat?.();
+                    if (soundEnabled && phase === 3) sounds.playHeartbeat?.();
                   }}
                 />
               )}
             </div>
 
-            {/* MODE-SPECIFIC BOTTOM CONTROLS (only shown for 3D Pumping & Circulation modes) */}
-            {viewMode !== "gasExchange" && (
-              <div className="shrink-0 bg-white border-t border-slate-200 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            {/* MODE-SPECIFIC BOTTOM CONTROLS (compact single-row on desktop) */}
+            <div className="relative z-10 shrink-0 bg-white border-t border-slate-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     onClick={() => {
@@ -289,6 +311,72 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
                   >
                     <StepForward className="w-3.5 h-3.5" />
                     <span>Step</span>
+                  </button>
+                  {viewMode === "pumping" ? (
+                    <button
+                      onClick={() => setIsCutaway((c) => !c)}
+                      className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
+                        isCutaway
+                          ? "bg-rose-50 text-rose-800 border-rose-300"
+                          : "bg-slate-800 text-white border-slate-800"
+                      }`}
+                    >
+                      {isCutaway ? "Cutaway View" : "External View"}
+                    </button>
+                  ) : viewMode === "gasExchange" ? (
+                    <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl border border-slate-200">
+                      {(
+                        [
+                          { id: "both", label: "O₂ + CO₂" },
+                          { id: "o2", label: "O₂ Only" },
+                          { id: "co2", label: "CO₂ Only" },
+                        ] as const
+                      ).map((g) => (
+                        <button
+                          key={g.id}
+                          onClick={() => setGasFocus(g.id)}
+                          className={`px-2 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
+                            gasFocus === g.id
+                              ? "bg-sky-600 text-white shadow-xs"
+                              : "text-slate-700 hover:bg-slate-200"
+                          }`}
+                        >
+                          {g.label}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl border border-slate-200">
+                      {(
+                        [
+                          { id: "complete", label: "Complete" },
+                          { id: "pulmonary", label: "Pulmonary" },
+                          { id: "systemic", label: "Systemic" },
+                        ] as const
+                      ).map((m) => (
+                        <button
+                          key={m.id}
+                          onClick={() => setCirculationMode(m.id)}
+                          className={`px-2 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
+                            circulationMode === m.id
+                              ? "bg-rose-600 text-white shadow-xs"
+                              : "text-slate-700 hover:bg-slate-200"
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    onClick={() => setShowLabels((l) => !l)}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
+                      showLabels
+                        ? "bg-sky-50 text-sky-800 border-sky-300"
+                        : "bg-slate-100 text-slate-600 border-slate-200"
+                    }`}
+                  >
+                    {showLabels ? "Labels On" : "Labels Off"}
                   </button>
                   <button
                     onClick={() => setSlowMotion((s) => !s)}
@@ -332,21 +420,62 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
                   <span className="w-14 text-[11px]">{bpm} BPM</span>
                 </div>
               </div>
-            )}
           </div>
 
           {/* DEDICATED NON-OVERLAPPING MODE-SPECIFIC SIDE PANEL */}
           <aside className="w-full lg:w-[340px] xl:w-[370px] lg:h-full bg-white border-t lg:border-t-0 lg:border-l border-slate-200 overflow-y-auto p-4 space-y-4">
             {viewMode === "pumping" && (
               <>
-                <div className="rounded-2xl bg-rose-50/70 border border-rose-200 p-3.5 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-rose-600" />
-                    <h3 className="text-xs font-display font-extrabold text-slate-900">
-                      {phys.phaseName}
-                    </h3>
+                {/* 5-Stage Cardiac Cycle Phase Selector Tabs */}
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                    5-Stage Cardiac Cycle (Click any stage to inspect)
                   </div>
-                  <p className="text-xs text-slate-700 leading-relaxed">{phaseInfo.summary}</p>
+                  <div className="flex flex-wrap gap-1">
+                    {CARDIAC_STAGES.map((st) => {
+                      const isActive = phys.stageIndex === st.index;
+                      return (
+                        <button
+                          key={st.index}
+                          onClick={() => {
+                            sounds.playClick?.();
+                            setIsPlaying(false);
+                            setStepPhase(st.index);
+                            onStepComplete?.();
+                          }}
+                          className={`px-2 py-1 rounded-lg text-[10px] font-extrabold border transition cursor-pointer ${
+                            isActive
+                              ? "bg-rose-600 text-white border-rose-600 shadow-xs"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                          }`}
+                        >
+                          {st.shortLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-rose-50/70 border border-rose-200 p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Activity className="w-4 h-4 text-rose-600 shrink-0" />
+                      <h3 className="text-xs font-display font-extrabold text-slate-900">
+                        Stage {activeStage.index + 1}: {activeStage.name}
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-700 leading-relaxed">{activeStage.description}</p>
+                  <div className="space-y-1 text-[11px] bg-white/90 rounded-xl p-2 border border-rose-100">
+                    <div>
+                      <strong className="text-slate-800">Chambers:</strong>{" "}
+                      <span className="text-slate-700">{activeStage.chambersState}</span>
+                    </div>
+                    <div>
+                      <strong className="text-slate-800">Blood Flow:</strong>{" "}
+                      <span className="text-slate-700">{activeStage.bloodFlow}</span>
+                    </div>
+                  </div>
                   <div className="grid grid-cols-2 gap-1.5 text-[10px] font-extrabold">
                     <span className="px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-700">
                       LV: {phys.pLV} mmHg • Ao: {phys.pAo}
@@ -355,25 +484,32 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
                       RV: {phys.pRV} mmHg • PA: {phys.pPA}
                     </span>
                     <span className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">
-                      Vol: {phys.vLV} mL • CO: {phys.cardiacOutput} L/m
+                      LV Vol: {phys.vLV} mL • CO: {phys.cardiacOutput} L/m
                     </span>
                     <span className="px-2 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-700">
                       SpO₂ {phys.arterialSpO2}% • SvO₂ {phys.venousSvO2}%
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1 text-[10px] font-extrabold">
-                    <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
-                      Tricuspid: {phys.valves.tricuspid ? "Open" : "Closed"}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
-                      Mitral: {phys.valves.mitral ? "Open" : "Closed"}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
-                      Pulmonary: {phys.valves.pulmonary ? "Open" : "Closed"}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
-                      Aortic: {phys.valves.aortic ? "Open" : "Closed"}
-                    </span>
+                  <div className="grid grid-cols-2 gap-1 text-[10px] font-extrabold">
+                    {(
+                      [
+                        { label: "Tricuspid", open: phys.valves.tricuspid },
+                        { label: "Mitral", open: phys.valves.mitral },
+                        { label: "Pulmonary", open: phys.valves.pulmonary },
+                        { label: "Aortic", open: phys.valves.aortic },
+                      ] as const
+                    ).map((v) => (
+                      <span
+                        key={v.label}
+                        className={`px-2 py-1 rounded-lg border text-center ${
+                          v.open
+                            ? "bg-emerald-50 border-emerald-300 text-emerald-800"
+                            : "bg-slate-100 border-slate-200 text-slate-600"
+                        }`}
+                      >
+                        {v.label}: {v.open ? "OPEN" : "CLOSED"}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
@@ -456,18 +592,69 @@ export const HeartCirculationExperiment: React.FC<HeartCirculationExperimentProp
 
             {viewMode === "gasExchange" && (
               <div className="space-y-3 text-xs text-slate-700">
-                <h3 className="text-sm font-display font-extrabold text-slate-900">
-                  How Gas Exchange Works
-                </h3>
-                <p className="leading-relaxed">
-                  In the lungs, thin-walled air sacs (<strong>alveoli</strong>) are wrapped in tiny <strong>pulmonary capillaries</strong>.
-                </p>
-                <p className="leading-relaxed">
-                  <strong>Oxygen (O₂)</strong> diffuses from high concentration in the alveoli into red blood cells, binding to hemoglobin and turning blood bright red.
-                </p>
-                <p className="leading-relaxed">
-                  <strong>Carbon Dioxide (CO₂)</strong> diffuses out of the blood into the alveoli to be exhaled.
-                </p>
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                    Anatomical Zoom Sequence
+                  </div>
+                  <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    {(
+                      [
+                        { id: "lungs", label: "1. Lungs" },
+                        { id: "sac", label: "2. Alveolar Sac" },
+                        { id: "alveolus", label: "3. Alveolus" },
+                      ] as const
+                    ).map((z) => (
+                      <button
+                        key={z.id}
+                        onClick={() => setGasZoom(z.id)}
+                        className={`py-1.5 px-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer ${
+                          gasZoom === z.id
+                            ? "bg-sky-600 text-white shadow-xs"
+                            : "text-slate-700 hover:bg-slate-200"
+                        }`}
+                      >
+                        {z.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-sky-50/80 border border-sky-200 p-3.5 space-y-2">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-sky-700">
+                    Step {GAS_EXCHANGE_STEPS[gasStepIdx].step} of {GAS_EXCHANGE_STEPS.length}
+                  </div>
+                  <h3 className="text-sm font-display font-extrabold text-slate-900">
+                    {GAS_EXCHANGE_STEPS[gasStepIdx].title}
+                  </h3>
+                  <p className="leading-relaxed text-slate-700">
+                    {GAS_EXCHANGE_STEPS[gasStepIdx].summary}
+                  </p>
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      onClick={() => {
+                        const prev = (gasStepIdx - 1 + GAS_EXCHANGE_STEPS.length) % GAS_EXCHANGE_STEPS.length;
+                        setGasStepIdx(prev);
+                        setGasZoom(GAS_EXCHANGE_STEPS[prev].zoom);
+                        setGasFocus(GAS_EXCHANGE_STEPS[prev].focus);
+                      }}
+                      className="flex-1 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer"
+                    >
+                      ← Previous
+                    </button>
+                    <button
+                      onClick={() => {
+                        const next = (gasStepIdx + 1) % GAS_EXCHANGE_STEPS.length;
+                        setGasStepIdx(next);
+                        setGasZoom(GAS_EXCHANGE_STEPS[next].zoom);
+                        setGasFocus(GAS_EXCHANGE_STEPS[next].focus);
+                        onStepComplete?.();
+                      }}
+                      className="flex-1 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-xs font-bold text-white cursor-pointer"
+                    >
+                      Next Step →
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
           </aside>
