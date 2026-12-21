@@ -3,8 +3,40 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
 export const SUBSCRIPTION_PLANS = {
+  preschool: {
+    id: "preschool",
+    label: "Pre-School Student",
+    amountInr: 49,
+    currency: "INR",
+    durationDays: 30,
+  },
+  school: {
+    id: "school",
+    label: "School Student (Grades 1–10)",
+    amountInr: 99,
+    currency: "INR",
+    durationDays: 30,
+  },
+  college: {
+    id: "college",
+    label: "College Student",
+    amountInr: 149,
+    currency: "INR",
+    durationDays: 30,
+  },
+  organization: {
+    id: "organization",
+    label: "Organization (Bulk)",
+    amountInr: 29, // per student seat
+    minSeats: 10,
+    maxSeats: 5000,
+    currency: "INR",
+    durationDays: 30,
+  },
+  // Backward-compatible alias
   monthly: {
     id: "monthly",
+    label: "Pre-School Student",
     amountInr: 49,
     currency: "INR",
     durationDays: 30,

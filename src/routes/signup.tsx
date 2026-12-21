@@ -38,6 +38,10 @@ function Signup() {
     phone_number: "",
     password: "",
     gender: "boy",
+    role: "preschool" as "preschool" | "school" | "college" | "organization",
+    grade: "Nursery - UKG",
+    organizationName: "",
+    seatCount: 10,
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -73,6 +77,10 @@ function Signup() {
         emailVerified: false,
         phone_number: formData.phone_number,
         gender: formData.gender,
+        role: formData.role,
+        grade: formData.role === "organization" ? "Bulk" : formData.grade,
+        organizationName: formData.role === "organization" ? formData.organizationName : "",
+        seatCount: formData.role === "organization" ? Math.max(10, Number(formData.seatCount) || 10) : 1,
         coins: 0,
         stars: 0,
         level: 1,
@@ -83,27 +91,38 @@ function Signup() {
       });
 
       // Send Email Verification (wrapped in try/catch to avoid breaking signup if rate limited)
+      let verificationSent = true;
       try {
         await sendEmailVerification(user);
       } catch (emailError) {
+        verificationSent = false;
         console.error("Could not send verification email immediately:", emailError);
       }
 
       // Force sign out so they can't bypass verification
       await signOut(auth);
 
-      toast.success(
-        "Account created successfully! Please verify your email by clicking the link we sent before signing in.",
-        { duration: 8000 },
-      );
+      if (verificationSent) {
+        toast.success(
+          "Account created successfully! Please verify your email by clicking the link we sent before signing in.",
+          { duration: 8000 },
+        );
+      } else {
+        toast.warning(
+          "Account created, but we couldn't send the verification email right now. Please use 'Resend Verification' on the login page.",
+          { duration: 8000 },
+        );
+      }
       navigate({ to: "/login" });
     } catch (error: any) {
       console.error("Signup error:", error);
-      let errorMessage = "Account creation successful, login now";
+      let errorMessage = "Failed to create account. Please try again.";
       if (error.code === "auth/email-already-in-use") {
         errorMessage = "An account with this email already exists.";
       } else if (error.code === "auth/weak-password") {
         errorMessage = "Password should be at least 6 characters.";
+      } else if (error.code === "auth/invalid-email") {
+        errorMessage = "Please enter a valid email address.";
       }
       toast.error(errorMessage);
     } finally {
@@ -171,6 +190,87 @@ function Signup() {
               />
             </div>
           </div>
+
+            <div>
+              <label className="block text-sm font-bold text-foreground mb-1 ml-1" htmlFor="role">
+                Account Type / Role
+              </label>
+              <select
+                id="role"
+                name="role"
+                value={formData.role}
+                onChange={(e) => {
+                  const nextRole = e.target.value as "preschool" | "school" | "college" | "organization";
+                  const defaultGrade =
+                    nextRole === "preschool"
+                      ? "Nursery - UKG"
+                      : nextRole === "school"
+                        ? "Grade 1 - 10"
+                        : nextRole === "college"
+                          ? "Undergraduate / PG"
+                          : "Bulk";
+                  setFormData({ ...formData, role: nextRole, grade: defaultGrade });
+                }}
+                className="block w-full px-3 py-3 border-2 border-transparent bg-muted/50 rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body"
+              >
+                <option value="preschool">Pre-School Student</option>
+                <option value="school">School Student (Grades 1–10)</option>
+                <option value="college">College Student</option>
+                <option value="organization">Organization / School Bulk</option>
+              </select>
+            </div>
+
+            {formData.role === "organization" ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-sm font-bold text-foreground mb-1 ml-1" htmlFor="organizationName">
+                    Organization Name
+                  </label>
+                  <input
+                    id="organizationName"
+                    name="organizationName"
+                    type="text"
+                    required
+                    placeholder="e.g., Sunrise Public School"
+                    className="block w-full px-3 py-3 border-2 border-transparent bg-muted/50 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body"
+                    value={formData.organizationName}
+                    onChange={handleChange}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold text-foreground mb-1 ml-1" htmlFor="seatCount">
+                    Student Seats (Min 10)
+                  </label>
+                  <input
+                    id="seatCount"
+                    name="seatCount"
+                    type="number"
+                    min={10}
+                    max={5000}
+                    required
+                    className="block w-full px-3 py-3 border-2 border-transparent bg-muted/50 rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body"
+                    value={formData.seatCount}
+                    onChange={(e) => setFormData({ ...formData, seatCount: Number(e.target.value) })}
+                  />
+                </div>
+              </div>
+            ) : (
+              <div>
+                <label className="block text-sm font-bold text-foreground mb-1 ml-1" htmlFor="grade">
+                  Grade / Class
+                </label>
+                <input
+                  id="grade"
+                  name="grade"
+                  type="text"
+                  required
+                  placeholder="e.g., UKG, Grade 5, B.Tech"
+                  className="block w-full px-3 py-3 border-2 border-transparent bg-muted/50 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body"
+                  value={formData.grade}
+                  onChange={handleChange}
+                />
+              </div>
+            )}
 
           <div>
             <label

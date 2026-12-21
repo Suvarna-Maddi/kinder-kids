@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, X, Sparkles, Crown, Loader2, CalendarHeart } from "lucide-react";
 import { initiatePayment } from "@/lib/razorpay";
 import { auth } from "@/lib/firebase";
-import { useProgress } from "@/lib/progress";
+import { useProgress, isActivePremium } from "@/lib/progress";
+import { useAuth } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { Link } from "@tanstack/react-router";
 
@@ -15,7 +16,19 @@ interface SubscriptionModalProps {
 export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }) => {
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const progress = useProgress();
-  const isPremium = progress.isPremium;
+  const { role, seatCount } = useAuth();
+  const isPremium = isActivePremium(progress);
+
+  const rolePricing = {
+    preschool: { label: "Pre-School Plan", amount: 49 },
+    school: { label: "School Plan (Grades 1–10)", amount: 99 },
+    college: { label: "College Plan", amount: 149 },
+    organization: {
+      label: `Organization Bulk (${Math.max(10, seatCount)} seats)`,
+      amount: 29 * Math.max(10, seatCount),
+    },
+  } as const;
+  const activePlan = rolePricing[role] || rolePricing.preschool;
 
   // Format the date nicely if it exists
   const expiryDate = progress.subscriptionExpiryDate
@@ -33,7 +46,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, on
     }
 
     setIsProcessingPayment(true);
-    const amount = 49; // 1 month premium
+    const amount = activePlan.amount; // role-based 1 month premium
     const userDetails = {
       id: auth.currentUser?.uid,
       name: auth.currentUser?.displayName || "Kinder Kids User",
@@ -176,7 +189,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, on
                       <p className="text-sm text-muted-foreground">Cancel anytime</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-2xl font-bold text-foreground">₹49</span>
+                      <span className="text-2xl font-bold text-foreground">₹{activePlan.amount}</span>
                       <span className="text-muted-foreground">/mo</span>
                     </div>
                   </div>

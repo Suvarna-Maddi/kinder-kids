@@ -17,7 +17,7 @@ import { SOLAR_SYSTEM, UNLOCKABLES, PlanetData } from "@/lib/solarSystemData";
 import { playClick, playPop, playSuccess, playError } from "@/lib/sounds";
 import { speak, cancelSpeech, recordAndSpeak, praise } from "@/lib/tts";
 import { Link } from "@tanstack/react-router";
-import { useProgress } from "@/lib/progress";
+import { useProgress, isActivePremium } from "@/lib/progress";
 import { initiatePayment } from "@/lib/razorpay";
 import { auth } from "@/lib/firebase";
 import { toast } from "sonner";
@@ -156,7 +156,7 @@ const SolarSystem = () => {
 
   // Prevent access if not premium (unless admin)
   const isAdmin = auth.currentUser?.email?.toLowerCase() === "kinderkidsspace@gmail.com";
-  if (!progress.isPremium && !isAdmin) {
+  if (!isActivePremium(progress) && !isAdmin) {
     return (
       <div className="min-h-screen bg-[#050510] text-white flex flex-col items-center justify-center p-4 relative font-body overflow-hidden">
         {/* Background */}

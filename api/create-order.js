@@ -12,12 +12,25 @@ export default async function handler(req, res) {
     const userId = decodedToken.uid;
 
     const body = req.body && typeof req.body === "object" ? req.body : {};
-    const planId = typeof body.planId === "string" ? body.planId : "monthly";
+    const planId = typeof body.planId === "string" ? body.planId : "preschool";
     const plan = SUBSCRIPTION_PLANS[planId];
 
     if (!plan) {
       return res.status(400).json({ message: "Invalid subscription plan" });
     }
+
+    let seatCount = 1;
+    if (plan.id === "organization") {
+      const requestedSeats = Number(body.seatCount ?? plan.minSeats);
+      if (!Number.isInteger(requestedSeats) || requestedSeats < plan.minSeats || requestedSeats > plan.maxSeats) {
+        return res.status(400).json({
+          message: `Organization plans require between ${plan.minSeats} and ${plan.maxSeats} seats.`,
+        });
+      }
+      seatCount = requestedSeats;
+    }
+
+    const expectedAmountInr = plan.id === "organization" ? plan.amountInr * seatCount : plan.amountInr;
 
     if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
       console.error("Razorpay keys are missing in environment variables.");
@@ -73,12 +86,13 @@ export default async function handler(req, res) {
       });
 
       const options = {
-        amount: plan.amountInr * 100,
+        amount: expectedAmountInr * 100,
         currency: plan.currency,
         receipt: `rcpt_${userId.slice(0, 10)}_${Date.now()}`,
         notes: {
           userId,
           planId: plan.id,
+          seatCount: String(seatCount),
         },
       };
 
@@ -95,7 +109,8 @@ export default async function handler(req, res) {
         orderId: order.id,
         userId,
         planId: plan.id,
-        expectedAmount: plan.amountInr,
+        seatCount,
+        expectedAmount: expectedAmountInr,
         currency: plan.currency,
         durationDays: plan.durationDays,
         status: "created",

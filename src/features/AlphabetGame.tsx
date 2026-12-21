@@ -26,7 +26,7 @@ import {
   ALL_WORDS,
   type LetterWord,
 } from "@/lib/glyphs";
-import { awardCoin, awardStar, markLetter, recordAttempt, useProgress, awardBadge } from "@/lib/progress";
+import { awardCoin, awardStar, markLetter, recordAttempt, useProgress, awardBadge, isActivePremium } from "@/lib/progress";
 import StrokeWriter from "@/components/learning/StrokeWriter";
 import TracePad from "@/components/learning/TracePad";
 import WordImage from "@/components/learning/WordImage";
@@ -921,7 +921,7 @@ import { CategoryHero } from "@/components/CategoryHero";
 const AlphabetGame = () => {
   const progress = useProgress();
   const isAdmin = useMemo(() => auth.currentUser?.email?.toLowerCase() === "kinderkidsspace@gmail.com", [auth.currentUser]);
-  const hasPremium = progress.isPremium || isAdmin;
+  const hasPremium = isActivePremium(progress) || isAdmin;
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<Tab>("learn");
   const [isSubscribeModalOpen, setIsSubscribeModalOpen] = useState(false);

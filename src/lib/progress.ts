@@ -24,6 +24,14 @@ export type Progress = {
   level: number;
 };
 
+export function isActivePremium(p: Progress): boolean {
+  return (
+    p.isPremium === true &&
+    !!p.subscriptionExpiryDate &&
+    new Date(p.subscriptionExpiryDate).getTime() > Date.now()
+  );
+}
+
 const DEFAULTS: Progress = {
   lettersLearned: [],
   numbersLearned: [],
@@ -137,7 +145,6 @@ async function syncToCloud() {
       streakDays: state.streakDays,
       longestStreak: state.longestStreak,
       lastActiveDate: state.lastActiveDate,
-      isPremium: state.isPremium,
       premiumPopupShown: state.premiumPopupShown,
       updatedAt: serverTimestamp(),
       "alphabetProgress.lettersLearned": state.lettersLearned,

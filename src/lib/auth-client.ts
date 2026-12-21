@@ -10,6 +10,8 @@ export function useAuth() {
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [username, setUsername] = useState<string | null>(null);
   const [gender, setGender] = useState<string | null>(null);
+  const [role, setRole] = useState<"preschool" | "school" | "college" | "organization">("preschool");
+  const [seatCount, setSeatCount] = useState<number>(1);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
@@ -41,6 +43,8 @@ export function useAuth() {
             const data = userDoc.data();
             setUsername(data.name);
             setGender(data.gender || null);
+            setRole((data.role as "preschool" | "school" | "college" | "organization") || "preschool");
+            setSeatCount(Number(data.seatCount) || 1);
           } else {
             setUsername(user.displayName || "Champion");
             setGender(null);
@@ -71,6 +75,8 @@ export function useAuth() {
         setIsAdmin(false);
         setUsername(null);
         setGender(null);
+        setRole("preschool");
+        setSeatCount(1);
       }
       setIsLoading(false);
     });
@@ -93,5 +99,5 @@ export function useAuth() {
     }
   };
 
-  return { isAuthenticated, userId, email, isAdmin, username, gender, isLoading, login, logout };
+  return { isAuthenticated, userId, email, isAdmin, username, gender, role, seatCount, isLoading, login, logout };
 }

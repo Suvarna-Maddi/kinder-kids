@@ -103,6 +103,7 @@ function Login() {
         formData.password,
       );
       const user = userCredential.user;
+      await user.reload();
 
       if (!user.emailVerified) {
         setUnverifiedUser(user);
