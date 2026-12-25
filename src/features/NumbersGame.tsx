@@ -565,6 +565,28 @@ const NumbersGame = () => {
         </div>
 
         <NumberTypesSection />
+
+        {/* Next Step Tag: Navigate to Mathematics Module after learning Numbers */}
+        <div className="mt-8 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left">
+            <span className="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-black uppercase tracking-wider mb-1">
+              Next Step After Numbers ✨
+            </span>
+            <h3 className="text-lg sm:text-xl font-display font-black">
+              Ready to Explore Mathematics?
+            </h3>
+            <p className="text-xs sm:text-sm text-indigo-100 font-medium mt-0.5">
+              Continue your journey with 3D Math Foundation &amp; Class-wise Mathematics (Nursery to Class 10)!
+            </p>
+          </div>
+          <a
+            href="/math"
+            onClick={() => playClick()}
+            className="px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-black text-sm shadow-md transition-transform hover:scale-105 active:scale-95 shrink-0"
+          >
+            Go to Mathematics →
+          </a>
+        </div>
       </div>
 
       <SettingsBar />

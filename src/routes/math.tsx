@@ -1,7 +1,7 @@
 import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/math")({
-  component: lazyRouteComponent(() => import("@/features/MathGame")),
+  component: lazyRouteComponent(() => import("@/features/MathPlatform/MathPlatformRoot")),
   head: () => {
     const canonicalUrl = "https://kinderkidsspace.in/math";
     const schema = {
