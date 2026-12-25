@@ -850,8 +850,10 @@ export const SolarSystemExperiment: React.FC<SolarSystemExperimentProps> = ({
         }
 
         if (isSel) {
-          // Center the isolated planet at (0,0,0) and scale up prominently for close-up inspection
-          const closeScale = Math.min(4.2, 1.55 / entry.data.radius);
+          // Center the isolated planet at (0,0,0) and size cleanly so full planet + rings/moons always fit
+          const aspectFactor = camera.aspect < 1.2 ? 0.8 : 1.0;
+          const targetR = entry.data.hasRings ? 0.82 : 1.08;
+          const closeScale = Math.min(3.0, (targetR * aspectFactor) / entry.data.radius);
           entry.group.position.lerp(new THREE.Vector3(0, 0, 0), 0.12);
           entry.group.scale.lerp(new THREE.Vector3(closeScale, closeScale, closeScale), 0.12);
         } else {

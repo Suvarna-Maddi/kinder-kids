@@ -332,7 +332,7 @@ export const CircuitExperiment: React.FC<CircuitExperimentProps> = ({
   const brightnessPct = Math.min(100, Math.round(bulbABrightness * 100));
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden select-none bg-slate-950 text-slate-800">
+    <div className="relative w-full h-auto lg:h-full flex flex-col justify-start lg:justify-between overflow-visible lg:overflow-hidden select-none bg-slate-950 text-slate-800">
       {/* 1. TOP ACTIVITY NAVIGATOR BAR */}
       <div className="shrink-0 px-3 py-1.5 bg-white border-b border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2 z-20">
         <div className="flex items-center gap-1 overflow-x-auto py-0.5">
@@ -400,7 +400,7 @@ export const CircuitExperiment: React.FC<CircuitExperimentProps> = ({
       </div>
 
       {/* 2. UNOBSTRUCTED 3D WORKBENCH + NON-OVERLAPPING CORNER TELEMETRY HUDS */}
-      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-slate-950">
+      <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[460px] xl:h-[520px] flex items-center justify-center overflow-hidden bg-slate-950">
         <CircuitScene3D
           activity={activeActivity}
           hasBattery={hasBattery}
@@ -605,11 +605,11 @@ export const CircuitExperiment: React.FC<CircuitExperimentProps> = ({
       <div className="shrink-0 bg-white border-t border-slate-200/90 shadow-lg px-3 py-2 sm:px-4 sm:py-2.5 flex flex-col gap-2 z-20">
         {/* Live Scientific Observation Line */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-black text-[10.5px] uppercase tracking-wider shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
+            <span className="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-black text-[10.5px] uppercase tracking-wider shrink-0 self-start sm:self-auto">
               {currentActDef.concept}
             </span>
-            <span className="font-bold text-slate-800 truncate">
+            <span className="font-bold text-slate-800 leading-snug break-words">
               {activeActivity === "build_circuit"
                 ? !hasBattery
                   ? "Step 1: Place the 9V Battery onto the electronics mat to provide electrical push (Voltage)."
@@ -741,7 +741,7 @@ export const CircuitExperiment: React.FC<CircuitExperimentProps> = ({
                         }`}
                       >
                         <span>{mat.icon}</span>
-                        <span className="hidden md:inline">{mat.name}</span>
+                        <span>{mat.name}</span>
                         {tested && <span className="text-[10px] text-emerald-600">✓</span>}
                       </button>
                     );

@@ -442,9 +442,11 @@ const PlantGrowth3DSimulation: React.FC<{
     const height = container.clientHeight || 450;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 50);
-    camera.position.set(0, 3.1, 6.4);
-    camera.lookAt(0, 1.8, 0);
+    const aspect = width / height;
+    const camZ = aspect < 1.5 ? 8.4 * (1.5 / Math.max(0.7, aspect)) : 8.4;
+    const camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 50);
+    camera.position.set(0, 3.4, camZ);
+    camera.lookAt(0, 2.45, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(width, height);
@@ -528,12 +530,63 @@ const PlantGrowth3DSimulation: React.FC<{
     }
     plantGroup.add(flower);
 
-    // 3D Glowing Sun Orb in upper-right sky (scales & brightens with Sunlight slider)
-    const sunOrb = new THREE.Mesh(
-      new THREE.SphereGeometry(0.45, 20, 18),
-      new THREE.MeshBasicMaterial({ color: 0xfde047 })
+    // Realistic 3D Glowing Sun with solar plasma texture + soft radial corona halo
+    const sunOrb = new THREE.Group();
+    sunOrb.position.set(2.1, 4.7, -1.5);
+
+    // Procedural Solar Plasma Surface Texture
+    const sunSurfCanvas = document.createElement("canvas");
+    sunSurfCanvas.width = 256;
+    sunSurfCanvas.height = 128;
+    const ssCtx = sunSurfCanvas.getContext("2d")!;
+    const baseGrad = ssCtx.createLinearGradient(0, 0, 0, 128);
+    baseGrad.addColorStop(0, "#fff7ed");
+    baseGrad.addColorStop(0.5, "#fde047");
+    baseGrad.addColorStop(1, "#f97316");
+    ssCtx.fillStyle = baseGrad;
+    ssCtx.fillRect(0, 0, 256, 128);
+    for (let i = 0; i < 160; i++) {
+      const x = (i * 37) % 256;
+      const y = (i * 23) % 128;
+      const r = 3 + (i % 8);
+      const g = ssCtx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, i % 3 === 0 ? "rgba(255,255,240,0.85)" : "rgba(249,115,22,0.45)");
+      g.addColorStop(1, "rgba(253,224,71,0)");
+      ssCtx.fillStyle = g;
+      ssCtx.beginPath();
+      ssCtx.arc(x, y, r, 0, Math.PI * 2);
+      ssCtx.fill();
+    }
+    const sunSurfTex = new THREE.CanvasTexture(sunSurfCanvas);
+    const sunCore = new THREE.Mesh(
+      new THREE.SphereGeometry(0.46, 32, 24),
+      new THREE.MeshBasicMaterial({ map: sunSurfTex })
     );
-    sunOrb.position.set(2.4, 3.8, -1.5);
+    sunOrb.add(sunCore);
+
+    // Soft Radial Corona Halo Sprite
+    const coronaCanvas = document.createElement("canvas");
+    coronaCanvas.width = 256;
+    coronaCanvas.height = 256;
+    const cCtx = coronaCanvas.getContext("2d")!;
+    const cGrad = cCtx.createRadialGradient(128, 128, 22, 128, 128, 128);
+    cGrad.addColorStop(0, "rgba(255, 251, 235, 0.95)");
+    cGrad.addColorStop(0.28, "rgba(253, 224, 71, 0.7)");
+    cGrad.addColorStop(0.58, "rgba(251, 146, 60, 0.28)");
+    cGrad.addColorStop(1, "rgba(251, 146, 60, 0)");
+    cCtx.fillStyle = cGrad;
+    cCtx.fillRect(0, 0, 256, 256);
+    const coronaTex = new THREE.CanvasTexture(coronaCanvas);
+    const coronaSprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: coronaTex,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      })
+    );
+    coronaSprite.scale.set(2.3, 2.3, 1);
+    sunOrb.add(coronaSprite);
     scene.add(sunOrb);
 
     // 3D Falling Water Droplets (animated burst when user clicks Add Water)
@@ -828,9 +881,11 @@ const Photosynthesis3DSimulation: React.FC<{
     const height = container.clientHeight || 450;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 50);
-    camera.position.set(0, 2.4, 6.6);
-    camera.lookAt(0, 1.2, 0);
+    const aspect = width / height;
+    const camZ = aspect < 1.5 ? 6.6 * (1.5 / Math.max(0.7, aspect)) : 6.6;
+    const camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 50);
+    camera.position.set(0, 2.4, camZ);
+    camera.lookAt(0, 1.4, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(width, height);
@@ -1096,7 +1151,7 @@ const Photosynthesis3DSimulation: React.FC<{
   const readyToSynthesize = co2 >= 6 && h2o >= 6 && sunlight >= 50;
 
   const triggerReaction = () => {
-    if (!readyToSynthesize) {
+    if (!readyToSynthesize || isReacting) {
       sounds.playWarning?.();
       return;
     }
@@ -1108,6 +1163,9 @@ const Photosynthesis3DSimulation: React.FC<{
       sounds.playSuccess();
       onComplete?.();
     }, 900);
+    setTimeout(() => {
+      setIsReacting(false);
+    }, 2400);
   };
 
   const resetFactory = () => {

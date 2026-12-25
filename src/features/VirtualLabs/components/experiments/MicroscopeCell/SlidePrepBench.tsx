@@ -468,15 +468,15 @@ export const SlidePrepBench: React.FC<SlidePrepBenchProps> = ({
   return (
     <div className="w-full h-full bg-slate-50 flex flex-col justify-between overflow-hidden select-none">
       {/* TOP BAR: Clear Lab Step Instruction */}
-      <div className="shrink-0 px-3.5 py-2 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
-        <div className="text-xs text-slate-900 font-bold truncate">
+      <div className="shrink-0 px-3.5 py-2 bg-white border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="text-xs text-slate-900 font-bold leading-snug break-words">
           <span className="text-sky-600 font-black">Step {prepStage + 1}/4:</span>{" "}
           {currentStepObj?.title} —{" "}
           <span className="text-slate-600 font-medium">{currentStepObj?.detail}</span>
         </div>
         <button
           onClick={onSkipToEyepiece}
-          className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold border border-slate-200 transition cursor-pointer"
+          className="shrink-0 self-start sm:self-auto px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold border border-slate-200 transition cursor-pointer"
         >
           Skip to Eyepiece →
         </button>

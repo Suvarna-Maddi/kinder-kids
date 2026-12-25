@@ -224,9 +224,9 @@ export const DissolvingExperiment: React.FC<DissolvingExperimentProps> = ({
 
   // 4. Main 3D Experiment Workspace View
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-50/50">
+    <div className="relative w-full h-auto lg:h-full flex flex-col justify-start lg:justify-between overflow-visible lg:overflow-hidden bg-slate-50/50">
       {/* Main 3D Canvas Area */}
-      <div className="relative flex-1 w-full min-h-[340px] flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-auto lg:flex-1 lg:min-h-0 flex items-center justify-center overflow-hidden">
         <DissolvingScene3D
           activity={activity}
           solute={solute}

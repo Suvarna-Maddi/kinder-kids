@@ -66,7 +66,7 @@ export const ExperimentCard: React.FC<ExperimentCardProps> = ({
               {experiment.title[lang] || experiment.title.en}
             </h3>
             {experiment.learningObjective && (
-              <p className="text-[11px] font-bold text-violet-700 mt-0.5 truncate">
+              <p className="text-[11px] font-bold text-violet-700 mt-0.5 leading-snug line-clamp-2">
                 🎯 {experiment.learningObjective[lang] || experiment.learningObjective.en}
               </p>
             )}

@@ -203,7 +203,8 @@ export const EcosystemBiodiversityExperiment: React.FC<EcosystemBiodiversityExpe
     scene.fog = new THREE.FogExp2(0xdbeafe, 0.018);
 
     const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-    camera.position.set(0.4, 5.2, 11.4);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0.4, 5.2 * Math.min(1.25, aspectBoost), 11.4 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(w, h);

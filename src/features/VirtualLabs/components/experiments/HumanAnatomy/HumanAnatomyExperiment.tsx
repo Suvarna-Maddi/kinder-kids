@@ -136,51 +136,52 @@ export const HumanAnatomyExperiment: React.FC<HumanAnatomyExperimentProps> = ({
           onSelectOrgan={handleSelectOrgan}
         />
 
-        {/* Top-Left Title & Mode Toggle */}
-        <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2">
-          <div className="px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-xl border border-sky-200/80 shadow-lg">
-            <h2 className="text-xs sm:text-sm font-display font-extrabold text-slate-900">
-              Explore the Human Body
-            </h2>
-            <p className="text-[10px] font-semibold text-sky-700">
-              Click any organ to inspect &amp; animate
-            </p>
+        {/* Top Header Row: Title, Mode Toggle & Back to Full Body (Zero overlap on mobile!) */}
+        <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
+          <div className="flex flex-wrap items-center gap-2 pointer-events-auto">
+            <div className="px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-xl border border-sky-200/80 shadow-lg">
+              <h2 className="text-xs sm:text-sm font-display font-extrabold text-slate-900">
+                Explore the Human Body
+              </h2>
+              <p className="text-[10px] font-semibold text-sky-700">
+                Click any organ to inspect &amp; animate
+              </p>
+            </div>
+
+            <div className="flex rounded-2xl bg-white/85 backdrop-blur-xl border border-sky-200/80 p-1 shadow-lg">
+              <button
+                onClick={() => setMode("external")}
+                className={`px-3 py-1 rounded-xl text-[11px] font-bold cursor-pointer transition-all ${
+                  mode === "external"
+                    ? "bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                External
+              </button>
+              <button
+                onClick={() => setMode("internal")}
+                className={`px-3 py-1 rounded-xl text-[11px] font-bold cursor-pointer transition-all ${
+                  mode === "internal"
+                    ? "bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                Internal
+              </button>
+            </div>
           </div>
 
-          <div className="flex rounded-2xl bg-white/85 backdrop-blur-xl border border-sky-200/80 p-1 shadow-lg">
+          {selectedOrgan && (
             <button
-              onClick={() => setMode("external")}
-              className={`px-3 py-1 rounded-xl text-[11px] font-bold cursor-pointer transition-all ${
-                mode === "external"
-                  ? "bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
+              onClick={handleBackToFullBody}
+              className="pointer-events-auto px-3 py-1.5 rounded-2xl bg-white/95 hover:bg-white border border-sky-200 shadow-sm text-xs font-bold text-sky-800 flex items-center gap-1.5 cursor-pointer shrink-0"
             >
-              External
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Full Body</span>
             </button>
-            <button
-              onClick={() => setMode("internal")}
-              className={`px-3 py-1 rounded-xl text-[11px] font-bold cursor-pointer transition-all ${
-                mode === "internal"
-                  ? "bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Internal
-            </button>
-          </div>
+          )}
         </div>
-
-        {/* Back to Full Body Button */}
-        {selectedOrgan && (
-          <button
-            onClick={handleBackToFullBody}
-            className="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-2xl bg-white/95 hover:bg-white border border-sky-200 shadow-sm text-xs font-bold text-sky-800 flex items-center gap-1.5 cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Full Body</span>
-          </button>
-        )}
 
         {/* Bottom Compact Camera & Visibility Controls */}
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-2xl bg-white/92 backdrop-blur-md border border-sky-200 shadow-md max-w-[95%]">

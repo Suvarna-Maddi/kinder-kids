@@ -175,7 +175,8 @@ export const SoilErosionExperiment: React.FC<SoilErosionExperimentProps> = ({
     scene.fog = new THREE.FogExp2(0xdbeafe, 0.02);
 
     const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-    camera.position.set(0, 5.2, 12.8);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0, 5.2 * Math.min(1.25, aspectBoost), 12.8 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(w, h);

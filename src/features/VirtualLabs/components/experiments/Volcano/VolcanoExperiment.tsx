@@ -165,13 +165,13 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
     : "Eruption complete! Pour an Extra Vinegar Surge or zoom into the Crater Close-Up!";
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden select-none bg-slate-950 text-slate-100">
+    <div className="relative w-full h-auto lg:h-full flex flex-col justify-start lg:justify-between overflow-visible lg:overflow-hidden select-none bg-slate-950 text-slate-100">
       {/* 1. TOP SCIENTIFIC REACTION EQUATION & LIVE INSTRUMENT TELEMETRY BAR */}
       <div className="shrink-0 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2 z-10">
         {/* Live Highlighted Chemical Equation */}
-        <div className="flex items-center gap-1.5 text-[11px] font-black overflow-x-auto no-scrollbar py-0.5">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-black py-0.5">
           <span
-            className={`px-2 py-0.5 rounded-lg border transition-all ${
+            className={`px-2 py-0.5 rounded-lg border transition-all whitespace-nowrap ${
               hasBakingSoda
                 ? "bg-blue-600 text-white border-blue-400 shadow-xs shadow-blue-500/30"
                 : "bg-slate-800 text-slate-400 border-slate-700"
@@ -181,7 +181,7 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
           </span>
           <span className="text-slate-500">+</span>
           <span
-            className={`px-2 py-0.5 rounded-lg border transition-all ${
+            className={`px-2 py-0.5 rounded-lg border transition-all whitespace-nowrap ${
               hasVinegar
                 ? "bg-amber-500 text-slate-950 border-amber-300 shadow-xs shadow-amber-500/30"
                 : "bg-slate-800 text-slate-400 border-slate-700"
@@ -191,13 +191,13 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
           </span>
           <span className="text-slate-500">→</span>
           <span
-            className={`px-2 py-0.5 rounded-lg border transition-all flex items-center gap-1 ${
+            className={`px-2 py-0.5 rounded-lg border transition-all flex items-center gap-1 whitespace-nowrap ${
               isErupting
                 ? "bg-gradient-to-r from-orange-600 to-rose-600 text-white border-orange-400 shadow-sm shadow-orange-500/40 animate-pulse"
                 : "bg-slate-800 text-slate-400 border-slate-700"
             }`}
           >
-            <Wind className="w-3 h-3" />
+            <Wind className="w-3 h-3 shrink-0" />
             <span>CO₂↑ Gas + H₂O + CH₃COONa</span>
           </span>
         </div>
@@ -232,7 +232,7 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
       </div>
 
       {/* 2. HIGH-CONTRAST DARK STUDIO 3D VOLCANO STAGE */}
-      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_#1e293b_0%,_#0f172a_55%,_#020617_100%)]">
+      <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[460px] xl:h-[520px] flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_#1e293b_0%,_#0f172a_55%,_#020617_100%)]">
         <VolcanoScene3D
           hasBakingSoda={hasBakingSoda}
           hasLavaDye={hasLavaDye}
@@ -245,10 +245,10 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
         />
 
         {/* Top-Left Live Chamber Status Glass Pill */}
-        <div className="absolute top-2.5 left-3 z-10 pointer-events-none flex flex-col gap-1 max-w-[50%]">
-          <div className="px-3 py-1 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-md flex items-center gap-2 text-[11px] font-black text-slate-100">
+        <div className="absolute top-2.5 left-3 z-10 pointer-events-none flex flex-col gap-1 max-w-[calc(100%-8.5rem)] sm:max-w-[55%]">
+          <div className="px-2.5 sm:px-3 py-1 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-md flex items-center gap-2 text-[11px] font-black text-slate-100">
             <span
-              className={`w-2 h-2 rounded-full ${
+              className={`w-2 h-2 rounded-full shrink-0 ${
                 isErupting
                   ? "bg-orange-500 animate-ping"
                   : hasBakingSoda
@@ -256,7 +256,7 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
                   : "bg-sky-400"
               }`}
             />
-            <span className="truncate">
+            <span className="leading-snug break-words">
               {!hasBakingSoda
                 ? "Caldera Chamber: Dry & Ready"
                 : !hasVinegar
@@ -330,10 +330,10 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
       {/* 3. DEDICATED BOTTOM LABORATORY CONTROL DOCK */}
       <div className="shrink-0 bg-slate-900/95 border-t border-slate-800 shadow-lg px-3 py-1.5 sm:px-4 sm:py-2 flex flex-col gap-1.5 z-10">
         {/* Step Instruction & Live Progress Bar */}
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-1.5 md:gap-2 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
             <span
-              className={`px-2.5 py-0.5 rounded-lg text-white font-black text-[10.5px] uppercase tracking-wider shrink-0 flex items-center gap-1 shadow-2xs ${
+              className={`px-2.5 py-0.5 rounded-lg text-white font-black text-[10.5px] uppercase tracking-wider shrink-0 self-start sm:self-auto flex items-center gap-1 shadow-2xs ${
                 isErupting
                   ? "bg-gradient-to-r from-orange-600 to-rose-600"
                   : hasBakingSoda
@@ -344,13 +344,13 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
               <span>{stepLabel}</span>
             </span>
-            <span className="font-bold text-slate-200 truncate text-[11px] sm:text-xs">
+            <span className="font-bold text-slate-200 leading-snug break-words text-[11px] sm:text-xs">
               {stepGuidance}
             </span>
           </div>
 
           {isErupting ? (
-            <div className="hidden md:flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <span className="text-[10.5px] font-black text-orange-300">
                 {Math.round(eruptionProgress * 100)}%
               </span>
@@ -362,15 +362,15 @@ export const VolcanoExperiment: React.FC<VolcanoExperimentProps> = ({
               </div>
             </div>
           ) : (
-            <span className="text-[10.5px] font-medium text-slate-400 italic hidden md:inline shrink-0">
+            <span className="text-[10.5px] font-medium text-slate-400 italic leading-snug">
               💡 Endothermic acid-base reaction absorbs slight heat & releases CO₂!
             </span>
           )}
         </div>
 
         {/* Action Reagents & Power Controls */}
-        <div className="flex items-center justify-between gap-2 overflow-x-auto py-0.5 no-scrollbar">
-          <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 py-0.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {/* Step 1: Baking Soda */}
             <button
               onClick={handleAddBakingSoda}

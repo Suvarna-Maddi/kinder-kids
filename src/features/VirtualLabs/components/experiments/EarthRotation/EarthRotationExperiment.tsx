@@ -155,7 +155,8 @@ export const EarthRotationExperiment: React.FC<EarthRotationExperimentProps> = (
     scene.background = new THREE.Color(0x020617);
 
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 160);
-    camera.position.set(-0.4, 1.35, 6.9);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(-0.4, 1.35 * Math.min(1.25, aspectBoost), 6.9 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h);

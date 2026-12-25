@@ -122,7 +122,8 @@ export const AlgebraBalanceExperiment: React.FC<AlgebraBalanceExperimentProps> =
     scene.background = new THREE.Color(0xfdfbf7);
 
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 60);
-    camera.position.set(0, 3.2, 8.2);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0, 3.2 * Math.min(1.25, aspectBoost), 8.2 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h);

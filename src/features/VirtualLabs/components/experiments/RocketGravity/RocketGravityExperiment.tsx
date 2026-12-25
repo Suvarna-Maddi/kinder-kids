@@ -296,7 +296,8 @@ export const RocketGravityExperiment: React.FC<RocketGravityExperimentProps> = (
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 240);
-    camera.position.set(5.5, 3.8, 7.2);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(5.5 * aspectBoost, 3.8 * Math.min(1.25, aspectBoost), 7.2 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h);

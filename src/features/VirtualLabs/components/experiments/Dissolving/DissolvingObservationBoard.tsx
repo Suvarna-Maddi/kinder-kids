@@ -180,14 +180,14 @@ export const DissolvingObservationBoard: React.FC<DissolvingObservationBoardProp
           </button>
         </div>
       ) : (
-        <div className="bg-blue-50/80 border border-blue-200/80 p-2.5 rounded-2xl flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 truncate">
-            <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
-            <span className="font-semibold text-blue-900 truncate">
+        <div className="bg-blue-50/80 border border-blue-200/80 p-2.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div className="flex items-start sm:items-center gap-2 min-w-0">
+            <Sparkles className="w-4 h-4 text-blue-600 shrink-0 mt-0.5 sm:mt-0" />
+            <span className="font-semibold text-blue-900 leading-snug break-words">
               {info.microscopicDescription[lang] || info.microscopicDescription.en}
             </span>
           </div>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-blue-700 border border-blue-200 shrink-0">
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-blue-700 border border-blue-200 shrink-0 self-start sm:self-auto">
             {info.particleType === "ions" ? "Na+ & Cl- Ions" : "C12H22O11 Sucrose"}
           </span>
         </div>

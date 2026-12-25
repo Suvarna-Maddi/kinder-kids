@@ -171,7 +171,8 @@ export const AirPollutionExperiment: React.FC<AirPollutionExperimentProps> = ({
     scene.fog = new THREE.FogExp2(0xcbd5e1, 0.024);
 
     const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-    camera.position.set(0.4, 5.8, 13.0);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0.4, 5.8 * Math.min(1.25, aspectBoost), 13.0 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(w, h);

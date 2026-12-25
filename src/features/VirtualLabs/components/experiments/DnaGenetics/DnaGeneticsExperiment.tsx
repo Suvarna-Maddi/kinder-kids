@@ -147,7 +147,8 @@ export const DnaGeneticsExperiment: React.FC<DnaGeneticsExperimentProps> = ({
     scene.background = new THREE.Color(0x0b1120);
 
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-    camera.position.set(0, 0.6, 10.2);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0, 0.6, 10.2 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(w, h);

@@ -606,17 +606,17 @@ export const ColorMixScene3D: React.FC<ColorMixScene3DProps> = ({
 
       // Adjust camera distance and FOV based on viewport proportions
       if (aspect < 1.0) {
-        camera.position.set(0, 1.3, 8.4);
-        camera.fov = 40;
+        camera.position.set(0, 1.35, 9.2);
+        camera.fov = 42;
       } else if (aspect < 1.35) {
-        camera.position.set(0, 1.3, 7.4);
-        camera.fov = 38;
+        camera.position.set(0, 1.35, 8.4);
+        camera.fov = 40;
       } else {
-        camera.position.set(0, 1.3, 6.6);
-        camera.fov = 35;
+        camera.position.set(0, 1.35, 8.0);
+        camera.fov = 40;
       }
 
-      camera.lookAt(0, 1.25, 0);
+      camera.lookAt(0, 1.2, 0);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };

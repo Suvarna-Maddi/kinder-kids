@@ -141,9 +141,9 @@ export const StatesOfMatterScene3D: React.FC<StatesOfMatterScene3DProps> = ({
     const scene = new THREE.Scene();
     sceneRef.current = scene;
 
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
-    camera.position.set(0, 2.2, 5.8);
-    camera.lookAt(0, 1.15, 0);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 50);
+    camera.position.set(0, 2.35, 6.9);
+    camera.lookAt(0, 1.1, 0);
     cameraRef.current = camera;
 
     // 2. High-Performance Antialiased WebGL Renderer

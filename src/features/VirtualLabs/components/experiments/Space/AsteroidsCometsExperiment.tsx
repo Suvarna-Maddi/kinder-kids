@@ -118,7 +118,8 @@ export const AsteroidsCometsExperiment: React.FC<AsteroidsCometsExperimentProps>
     scene.background = new THREE.Color(0x030712);
 
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 200);
-    camera.position.set(0, viewMode === "orbit" ? 8.2 : 4.5, viewMode === "orbit" ? 13.0 : 9.2);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0, (viewMode === "orbit" ? 8.2 : 4.5) * Math.min(1.3, aspectBoost), (viewMode === "orbit" ? 13.0 : 9.2) * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(w, h);

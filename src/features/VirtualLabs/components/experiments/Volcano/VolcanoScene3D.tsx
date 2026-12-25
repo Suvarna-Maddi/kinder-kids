@@ -1843,16 +1843,17 @@ export const VolcanoScene3D: React.FC<VolcanoScene3DProps> = ({
       }
 
       // --- 5. SMOOTH CAMERA PRESETS & 360° ORBIT ---
-      let targetDist = 7.4;
+      const aspectScale = camera.aspect < 1.55 ? 1.55 / Math.max(0.75, camera.aspect) : 1;
+      let targetDist = 7.4 * aspectScale;
       let targetPitch = orbitPitchRef.current;
       let targetLookY = 1.18;
 
       if (s.cameraPreset === "crater") {
-        targetDist = 4.15;
+        targetDist = 4.15 * Math.min(1.35, aspectScale);
         targetPitch = 0.62;
         targetLookY = 1.85;
       } else if (s.cameraPreset === "orbit") {
-        targetDist = 7.1;
+        targetDist = 7.1 * aspectScale;
         targetLookY = 1.20;
         if (!isDraggingRef.current) {
           orbitYawRef.current += delta * 0.42;

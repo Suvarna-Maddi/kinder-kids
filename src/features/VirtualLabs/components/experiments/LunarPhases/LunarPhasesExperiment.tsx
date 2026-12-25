@@ -202,7 +202,8 @@ export const LunarPhasesExperiment: React.FC<LunarPhasesExperimentProps> = ({
     scene.background = new THREE.Color(0x020617);
 
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 180);
-    camera.position.set(0.5, 6.2, 8.8);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0.5, 6.2 * Math.min(1.3, aspectBoost), 8.8 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h);

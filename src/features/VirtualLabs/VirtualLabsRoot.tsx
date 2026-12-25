@@ -445,7 +445,7 @@ export const VirtualLabsRoot: React.FC = () => {
     <div
       className={`relative w-full ${
         activeExperiment
-          ? "min-h-[calc(100dvh-64px)] lg:h-[calc(100dvh-76px)] flex flex-col overflow-y-auto lg:overflow-hidden"
+          ? "min-h-[calc(100dvh-64px)] lg:min-h-[calc(100dvh-76px)] flex flex-col overflow-y-auto"
           : currentLab !== null
             ? "h-[calc(100dvh-64px)] lg:h-[calc(100dvh-76px)] min-h-[500px] flex flex-col overflow-hidden"
             : "h-[calc(100dvh-64px)] lg:h-[calc(100dvh-76px)] min-h-[500px] flex flex-col overflow-hidden"

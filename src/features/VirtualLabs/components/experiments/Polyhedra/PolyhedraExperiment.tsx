@@ -149,7 +149,8 @@ export const PolyhedraExperiment: React.FC<PolyhedraExperimentProps> = ({
     scene.background = new THREE.Color(0xf8fafc);
 
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 60);
-    camera.position.set(3.4, 2.7, 4.4);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(3.4 * aspectBoost, 2.7 * Math.min(1.25, aspectBoost), 4.4 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h);

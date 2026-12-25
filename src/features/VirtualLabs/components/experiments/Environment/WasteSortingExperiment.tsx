@@ -607,7 +607,8 @@ export const WasteSortingExperiment: React.FC<WasteSortingExperimentProps> = ({
     scene.background = new THREE.Color(0xeef2f6);
 
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 80);
-    camera.position.set(0, 4.7, 8.8);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0, 4.7 * Math.min(1.25, aspectBoost), 8.8 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(w, h);

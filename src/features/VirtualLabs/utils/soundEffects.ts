@@ -316,23 +316,37 @@ class SoundSynthesizer {
   }
 
   // Tone for Sound Wave experiment
-  public playFrequencyTone(freq: number, duration = 0.5) {
+  public playFrequencyTone(freq: number, duration = 0.85, volume = 1.0) {
     if (this.isMuted) return;
     this.init();
     if (!this.ctx || !this.masterGain) return;
 
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+    const ctx = this.ctx;
+    const master = this.masterGain;
+    const clampedVol = Math.max(0.15, Math.min(1, volume));
 
-    gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+    const startTone = () => {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
 
-    osc.connect(gain);
-    gain.connect(this.masterGain);
-    osc.start();
-    osc.stop(this.ctx.currentTime + duration);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.6 * clampedVol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    };
+
+    if (ctx.state === "suspended") {
+      ctx.resume().then(startTone).catch(() => {});
+    } else {
+      startTone();
+    }
   }
 
   // Grand Achievement Fanfare

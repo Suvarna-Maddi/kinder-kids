@@ -391,38 +391,40 @@ export const MicroscopeCellExperiment: React.FC<MicroscopeCellExperimentProps> =
               )
             ) : (
               <div className="relative w-full h-full bg-slate-100">
-                <div className="absolute top-2.5 left-3 z-10 px-2.5 py-1 rounded-full bg-white/95 border border-indigo-200 text-[11px] font-extrabold text-indigo-800 shadow-sm">
-                  Educational 3D Cutaway Model — {specimen === "plant" ? "Plant Cell" : "Animal Cell"}
-                </div>
+                <div className="absolute top-2.5 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
+                  <div className="pointer-events-auto px-2.5 py-1 rounded-full bg-white/95 border border-indigo-200 text-[11px] font-extrabold text-indigo-800 shadow-sm">
+                    Educational 3D Cutaway Model — {specimen === "plant" ? "Plant Cell" : "Animal Cell"}
+                  </div>
 
-                {/* 3D Inspection Controls: Exploded View & Isolate Selected Organelle */}
-                <div className="absolute top-2.5 right-3 z-10 flex items-center gap-1.5">
-                  <button
-                    onClick={() => {
-                      setExplodedView((v) => !v);
-                      sounds.playClick?.();
-                    }}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold border shadow-sm transition ${
-                      explodedView
-                        ? "bg-amber-500 text-white border-amber-600"
-                        : "bg-white/95 text-slate-700 border-slate-200 hover:bg-slate-50"
-                    }`}
-                  >
-                    {explodedView ? "Collapse Cell" : "Exploded View"}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setIsolatedView((v) => !v);
-                      sounds.playClick?.();
-                    }}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold border shadow-sm transition ${
-                      isolatedView
-                        ? "bg-indigo-600 text-white border-indigo-700"
-                        : "bg-white/95 text-slate-700 border-slate-200 hover:bg-slate-50"
-                    }`}
-                  >
-                    {isolatedView ? "← Back to Full Cell" : "Isolate Organelle"}
-                  </button>
+                  {/* 3D Inspection Controls: Exploded View & Isolate Selected Organelle */}
+                  <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
+                    <button
+                      onClick={() => {
+                        setExplodedView((v) => !v);
+                        sounds.playClick?.();
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold border shadow-sm transition cursor-pointer ${
+                        explodedView
+                          ? "bg-amber-500 text-white border-amber-600"
+                          : "bg-white/95 text-slate-700 border-slate-200 hover:bg-slate-50"
+                      }`}
+                    >
+                      {explodedView ? "Collapse Cell" : "Exploded View"}
+                    </button>
+                    <button
+                      onClick={() => {
+                        setIsolatedView((v) => !v);
+                        sounds.playClick?.();
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold border shadow-sm transition cursor-pointer ${
+                        isolatedView
+                          ? "bg-indigo-600 text-white border-indigo-700"
+                          : "bg-white/95 text-slate-700 border-slate-200 hover:bg-slate-50"
+                      }`}
+                    >
+                      {isolatedView ? "← Back to Full Cell" : "Isolate Organelle"}
+                    </button>
+                  </div>
                 </div>
 
                 {selectedOrganelle && (

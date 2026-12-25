@@ -780,13 +780,13 @@ export const DissolvingScene3D: React.FC<DissolvingScene3DProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full min-h-[380px] sm:min-h-[460px] flex items-center justify-center overflow-hidden select-none">
+    <div className="relative w-full h-auto lg:h-full flex flex-col overflow-hidden select-none">
       {/* 3D WebGL Canvas */}
-      <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
+      <div ref={mountRef} className="w-full h-[320px] sm:h-[380px] lg:h-[460px] xl:h-[520px] cursor-grab active:cursor-grabbing" />
 
-      {/* Floating 3D Equipment Action Bar */}
-      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between pointer-events-none gap-2 flex-wrap">
-        <div className="flex items-center gap-2 pointer-events-auto">
+      {/* Dedicated 3D Equipment Action Bar (Below 3D canvas — never overlaps) */}
+      <div className="shrink-0 px-3 py-2 bg-white/95 border-t border-slate-200/80 flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           {/* Scoop & Add Solute Button */}
           <button
             onClick={handleScoopAndPour}

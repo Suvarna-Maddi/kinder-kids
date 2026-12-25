@@ -140,7 +140,8 @@ export const FractionsPieExperiment: React.FC<FractionsPieExperimentProps> = ({
     scene.background = new THREE.Color(0xfdfbf7); // Soft warm cream background
 
     const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 60);
-    camera.position.set(0, 5.2, 4.6);
+    const aspectBoost = camera.aspect < 1.4 ? 1.4 / Math.max(0.7, camera.aspect) : 1.0;
+    camera.position.set(0, 5.2 * Math.min(1.25, aspectBoost), 4.6 * aspectBoost);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h);

@@ -329,7 +329,7 @@ export const DensityExperiment: React.FC<DensityExperimentProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden select-none bg-slate-50 text-slate-800">
+    <div className="relative w-full h-auto lg:h-full flex flex-col justify-start lg:justify-between overflow-visible lg:overflow-hidden select-none bg-slate-50 text-slate-800">
       {/* 1. TOP ACTIVITY NAVIGATOR & TELEMETRY BAR */}
       <div className="shrink-0 px-3 py-1.5 bg-white border-b border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2 z-20">
         {/* 5 Activity Switcher Pills */}
@@ -390,7 +390,7 @@ export const DensityExperiment: React.FC<DensityExperimentProps> = ({
       </div>
 
       {/* 2. CENTER 3D WEBGL WORKSPACE WITH NON-OVERLAPPING CORNER TELEMETRY HUD */}
-      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
+      <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[460px] xl:h-[520px] flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
         <DensityScene3D
           key="density-3d-engine-v2"
           activity={activeActivityId}
@@ -697,7 +697,7 @@ export const DensityExperiment: React.FC<DensityExperimentProps> = ({
                 ? `Challenge 0${activeChallengeIndex + 1} of 03`
                 : "Interactive Sandbox"}
             </span>
-            <span className="font-bold text-slate-800 truncate">
+            <span className="font-bold text-slate-800 leading-snug break-words">
               {activeActivityId === "float_sink"
                 ? isObjectInLiquid
                   ? objFloatsInWater
@@ -761,7 +761,7 @@ export const DensityExperiment: React.FC<DensityExperimentProps> = ({
             {/* ACTIVITY 01: FLOAT OR SINK */}
             {activeActivityId === "float_sink" && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+                <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
                   {DENSITY_OBJECTS.map((obj) => (
                     <button
                       key={obj.id}
@@ -777,7 +777,7 @@ export const DensityExperiment: React.FC<DensityExperimentProps> = ({
                       }`}
                     >
                       <span>{obj.icon}</span>
-                      <span className="hidden md:inline">{obj.name[lang] || obj.name.en}</span>
+                      <span>{obj.name[lang] || obj.name.en}</span>
                     </button>
                   ))}
                 </div>
@@ -799,7 +799,7 @@ export const DensityExperiment: React.FC<DensityExperimentProps> = ({
             {/* ACTIVITY 02: DENSITY TESTER */}
             {activeActivityId === "density_tester" && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+                <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
                   {DENSITY_OBJECTS.map((obj) => (
                     <button
                       key={obj.id}

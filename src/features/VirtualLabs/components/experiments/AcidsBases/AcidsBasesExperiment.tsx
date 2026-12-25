@@ -153,7 +153,7 @@ export const AcidsBasesExperiment: React.FC<AcidsBasesExperimentProps> = ({
   const allTested = testedCount === PH_SUBSTANCES.length;
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden select-none bg-slate-50 text-slate-800">
+    <div className="relative w-full h-auto lg:h-full flex flex-col justify-start lg:justify-between overflow-visible lg:overflow-hidden select-none bg-slate-50 text-slate-800">
       {/* 1. TOP INTERACTIVE 1–14 pH RAINBOW SPECTRUM & TESTING TOOL BAR */}
       <div className="shrink-0 px-3 py-1.5 bg-white border-b border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2 z-10">
         {/* Visual pH 1–14 Rainbow Legend with Active Pointer */}
@@ -190,20 +190,20 @@ export const AcidsBasesExperiment: React.FC<AcidsBasesExperimentProps> = ({
         </div>
 
         {/* Testing Tool Switcher (Dropper vs pH Paper Strip) + Tested Progress */}
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-black">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto">
+          <div className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[10.5px] sm:text-[11px] font-black">
             <button
               onClick={() => {
                 sounds.playClick();
                 setActiveTestTool("dropper");
               }}
-              className={`px-2.5 py-1 rounded-lg flex items-center gap-1 cursor-pointer transition-all ${
+              className={`px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
                 activeTestTool === "dropper"
                   ? "bg-emerald-600 text-white shadow-2xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              <Droplets className="w-3 h-3" />
+              <Droplets className="w-3 h-3 shrink-0" />
               <span>Indicator Dropper</span>
             </button>
             <button
@@ -211,25 +211,25 @@ export const AcidsBasesExperiment: React.FC<AcidsBasesExperimentProps> = ({
                 sounds.playClick();
                 setActiveTestTool("strip");
               }}
-              className={`px-2.5 py-1 rounded-lg flex items-center gap-1 cursor-pointer transition-all ${
+              className={`px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
                 activeTestTool === "strip"
                   ? "bg-amber-500 text-white shadow-2xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              <FileText className="w-3 h-3" />
+              <FileText className="w-3 h-3 shrink-0" />
               <span>pH Paper Strip</span>
             </button>
           </div>
 
           <div
-            className={`px-2.5 py-1 rounded-xl border text-[11px] font-black flex items-center gap-1 ${
+            className={`px-2 sm:px-2.5 py-1 rounded-xl border text-[10.5px] sm:text-[11px] font-black flex items-center gap-1 whitespace-nowrap ${
               allTested
                 ? "bg-emerald-50 border-emerald-300 text-emerald-700"
                 : "bg-blue-50 border-blue-200 text-blue-700"
             }`}
           >
-            <FlaskConical className="w-3.5 h-3.5" />
+            <FlaskConical className="w-3.5 h-3.5 shrink-0" />
             <span>
               {testedCount}/{PH_SUBSTANCES.length} Tested
             </span>
@@ -238,7 +238,7 @@ export const AcidsBasesExperiment: React.FC<AcidsBasesExperimentProps> = ({
       </div>
 
       {/* 2. UNOBSTRUCTED 3D LABORATORY TEST TUBE RACK STAGE */}
-      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 via-sky-50/40 to-slate-200/80">
+      <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[460px] xl:h-[520px] flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 via-sky-50/40 to-slate-200/80">
         <AcidsBasesScene3D
           testedIds={testedIds}
           selectedIndex={selectedIndex}
@@ -248,59 +248,6 @@ export const AcidsBasesExperiment: React.FC<AcidsBasesExperimentProps> = ({
           cameraView={cameraView}
           onSelectTube={handleSelectTube}
         />
-
-        {/* Top-Left Live Scientific Observation Card (Ion Balance + pH Classification) */}
-        <div className="absolute top-2.5 left-3 z-10 pointer-events-none max-w-[300px] sm:max-w-[330px]">
-          <div className="px-3 py-2 rounded-2xl bg-white/92 backdrop-blur-md border border-slate-200/90 shadow-sm flex flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-base leading-none">{selectedSubstance.emoji}</span>
-                <span className="text-xs font-black text-slate-900 truncate">
-                  {selectedSubstance.name}
-                </span>
-              </div>
-
-              {isSelectedTested ? (
-                <span
-                  className="px-2 py-0.5 rounded-full text-[10.5px] font-black text-white shrink-0 shadow-2xs"
-                  style={{ backgroundColor: selectedSubstance.indicatorCss }}
-                >
-                  pH {selectedSubstance.ph.toFixed(1)} • {selectedSubstance.categoryLabel}
-                </span>
-              ) : (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-100 text-slate-500 border border-slate-200 shrink-0">
-                  Untested (pH ?)
-                </span>
-              )}
-            </div>
-
-            {isSelectedTested ? (
-              <>
-                {/* Kid-Friendly H+ vs OH- Ion Balance Visualizer */}
-                <div className="flex flex-col gap-0.5">
-                  <div className="flex items-center justify-between text-[9.5px] font-black">
-                    <span className="text-rose-600">H⁺ Acid Ions ({selectedSubstance.hPlusRatio}%)</span>
-                    <span className="text-violet-600">OH⁻ Base Ions ({100 - selectedSubstance.hPlusRatio}%)</span>
-                  </div>
-                  <div className="w-full h-2 rounded-full bg-violet-500 overflow-hidden flex shadow-inner">
-                    <div
-                      className="h-full bg-rose-500 transition-all duration-500"
-                      style={{ width: `${selectedSubstance.hPlusRatio}%` }}
-                    />
-                  </div>
-                </div>
-                <p className="text-[10.5px] font-semibold text-slate-600 leading-snug">
-                  {selectedSubstance.fact}
-                </p>
-              </>
-            ) : (
-              <p className="text-[10.5px] font-semibold text-slate-500 leading-snug">
-                Click this test tube or select a sample below to add{" "}
-                {activeTestTool === "dropper" ? "Universal Indicator drops" : "a pH paper strip"} and reveal its hidden pH!
-              </p>
-            )}
-          </div>
-        </div>
 
         {/* Top-Right Camera Preset Toggle */}
         <div className="absolute top-2.5 right-3 z-10 flex items-center gap-1 bg-white/90 backdrop-blur-md p-1 rounded-xl border border-slate-200/90 shadow-xs">
@@ -342,13 +289,66 @@ export const AcidsBasesExperiment: React.FC<AcidsBasesExperimentProps> = ({
         </div>
       </div>
 
+      {/* 2b. LIVE SCIENTIFIC OBSERVATION CARD (Cleanly below the 3D rack — zero overlap!) */}
+      <div className="shrink-0 px-3 py-2 bg-slate-50/90 border-t border-slate-200/80">
+        <div className="px-3 py-2 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-base leading-none">{selectedSubstance.emoji}</span>
+              <span className="text-xs font-black text-slate-900">
+                {selectedSubstance.name}
+              </span>
+            </div>
+
+            {isSelectedTested ? (
+              <span
+                className="px-2 py-0.5 rounded-full text-[10.5px] font-black text-white shrink-0 shadow-2xs"
+                style={{ backgroundColor: selectedSubstance.indicatorCss }}
+              >
+                pH {selectedSubstance.ph.toFixed(1)} • {selectedSubstance.categoryLabel}
+              </span>
+            ) : (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-100 text-slate-500 border border-slate-200 shrink-0">
+                Untested (pH ?)
+              </span>
+            )}
+          </div>
+
+          {isSelectedTested ? (
+            <>
+              {/* Kid-Friendly H+ vs OH- Ion Balance Visualizer */}
+              <div className="flex flex-col gap-0.5">
+                <div className="flex items-center justify-between text-[10px] font-black">
+                  <span className="text-rose-600">H⁺ Acid Ions ({selectedSubstance.hPlusRatio}%)</span>
+                  <span className="text-violet-600">OH⁻ Base Ions ({100 - selectedSubstance.hPlusRatio}%)</span>
+                </div>
+                <div className="w-full h-2 rounded-full bg-violet-500 overflow-hidden flex shadow-inner">
+                  <div
+                    className="h-full bg-rose-500 transition-all duration-500"
+                    style={{ width: `${selectedSubstance.hPlusRatio}%` }}
+                  />
+                </div>
+              </div>
+              <p className="text-[11px] font-semibold text-slate-600 leading-snug">
+                {selectedSubstance.fact}
+              </p>
+            </>
+          ) : (
+            <p className="text-[11px] font-semibold text-slate-500 leading-snug">
+              Click this test tube or select a sample below to add{" "}
+              {activeTestTool === "dropper" ? "Universal Indicator drops" : "a pH paper strip"} and reveal its hidden pH!
+            </p>
+          )}
+        </div>
+      </div>
+
       {/* 3. DEDICATED BOTTOM LABORATORY CONTROL DOCK */}
       <div className="shrink-0 bg-white border-t border-slate-200/90 shadow-lg px-3 py-1.5 sm:px-4 sm:py-2 flex flex-col gap-1.5 z-10">
         {/* Instruction Line */}
         <div className="flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
             <span
-              className={`px-2.5 py-0.5 rounded-lg text-white font-black text-[10.5px] uppercase tracking-wider shrink-0 flex items-center gap-1 shadow-2xs ${
+              className={`px-2.5 py-0.5 rounded-lg text-white font-black text-[10.5px] uppercase tracking-wider shrink-0 self-start sm:self-auto flex items-center gap-1 shadow-2xs ${
                 allTested ? "bg-emerald-600" : isAnimatingTest ? "bg-indigo-600" : "bg-blue-600"
               }`}
             >
@@ -363,7 +363,7 @@ export const AcidsBasesExperiment: React.FC<AcidsBasesExperimentProps> = ({
                   : `Step ${Math.min(3, testedCount + 1)} of 3`}
               </span>
             </span>
-            <span className="font-bold text-slate-800 truncate text-[11px] sm:text-xs">
+            <span className="font-bold text-slate-800 leading-snug break-words text-[11px] sm:text-xs">
               {allTested
                 ? "Amazing! You revealed the complete pH Rainbow from Crimson Acid (pH 2) to Royal Violet Base (pH 13)!"
                 : "Select any test tube below (or click directly on a 3D glass tube) to test its pH with Universal Indicator or pH Paper!"}

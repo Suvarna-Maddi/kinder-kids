@@ -300,15 +300,15 @@ export const StatesOfMatterExperiment: React.FC<StatesOfMatterExperimentProps> =
 
   return (
     <div
-      className={`relative w-full h-full flex flex-col justify-between overflow-hidden select-none transition-colors duration-500 ${
-        isParticleView ? "bg-[#030712] text-slate-100" : "bg-slate-50 text-slate-800"
+      className={`relative w-full min-h-full flex flex-col justify-start overflow-x-hidden select-none transition-colors duration-500 ${
+        isParticleView ? "bg-black text-slate-100" : "bg-white text-slate-800"
       }`}
     >
       {/* 1. TOP ACTIVITY NAVIGATOR & TELEMETRY BAR */}
       <div
         className={`shrink-0 px-3 py-2 border-b shadow-2xs flex flex-wrap items-center justify-between gap-2 z-10 transition-colors duration-500 ${
           isParticleView
-            ? "bg-slate-900/95 border-slate-800 text-white"
+            ? "bg-black border-slate-800/80 text-white"
             : "bg-white/95 border-slate-200/90 text-slate-800"
         }`}
       >
@@ -388,7 +388,11 @@ export const StatesOfMatterExperiment: React.FC<StatesOfMatterExperimentProps> =
       </div>
 
       {/* 2. CENTER 3D WEBGL WORKSPACE */}
-      <div className="relative flex-1 w-full min-h-[220px] flex items-center justify-center overflow-hidden">
+      <div
+        className={`relative w-full h-[320px] sm:h-[380px] lg:h-[460px] xl:h-[520px] flex items-center justify-center overflow-hidden ${
+          isParticleView ? "bg-black" : "bg-white"
+        }`}
+      >
         <StatesOfMatterScene3D
           activity={activeActivityId}
           temperature={temperature}
@@ -407,15 +411,16 @@ export const StatesOfMatterExperiment: React.FC<StatesOfMatterExperimentProps> =
           activeParticleState={activeParticleState}
           isParticlePaused={isParticlePaused}
         />
+      </div>
 
-        {/* SIDE ACTION & INSTRUCTION DOCK (Positioned at side to never obstruct center 3D beaker) */}
-        <div
-          className={`absolute bottom-3 left-3 sm:left-4 z-20 flex items-center gap-2 px-3 py-2 rounded-2xl border shadow-xl max-w-[85%] sm:max-w-fit overflow-x-auto transition-colors duration-500 ${
-            isParticleView
-              ? "bg-slate-900/95 border-slate-700/80 shadow-2xl backdrop-blur-md text-white"
-              : "bg-white/95 border-slate-200 shadow-xl backdrop-blur-md text-slate-800"
-          }`}
-        >
+      {/* 2b. DEDICATED ACTION & INSTRUCTION DOCK (Cleanly below the 3D canvas — never overlaps) */}
+      <div
+        className={`shrink-0 z-20 flex flex-wrap items-center gap-2 px-3 py-2 border-t transition-colors duration-500 ${
+          isParticleView
+            ? "bg-black border-slate-800/80 text-white"
+            : "bg-white/95 border-slate-200 text-slate-800"
+        }`}
+      >
           {/* ACTIVITY 1: MELTING CONTROLS */}
           {activeActivityId === "melting" && (
             <div className="flex items-center gap-2 shrink-0">
@@ -572,8 +577,8 @@ export const StatesOfMatterExperiment: React.FC<StatesOfMatterExperimentProps> =
 
           {/* ACTIVITY 5: MOLECULAR EXPLORER CONTROLS */}
           {activeActivityId === "particles" && (
-            <div className="flex items-center gap-2 shrink-0">
-              <div className="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700">
+            <div className="flex flex-wrap items-center gap-2 w-full">
+              <div className="flex flex-wrap items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700 max-w-full">
                 <button
                   onClick={() => {
                     setActiveParticleState("solid");
@@ -639,20 +644,19 @@ export const StatesOfMatterExperiment: React.FC<StatesOfMatterExperimentProps> =
               </button>
             </div>
           )}
-        </div>
       </div>
 
       {/* 3. BOTTOM SCIENTIFIC EXPLANATION STRIP */}
       <div
-        className={`shrink-0 px-4 py-2 border-t backdrop-blur-md flex items-center justify-between gap-3 text-xs z-10 transition-colors duration-500 ${
+        className={`shrink-0 px-3 sm:px-4 py-2 border-t backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-xs z-10 transition-colors duration-500 ${
           isParticleView
-            ? "bg-slate-900/95 border-slate-800 text-slate-200"
+            ? "bg-black border-slate-800/80 text-slate-200"
             : "bg-white/95 border-slate-200/90 text-slate-700"
         }`}
       >
-        <div className="flex items-center gap-2 truncate">
-          <Sparkles className="w-4 h-4 text-violet-500 shrink-0" />
-          <span className="font-medium truncate">
+        <div className="flex items-start sm:items-center gap-2 min-w-0">
+          <Sparkles className="w-4 h-4 text-violet-500 shrink-0 mt-0.5 sm:mt-0" />
+          <span className="font-medium leading-snug break-words">
             <strong>{currentActivity.concept}: </strong>
             {currentActivity.scientificExplanation[lang] || currentActivity.scientificExplanation.en}
           </span>

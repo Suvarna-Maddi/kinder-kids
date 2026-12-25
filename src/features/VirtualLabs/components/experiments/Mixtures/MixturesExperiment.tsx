@@ -229,11 +229,11 @@ export const MixturesExperiment: React.FC<MixturesExperimentProps> = ({
   }
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden select-none bg-slate-50 text-slate-800">
+    <div className="relative w-full h-auto lg:h-full flex flex-col justify-start lg:justify-between overflow-visible lg:overflow-hidden select-none bg-slate-50 text-slate-800">
       {/* 1. TOP ACTIVITY NAVIGATOR & TELEMETRY BAR */}
-      <div className="shrink-0 px-3 py-1 bg-white border-b border-slate-200/90 shadow-2xs flex items-center justify-between gap-2 z-10">
+      <div className="shrink-0 px-3 py-1.5 bg-white border-b border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2 z-10">
         {/* 4 Activity Switcher Pills */}
-        <div className="flex items-center gap-1 overflow-x-auto py-0.5 no-scrollbar shrink">
+        <div className="flex items-center gap-1 overflow-x-auto py-0.5 no-scrollbar w-full sm:w-auto sm:flex-1">
           {MIXTURES_ACTIVITIES.map((act) => {
             const isSelected = act.id === activeActivityId;
             return (
@@ -278,7 +278,7 @@ export const MixturesExperiment: React.FC<MixturesExperimentProps> = ({
       </div>
 
       {/* 2. 100% UNOBSTRUCTED CENTER 3D WEBGL WORKSPACE WITH CORNER TELEMETRY HUDS */}
-      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
+      <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[460px] xl:h-[520px] flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200">
         <MixturesScene3D
           activity={activeActivityId}
           hasWater={hasWater}
@@ -297,10 +297,10 @@ export const MixturesExperiment: React.FC<MixturesExperimentProps> = ({
         />
 
         {/* Top-Left Floating State Telemetry HUD (Positioned in empty corner, never blocks equipment) */}
-        <div className="absolute top-2.5 left-3 z-10 pointer-events-none flex flex-col gap-1 max-w-[45%]">
-          <div className="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-xs flex items-center gap-1.5 text-[11px] font-black text-slate-800">
-            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-            <span className="truncate">
+        <div className="absolute top-2.5 left-3 right-3 sm:right-auto z-10 pointer-events-none flex flex-col gap-1 sm:max-w-[45%]">
+          <div className="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-xs flex items-center gap-1.5 text-[11px] font-black text-slate-800 w-fit max-w-full">
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse shrink-0" />
+            <span className="leading-snug break-words">
               {activeActivityId === "mystery_mix"
                 ? !hasWater
                   ? "Beaker: Empty (0 ml)"
@@ -361,8 +361,8 @@ export const MixturesExperiment: React.FC<MixturesExperimentProps> = ({
       <div className="shrink-0 bg-white border-t border-slate-200/90 shadow-lg px-3 py-1.5 sm:px-4 sm:py-2 flex flex-col gap-1.5 z-10">
         {/* Step Instruction & Concept Line */}
         <div className="flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-black text-[10.5px] uppercase tracking-wider shrink-0 flex items-center gap-1 shadow-2xs">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
+            <span className="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-black text-[10.5px] uppercase tracking-wider shrink-0 self-start sm:self-auto flex items-center gap-1 shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
               <span>
                 {activeActivityId === "mystery_mix"
@@ -374,7 +374,7 @@ export const MixturesExperiment: React.FC<MixturesExperimentProps> = ({
                   : !hasSaltSolution ? "Step 1 of 2" : evaporationProgress < 1.0 ? "Step 2 of 2" : "Completed"}
               </span>
             </span>
-            <span className="font-bold text-slate-800 truncate text-[11px] sm:text-xs">
+            <span className="font-bold text-slate-800 leading-snug break-words text-[11px] sm:text-xs">
               {activeActivityId === "mystery_mix"
                 ? !hasWater
                   ? "Pour 100 ml of pure water into the borosilicate glass beaker."

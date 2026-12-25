@@ -947,10 +947,14 @@ export const AcidsBasesScene3D: React.FC<AcidsBasesScene3DProps> = ({
         }
       });
 
-      // --- C. SMOOTH CAMERA FRAMING (Full Rack Overview vs Close-Up on Selected Tube) ---
+      // --- C. SMOOTH CAMERA FRAMING (Full Rack + Side Tools vs Close-Up on Selected Tube) ---
+      const safeAspect = Math.max(0.75, camera.aspect);
       const focusX = s.cameraView === "closeup" ? tubePositionsX[s.selectedIndex] : 0;
-      const dist = s.cameraView === "closeup" ? 4.4 : 8.55;
-      const targetLookY = s.cameraView === "closeup" ? 1.42 : 1.25;
+      const dist =
+        s.cameraView === "closeup"
+          ? Math.max(4.8, 6.2 / safeAspect)
+          : Math.max(8.55, 15.6 / safeAspect);
+      const targetLookY = s.cameraView === "closeup" ? 1.65 : 1.45;
 
       camTargetPos.set(
         focusX + Math.sin(orbitYawRef.current) * Math.cos(orbitPitchRef.current) * dist,

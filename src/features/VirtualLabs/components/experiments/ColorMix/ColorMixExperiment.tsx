@@ -543,7 +543,7 @@ export const ColorMixExperiment: React.FC<ColorMixExperimentProps> = ({
         )}
 
         {/* 3D WebGL Workbench Canvas (Completely unobstructed, no overlapping cards) */}
-        <div className="relative flex-1 w-full min-h-[180px] flex items-center justify-center overflow-hidden">
+        <div className="relative w-full h-[300px] sm:h-[360px] lg:h-auto lg:flex-1 lg:min-h-[340px] flex items-center justify-center overflow-hidden">
           <ColorMixScene3D
             fillCount={beakerColors.length}
             capacity={capacity}

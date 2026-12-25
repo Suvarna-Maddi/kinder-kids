@@ -445,10 +445,11 @@ const GravityDrop3DSimulation: React.FC<{
       const elapsed = clock.getElapsedTime();
       const st = simRef.current;
 
-      // Orbit camera
+      // Orbit camera (pull back proportionally on narrow mobile screens so full chamber fits)
       orbit.yaw += (orbit.targetYaw - orbit.yaw) * 0.1;
       orbit.pitch += (orbit.targetPitch - orbit.pitch) * 0.1;
-      tmpCam.set(Math.sin(orbit.yaw) * 8.2, 3.0 + orbit.pitch * 3.5, Math.cos(orbit.yaw) * 8.2);
+      const camDist = camera.aspect < 1.35 ? 8.2 * (1.35 / Math.max(0.72, camera.aspect)) : 8.2;
+      tmpCam.set(Math.sin(orbit.yaw) * camDist, 3.0 + orbit.pitch * 3.5, Math.cos(orbit.yaw) * camDist);
       camera.position.lerp(tmpCam, 0.1);
       camera.lookAt(lookTarget);
 
@@ -949,7 +950,12 @@ const MagneticFields3DSimulation: React.FC<{
 
       orbit.yaw += (orbit.targetYaw - orbit.yaw) * 0.1;
       orbit.pitch += (orbit.targetPitch - orbit.pitch) * 0.1;
-      tmpCam.set(Math.sin(orbit.yaw) * 6.8, 4.9 + orbit.pitch * 3.5, Math.cos(orbit.yaw) * 6.8);
+      const magScale = camera.aspect < 1.35 ? 1.35 / Math.max(0.7, camera.aspect) : 1;
+      tmpCam.set(
+        Math.sin(orbit.yaw) * 6.8 * magScale,
+        (4.9 + orbit.pitch * 3.5) * Math.min(1.35, magScale),
+        Math.cos(orbit.yaw) * 6.8 * magScale
+      );
       camera.position.lerp(tmpCam, 0.1);
       camera.lookAt(lookTarget);
 
@@ -1340,7 +1346,8 @@ const LightOptics3DSimulation: React.FC<{
 
       orbit.yaw += (orbit.targetYaw - orbit.yaw) * 0.1;
       orbit.pitch += (orbit.targetPitch - orbit.pitch) * 0.1;
-      tmpCam.set(Math.sin(orbit.yaw) * 7.8, 3.1 + orbit.pitch * 3.4, Math.cos(orbit.yaw) * 7.8);
+      const optDist = camera.aspect < 1.45 ? 7.8 * (1.45 / Math.max(0.7, camera.aspect)) : 7.8;
+      tmpCam.set(Math.sin(orbit.yaw) * optDist, 3.1 + orbit.pitch * 3.4, Math.cos(orbit.yaw) * optDist);
       camera.position.lerp(tmpCam, 0.1);
       camera.lookAt(lookTarget);
 
@@ -1589,7 +1596,8 @@ const SoundWaves3DSimulation: React.FC<{
 
       orbit.yaw += (orbit.targetYaw - orbit.yaw) * 0.1;
       orbit.pitch += (orbit.targetPitch - orbit.pitch) * 0.1;
-      tmpCam.set(Math.sin(orbit.yaw) * 7.6, 2.2 + orbit.pitch * 3.0, Math.cos(orbit.yaw) * 7.6);
+      const sndDist = camera.aspect < 1.45 ? 7.6 * (1.45 / Math.max(0.7, camera.aspect)) : 7.6;
+      tmpCam.set(Math.sin(orbit.yaw) * sndDist, 2.2 + orbit.pitch * 3.0, Math.cos(orbit.yaw) * sndDist);
       camera.position.lerp(tmpCam, 0.1);
       camera.lookAt(lookTarget);
 
@@ -1639,9 +1647,9 @@ const SoundWaves3DSimulation: React.FC<{
     };
   }, []);
 
-  const strikeFork = (hz = freq) => {
+  const strikeFork = (hz = freq, vol = amplitude) => {
     audioRef.current.forkRing = 1.6;
-    sounds.playFrequencyTone(hz);
+    sounds.playFrequencyTone(hz, 0.9, vol / 100);
     if (onStepComplete) onStepComplete();
     if (onComplete) onComplete();
   };
@@ -1710,7 +1718,12 @@ const SoundWaves3DSimulation: React.FC<{
               min={130}
               max={880}
               value={freq}
-              onChange={(e) => setFreq(Number(e.target.value))}
+              onChange={(e) => {
+                const nextHz = Number(e.target.value);
+                setFreq(nextHz);
+                audioRef.current.forkRing = Math.max(audioRef.current.forkRing, 0.8);
+                sounds.playFrequencyTone(nextHz, 0.28, amplitude / 100);
+              }}
               className="w-24 accent-cyan-400 cursor-pointer"
             />
             <strong className="font-mono text-cyan-300 w-12 text-right">{freq}Hz</strong>
@@ -1742,7 +1755,7 @@ const SoundWaves3DSimulation: React.FC<{
 };
 
 // ==========================================
-// 6. 3D SIMPLE MACHINES LEVER & TORQUE SIMULATION
+// 6. 3D SIMPLE MACHINES: LEVERS & PULLEYS SIMULATION
 // ==========================================
 const SimpleMachines3DSimulation: React.FC<{
   lang: LanguageCode;
@@ -1750,9 +1763,16 @@ const SimpleMachines3DSimulation: React.FC<{
   onStepComplete?: () => void;
 }> = ({ onComplete, onStepComplete }) => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [machineMode, setMachineMode] = useState<"lever" | "pulley">("lever");
+
+  // Lever state
   const [fulcrumPct, setFulcrumPct] = useState(35); // 20% (near boulder -> high MA!) to 70%
   const [effortKg, setEffortKg] = useState(50);
   const [tested, setTested] = useState(false);
+
+  // Pulley state
+  const [pulleyCount, setPulleyCount] = useState<1 | 2 | 4>(2);
+  const [isPulleyHoisted, setIsPulleyHoisted] = useState(false);
 
   const LOAD_KG = 100;
   const BEAM_LEN_M = 4.0;
@@ -1764,15 +1784,25 @@ const SimpleMachines3DSimulation: React.FC<{
   const isLifted = effortTorque > loadTorque;
   const isBalanced = Math.abs(effortTorque - loadTorque) <= 8;
 
+  // Pulley physics
+  const pulleyForceKg = Math.round(LOAD_KG / pulleyCount);
+  const ropePullDistM = pulleyCount * 1.5;
+
   const leverRef = useRef({
+    machineMode: "lever" as "lever" | "pulley",
     fulcrumPct: 35,
     effortKg: 50,
     targetAngle: 0.16,
+    pulleyCount: 2 as 1 | 2 | 4,
+    isPulleyHoisted: false,
+    hoistProgress: 0,
   });
+  leverRef.current.machineMode = machineMode;
   leverRef.current.fulcrumPct = fulcrumPct;
   leverRef.current.effortKg = effortKg;
-  // Positive Z rotation tips left side DOWN (boulder too heavy); Negative Z rotation lifts left boulder UP!
   leverRef.current.targetAngle = isBalanced ? 0 : isLifted ? -0.22 : 0.18;
+  leverRef.current.pulleyCount = pulleyCount;
+  leverRef.current.isPulleyHoisted = isPulleyHoisted;
 
   useEffect(() => {
     const container = mountRef.current;
@@ -1810,23 +1840,25 @@ const SimpleMachines3DSimulation: React.FC<{
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Movable Steel Triangular Fulcrum
+    // ---- MODE 1: LEVER ASSEMBLY ----
+    const leverRoot = new THREE.Group();
+    scene.add(leverRoot);
+
     const fulcrumGroup = new THREE.Group();
     const fulcrumPrism = new THREE.Mesh(
       new THREE.CylinderGeometry(0.55, 0.55, 1.0, 3),
       new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.55, roughness: 0.28 })
     );
     fulcrumPrism.rotation.x = Math.PI / 2;
-    fulcrumPrism.rotation.z = Math.PI; // Apex points straight UP!
+    fulcrumPrism.rotation.z = Math.PI;
     fulcrumPrism.position.y = 0.55;
     fulcrumPrism.castShadow = true;
     fulcrumGroup.add(fulcrumPrism);
-    scene.add(fulcrumGroup);
+    leverRoot.add(fulcrumGroup);
 
-    // Pivoting Lever Assembly (centered strictly on fulcrum apex so plank & masses NEVER detach!)
     const beamPivot = new THREE.Group();
     beamPivot.position.y = 1.08;
-    scene.add(beamPivot);
+    leverRoot.add(beamPivot);
 
     const BEAM_W = 5.4;
     const rulerTex = createRulerTexture(4, false);
@@ -1845,17 +1877,14 @@ const SimpleMachines3DSimulation: React.FC<{
     beamMesh.receiveShadow = true;
     plankGroup.add(beamMesh);
 
-    // Heavy 100kg Faceted Granite Boulder glued firmly to left end of plank
-    const boulderGeo = new THREE.DodecahedronGeometry(0.56, 1);
     const boulder = new THREE.Mesh(
-      boulderGeo,
+      new THREE.DodecahedronGeometry(0.56, 1),
       new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85, metalness: 0.08 })
     );
     boulder.position.set(-BEAM_W / 2 + 0.52, 0.64, 0);
     boulder.castShadow = true;
     plankGroup.add(boulder);
 
-    // Stacked Brass Effort Weights glued firmly to right end of plank (1 to 5 discs based on effortKg!)
     const weightDiscs: THREE.Mesh[] = [];
     const brassMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.88, roughness: 0.22 });
     for (let i = 0; i < 5; i++) {
@@ -1866,8 +1895,116 @@ const SimpleMachines3DSimulation: React.FC<{
       weightDiscs.push(disc);
     }
 
+    // ---- MODE 2: PULLEY HOIST ASSEMBLY ----
+    const pulleyRoot = new THREE.Group();
+    pulleyRoot.visible = false;
+    scene.add(pulleyRoot);
+
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.3 });
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.5, roughness: 0.3 });
+    const ropeMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.85 });
+
+    // Steel Gantry Frame
+    const leftPost = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.6, 0.18), steelMat);
+    leftPost.position.set(-1.9, 1.8, 0);
+    leftPost.castShadow = true;
+    pulleyRoot.add(leftPost);
+
+    const rightPost = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.6, 0.18), steelMat);
+    rightPost.position.set(1.9, 1.8, 0);
+    rightPost.castShadow = true;
+    pulleyRoot.add(rightPost);
+
+    const topCrossbar = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.2, 0.24), steelMat);
+    topCrossbar.position.set(0, 3.55, 0);
+    topCrossbar.castShadow = true;
+    pulleyRoot.add(topCrossbar);
+
+    // Top Fixed Pulley Wheel(s) with visible spokes so spinning is unmistakable
+    const addSpokes = (wheel: THREE.Mesh, r: number) => {
+      const spokeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7, roughness: 0.25 });
+      const spoke1 = new THREE.Mesh(new THREE.BoxGeometry(r * 1.75, 0.16, 0.055), spokeMat);
+      const spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.16, r * 1.75), spokeMat);
+      wheel.add(spoke1, spoke2);
+    };
+
+    const topWheel1 = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.14, 28), wheelMat);
+    topWheel1.rotation.x = Math.PI / 2;
+    topWheel1.position.set(0.15, 3.18, 0);
+    addSpokes(topWheel1, 0.28);
+    pulleyRoot.add(topWheel1);
+
+    const topWheel2 = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.14, 28), wheelMat);
+    topWheel2.rotation.x = Math.PI / 2;
+    topWheel2.position.set(-0.42, 3.18, 0);
+    addSpokes(topWheel2, 0.26);
+    pulleyRoot.add(topWheel2);
+
+    // Right Guide Pulley so pull rope drops cleanly beside the crate (never through it!)
+    const guideWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 24), wheelMat);
+    guideWheel.rotation.x = Math.PI / 2;
+    guideWheel.position.set(1.15, 3.18, 0);
+    addSpokes(guideWheel, 0.22);
+    pulleyRoot.add(guideWheel);
+
+    // Horizontal top rope connecting topWheel1 to right guideWheel
+    const topGuideRope = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 1.02, 10), ropeMat);
+    topGuideRope.rotation.z = Math.PI / 2;
+    topGuideRope.position.set(0.65, 3.42, 0);
+    pulleyRoot.add(topGuideRope);
+
+    // Moving Lower Pulley + 100kg Crate Group
+    const crateGroup = new THREE.Group();
+    crateGroup.position.set(0, 0.45, 0);
+    pulleyRoot.add(crateGroup);
+
+    const lowerWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.14, 28), wheelMat);
+    lowerWheel.rotation.x = Math.PI / 2;
+    lowerWheel.position.set(-0.12, 0.82, 0);
+    addSpokes(lowerWheel, 0.26);
+    crateGroup.add(lowerWheel);
+
+    // Steel hanger connecting lower pulley to crate
+    const crateHook = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.36, 12), steelMat);
+    crateHook.position.set(-0.12, 0.56, 0);
+    crateGroup.add(crateHook);
+
+    const crateMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.95, 0.85, 0.85),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.25 })
+    );
+    crateMesh.position.set(-0.12, 0.05, 0);
+    crateMesh.castShadow = true;
+    crateGroup.add(crateMesh);
+
+    const crateStripe = new THREE.Mesh(
+      new THREE.BoxGeometry(0.98, 0.14, 0.88),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 })
+    );
+    crateStripe.position.set(-0.12, 0.05, 0);
+    crateGroup.add(crateStripe);
+
+    // Vertical Support Rope Strands (1, 2, or 4 strands neatly aligned between top & lower wheels)
+    const strandOffsets = [-0.12, 0.12, -0.36, 0.36];
+    const ropeStrands: THREE.Mesh[] = strandOffsets.map((ox) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 1.0, 10), ropeMat);
+      m.position.set(ox, 2.0, 0);
+      pulleyRoot.add(m);
+      return m;
+    });
+
+    // Pull Rope + Brass Handle on Right Side (drops cleanly from guideWheel, never touches crate!)
+    const pullRope = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 1.8, 10), ropeMat);
+    pullRope.position.set(1.36, 2.2, 0);
+    pulleyRoot.add(pullRope);
+
+    const pullHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.4, 16), brassMat);
+    pullHandle.rotation.z = Math.PI / 2;
+    pullHandle.position.set(1.36, 1.3, 0);
+    pulleyRoot.add(pullHandle);
+
     let animId = 0;
-    const lookTarget = new THREE.Vector3(0, 1.05, 0);
+    const lookTarget = new THREE.Vector3(0, 1.35, 0);
     const tmpCam = new THREE.Vector3();
 
     const animate = () => {
@@ -1876,24 +2013,61 @@ const SimpleMachines3DSimulation: React.FC<{
 
       orbit.yaw += (orbit.targetYaw - orbit.yaw) * 0.1;
       orbit.pitch += (orbit.targetPitch - orbit.pitch) * 0.1;
-      tmpCam.set(Math.sin(orbit.yaw) * 8.0, 2.9 + orbit.pitch * 3.2, Math.cos(orbit.yaw) * 8.0);
+      const levDist = camera.aspect < 1.45 ? 8.0 * (1.45 / Math.max(0.7, camera.aspect)) : 8.0;
+      tmpCam.set(Math.sin(orbit.yaw) * levDist, 2.9 + orbit.pitch * 3.2, Math.cos(orbit.yaw) * levDist);
       camera.position.lerp(tmpCam, 0.1);
       camera.lookAt(lookTarget);
 
-      // Position fulcrum along the beam cleanly and keep plank offset aligned!
-      const fulcrumLocalX = (st.fulcrumPct / 100 - 0.5) * (BEAM_W - 1.2);
-      fulcrumGroup.position.x += (fulcrumLocalX - fulcrumGroup.position.x) * 0.18;
-      beamPivot.position.x = fulcrumGroup.position.x;
-      plankGroup.position.x = -fulcrumGroup.position.x;
+      const isLever = st.machineMode === "lever";
+      leverRoot.visible = isLever;
+      pulleyRoot.visible = !isLever;
 
-      // Smoothly tilt lever beam according to live torque balance!
-      beamPivot.rotation.z += (st.targetAngle - beamPivot.rotation.z) * 0.1;
+      if (isLever) {
+        const fulcrumLocalX = (st.fulcrumPct / 100 - 0.5) * (BEAM_W - 1.2);
+        fulcrumGroup.position.x += (fulcrumLocalX - fulcrumGroup.position.x) * 0.18;
+        beamPivot.position.x = fulcrumGroup.position.x;
+        plankGroup.position.x = -fulcrumGroup.position.x;
+        beamPivot.rotation.z += (st.targetAngle - beamPivot.rotation.z) * 0.1;
 
-      // Show 1..5 brass weight plates proportional to effortKg (10–100 kg)
-      const activePlates = Math.max(1, Math.ceil(st.effortKg / 20));
-      weightDiscs.forEach((d, idx) => {
-        d.visible = idx < activePlates;
-      });
+        const activePlates = Math.max(1, Math.ceil(st.effortKg / 20));
+        weightDiscs.forEach((d, idx) => {
+          d.visible = idx < activePlates;
+        });
+      } else {
+        const targetHoist = st.isPulleyHoisted ? 1 : 0;
+        const prevHoist = st.hoistProgress;
+        st.hoistProgress += (targetHoist - st.hoistProgress) * 0.08;
+        const spinDelta = (st.hoistProgress - prevHoist) * 14;
+
+        // Move crate smoothly up/down (stays cleanly below top wheels with visible ropes)
+        const crateY = 0.45 + st.hoistProgress * 0.95;
+        crateGroup.position.y = crateY;
+
+        // Spin pulley wheels while hoisting
+        topWheel1.rotation.y += spinDelta;
+        topWheel2.rotation.y += spinDelta;
+        guideWheel.rotation.y += spinDelta;
+        lowerWheel.rotation.y -= spinDelta;
+
+        // Show wheels & rope strands based on pulleyCount (1, 2, or 4)
+        lowerWheel.visible = st.pulleyCount >= 2;
+        topWheel2.visible = st.pulleyCount === 4;
+        const topY = 3.18;
+        const botY = crateY + (st.pulleyCount >= 2 ? 0.82 : 0.45);
+        const span = Math.max(0.3, topY - botY);
+        ropeStrands.forEach((strand, idx) => {
+          strand.visible = idx < st.pulleyCount;
+          strand.scale.y = span;
+          strand.position.y = botY + span / 2;
+        });
+
+        // Pull handle moves downward cleanly on the right side as crate rises
+        const handleY = 2.05 - st.hoistProgress * 1.25;
+        pullHandle.position.y = handleY;
+        const pullSpan = Math.max(0.3, topY - handleY);
+        pullRope.scale.y = pullSpan / 1.8;
+        pullRope.position.y = handleY + pullSpan / 2;
+      }
 
       renderer.render(scene, camera);
     };
@@ -1908,102 +2082,223 @@ const SimpleMachines3DSimulation: React.FC<{
     };
   }, []);
 
-  return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-slate-100 select-none">
-      <div className="relative flex-1 w-full min-h-[260px] sm:min-h-[320px] lg:min-h-0">
-        <div ref={mountRef} className="w-full h-full" />
+  const torqueRatioPct = Math.min(100, Math.round((effortTorque / Math.max(1, loadTorque + effortTorque)) * 100));
 
-        {/* TOP-LEFT TORQUE & MECHANICAL ADVANTAGE HUD */}
-        <div className="hidden md:block pointer-events-none absolute top-3 left-3 z-10 w-64 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-md px-3 py-2.5 text-slate-800">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-black uppercase tracking-wider text-amber-800">
-              Lever Torque Balance
-            </span>
-            <span className="text-[10px] font-mono font-black px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-900">
-              MA = {mechAdvantage}×
-            </span>
-          </div>
-          <div className="rounded-xl bg-slate-900 text-white px-2.5 py-1.5 font-mono text-[11px] space-y-0.5">
-            <div className="flex justify-between">
-              <span className="text-slate-400">Load (100kg × {loadArmM}m):</span>
-              <strong className="text-slate-200">{loadTorque}</strong>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-400">Effort ({effortKg}kg × {effortArmM}m):</span>
-              <strong className={isLifted ? "text-emerald-300" : "text-amber-300"}>{effortTorque}</strong>
-            </div>
-          </div>
-          <div
-            className={`mt-1.5 px-2 py-1 rounded-lg text-[10.5px] font-black text-center ${
-              isBalanced
-                ? "bg-sky-100 text-sky-900"
-                : isLifted
-                ? "bg-emerald-100 text-emerald-900"
-                : "bg-orange-100 text-orange-900"
+  return (
+    <div className="relative w-full h-auto flex flex-col bg-slate-100 select-none">
+      {/* 1. TOP MODE SWITCHER: LEVER vs PULLEY */}
+      <div className="shrink-0 px-3 py-2 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 z-10">
+        <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button
+            onClick={() => {
+              sounds.playClick();
+              setMachineMode("lever");
+            }}
+            className={`px-3 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${
+              machineMode === "lever"
+                ? "bg-slate-900 text-white shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            {isBalanced
-              ? "⚖️ Perfect Balance!"
-              : isLifted
-              ? `✅ 100kg Boulder Lifted with ${effortKg}kg!`
-              : "Move Fulcrum closer to Boulder or add Effort!"}
-          </div>
+            ⚖️ Class-1 Lever
+          </button>
+          <button
+            onClick={() => {
+              sounds.playClick();
+              setMachineMode("pulley");
+            }}
+            className={`px-3 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${
+              machineMode === "pulley"
+                ? "bg-blue-600 text-white shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            🏗️ Pulley Hoist
+          </button>
         </div>
 
-        <div className="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/80 border border-white text-[10.5px] font-bold text-slate-600 flex items-center gap-1">
+        <div className="flex items-center gap-2 text-xs font-black">
+          <span className="px-2.5 py-1 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 font-mono">
+            MA = {machineMode === "lever" ? `${mechAdvantage}×` : `${pulleyCount}×`}
+          </span>
+          <span className="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+            Load: {LOAD_KG} kg
+          </span>
+        </div>
+      </div>
+
+      {/* 2. SPACIOUS 3D VIEWPORT */}
+      <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[460px] xl:h-[500px] overflow-hidden">
+        <div ref={mountRef} className="w-full h-full" />
+
+        <div className="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/85 border border-white text-[10.5px] font-bold text-slate-600 flex items-center gap-1 shadow-2xs">
           <Move3d className="w-3 h-3 text-blue-600" />
           <span>Drag to Orbit 3D</span>
         </div>
       </div>
 
-      {/* BOTTOM CONTROL DOCK */}
-      <div className="shrink-0 px-4 py-2.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 z-10">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <div className="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-            <span className="font-bold text-slate-700">Fulcrum Position:</span>
-            <input
-              type="range"
-              min={20}
-              max={70}
-              value={fulcrumPct}
-              onChange={(e) => setFulcrumPct(Number(e.target.value))}
-              className="w-24 accent-blue-600 cursor-pointer"
-            />
-            <strong className="font-mono text-blue-700 w-10 text-right">{loadArmM}m</strong>
+      {/* 3. LIVE TELEMETRY STRIP (Cleanly below 3D canvas — visible on all devices, zero overlap!) */}
+      <div className="shrink-0 px-3 sm:px-4 py-2 bg-slate-50 border-t border-slate-200 flex flex-col gap-1.5">
+        {machineMode === "lever" ? (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span className="px-2 py-0.5 rounded-lg bg-slate-200/80 text-slate-800 font-bold">
+                  Load Torque: {LOAD_KG}kg × {loadArmM}m = <strong>{loadTorque}</strong>
+                </span>
+                <span className="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-bold">
+                  Effort Torque: {effortKg}kg × {effortArmM}m = <strong>{effortTorque}</strong>
+                </span>
+              </div>
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${
+                  isBalanced
+                    ? "bg-sky-100 text-sky-900"
+                    : isLifted
+                    ? "bg-emerald-100 text-emerald-900"
+                    : "bg-orange-100 text-orange-900"
+                }`}
+              >
+                {isBalanced
+                  ? "⚖️ Perfect Balance!"
+                  : isLifted
+                  ? `✅ 100kg Boulder Lifted with ${effortKg}kg!`
+                  : "Move Fulcrum closer to Boulder or add Effort!"}
+              </span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-slate-300 overflow-hidden flex">
+              <div
+                className="h-full bg-amber-500 transition-all duration-300"
+                style={{ width: `${torqueRatioPct}%` }}
+              />
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+              <span className="px-2 py-0.5 rounded-lg bg-blue-100 text-blue-900 font-bold">
+                Pull Force Needed: <strong>{pulleyForceKg} kg</strong> (100 ÷ {pulleyCount})
+              </span>
+              <span className="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-bold">
+                Rope Pull Distance: <strong>{ropePullDistM.toFixed(1)} m</strong>
+              </span>
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-900">
+              {isPulleyHoisted
+                ? `✅ 100kg Crate Hoisted with only ${pulleyForceKg}kg of force!`
+                : `More pulleys = less force, longer rope pull!`}
+            </span>
           </div>
+        )}
+      </div>
 
-          <div className="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-            <span className="font-bold text-slate-700">Effort Weight:</span>
-            <input
-              type="range"
-              min={10}
-              max={100}
-              step={5}
-              value={effortKg}
-              onChange={(e) => setEffortKg(Number(e.target.value))}
-              className="w-24 accent-amber-500 cursor-pointer"
-            />
-            <strong className="font-mono text-amber-700 w-12 text-right">{effortKg} kg</strong>
-          </div>
-        </div>
+      {/* 4. BOTTOM CONTROL DOCK */}
+      <div className="shrink-0 px-3 sm:px-4 py-2.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 z-10">
+        {machineMode === "lever" ? (
+          <>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                <span className="font-bold text-slate-700">Fulcrum:</span>
+                <input
+                  type="range"
+                  min={20}
+                  max={70}
+                  value={fulcrumPct}
+                  onChange={(e) => setFulcrumPct(Number(e.target.value))}
+                  className="w-24 accent-blue-600 cursor-pointer"
+                />
+                <strong className="font-mono text-blue-700 w-10 text-right">{loadArmM}m</strong>
+              </div>
 
-        <button
-          onClick={() => {
-            // Auto-demonstrate Archimedes mechanical advantage if not yet lifted!
-            if (!isLifted) {
-              setFulcrumPct(22);
-              setEffortKg(35);
-            }
-            setTested(true);
-            sounds.playSuccess();
-            if (onStepComplete) onStepComplete();
-            if (onComplete) onComplete();
-          }}
-          className="px-4 py-1.5 rounded-xl text-xs font-black bg-blue-600 hover:bg-blue-700 text-white shadow-xs cursor-pointer flex items-center gap-1.5"
-        >
-          <Scale className="w-3.5 h-3.5" />
-          <span>{isLifted && tested ? "Hoisted with Leverage! ✅" : "Hoist 100kg Boulder!"}</span>
-        </button>
+              <div className="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                <span className="font-bold text-slate-700">Effort:</span>
+                <input
+                  type="range"
+                  min={10}
+                  max={100}
+                  step={5}
+                  value={effortKg}
+                  onChange={(e) => setEffortKg(Number(e.target.value))}
+                  className="w-24 accent-amber-500 cursor-pointer"
+                />
+                <strong className="font-mono text-amber-700 w-12 text-right">{effortKg} kg</strong>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                onClick={() => {
+                  sounds.playClick();
+                  setFulcrumPct(50);
+                  setEffortKg(100);
+                }}
+                className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer"
+              >
+                Balance 1:1
+              </button>
+              <button
+                onClick={() => {
+                  if (!isLifted) {
+                    setFulcrumPct(22);
+                    setEffortKg(35);
+                  }
+                  setTested(true);
+                  sounds.playSuccess();
+                  if (onStepComplete) onStepComplete();
+                  if (onComplete) onComplete();
+                }}
+                className="px-4 py-1.5 rounded-xl text-xs font-black bg-blue-600 hover:bg-blue-700 text-white shadow-xs cursor-pointer flex items-center gap-1.5"
+              >
+                <Scale className="w-3.5 h-3.5" />
+                <span>{isLifted && tested ? "Hoisted! ✅" : "Hoist 100kg Boulder!"}</span>
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {([1, 2, 4] as const).map((cnt) => (
+                <button
+                  key={cnt}
+                  onClick={() => {
+                    sounds.playClick();
+                    setPulleyCount(cnt);
+                    setIsPulleyHoisted(false);
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer transition-all ${
+                    pulleyCount === cnt
+                      ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                      : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"
+                  }`}
+                >
+                  {cnt === 1 ? "1 Pulley (1×)" : cnt === 2 ? "2 Pulleys (2×)" : "4 Pulleys (4×)"}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => {
+                const next = !isPulleyHoisted;
+                setIsPulleyHoisted(next);
+                if (next) {
+                  sounds.playSuccess();
+                  if (onStepComplete) onStepComplete();
+                  if (onComplete) onComplete();
+                } else {
+                  sounds.playClick();
+                }
+              }}
+              className={`px-4 py-1.5 rounded-xl text-xs font-black text-white shadow-xs cursor-pointer flex items-center gap-1.5 transition-all ${
+                isPulleyHoisted
+                  ? "bg-emerald-600 hover:bg-emerald-700"
+                  : "bg-blue-600 hover:bg-blue-700"
+              }`}
+            >
+              <Scale className="w-3.5 h-3.5" />
+              <span>{isPulleyHoisted ? "Lower 100kg Crate ↓" : `Pull Rope (${pulleyForceKg} kg) ↑`}</span>
+            </button>
+          </>
+        )}
       </div>
     </div>
   );
