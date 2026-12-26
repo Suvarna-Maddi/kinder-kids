@@ -47,11 +47,11 @@ export const NURSERY_CHAPTER_ALIGNMENT: Record<string, NurseryChapterAlignment> 
     ],
   },
 
-  // Chapter 3: Number and Quantity Relationships
+  // Chapter 3: Number and Quantity Relationships (Apples matching numerals)
   "nur-3-number-quantity": {
     chapterId: "nur-3-number-quantity",
     sceneEngine: "nursery3d",
-    nursery3DKind: "counting-1-10",
+    nursery3DKind: "counting-1-5",
     assessment: [
       { prompt: "Which group represents the numeral 4?", conceptKey: "nur3-rep-4", conceptLabel: "Quantity Representation (4)", options: ["2 apples", "4 apples", "6 apples"], correctIndex: 1, hint: "4 means four apples!" },
       { prompt: "A tray holds 8 balloons. Which numeral represents this quantity?", conceptKey: "nur3-rep-8", conceptLabel: "Quantity Representation (8)", options: ["6", "7", "8", "9"], correctIndex: 2, hint: "8 balloons = numeral 8!" },
@@ -61,11 +61,11 @@ export const NURSERY_CHAPTER_ALIGNMENT: Record<string, NurseryChapterAlignment> 
     ],
   },
 
-  // Chapter 4: Number Sequence and Ordering
+  // Chapter 4: Number Sequence and Ordering (1-10 ordered 3D blocks)
   "nur-4-number-sequence": {
     chapterId: "nur-4-number-sequence",
     sceneEngine: "nursery3d",
-    nursery3DKind: "number-rec-1-5",
+    nursery3DKind: "number-detective-1-10",
     assessment: [
       { prompt: "Which list is in ascending order (smallest to largest)?", conceptKey: "nur4-asc-order", conceptLabel: "Ascending Number Order", options: ["1, 2, 3, 4, 5", "5, 4, 3, 2, 1", "2, 1, 4, 3, 5"], correctIndex: 0, hint: "1, 2, 3, 4, 5 goes up in order!" },
       { prompt: "What number comes right AFTER 7?", conceptKey: "nur4-after-7", conceptLabel: "Next Number in Sequence", options: ["6", "8", "9", "5"], correctIndex: 1, hint: "6, 7, 8!" },
@@ -103,11 +103,11 @@ export const NURSERY_CHAPTER_ALIGNMENT: Record<string, NurseryChapterAlignment> 
     ],
   },
 
-  // Chapter 7: Introduction to Subtraction (within 5)
+  // Chapter 7: Taking Away (Subtraction — 3D Balloons)
   "nur-7-intro-subtraction": {
     chapterId: "nur-7-intro-subtraction",
     sceneEngine: "nursery3d",
-    nursery3DKind: "counting-1-5",
+    nursery3DKind: "counting-1-10",
     assessment: [
       { prompt: "3 balloons − 1 popped = ?", conceptKey: "nur7-sub-3-1", conceptLabel: "Subtraction Within 5 (3−1)", options: ["1", "2", "3", "4"], correctIndex: 1, hint: "3 take away 1 leaves 2!" },
       { prompt: "4 apples − 2 eaten = ?", conceptKey: "nur7-sub-4-2", conceptLabel: "Subtraction Within 5 (4−2)", options: ["1", "2", "3", "4"], correctIndex: 1, hint: "4 take away 2 leaves 2!" },
@@ -145,11 +145,11 @@ export const NURSERY_CHAPTER_ALIGNMENT: Record<string, NurseryChapterAlignment> 
     ],
   },
 
-  // Chapter 10: Everyday Mathematics and Problem-Solving
+  // Chapter 10: Everyday Apple Math Stories (3D Apple Baskets)
   "nur-10-everyday-math-stories": {
     chapterId: "nur-10-everyday-math-stories",
-    sceneEngine: "nursery3d",
-    nursery3DKind: "counting-1-5",
+    sceneEngine: "foundation3d",
+    foundation3DKind: "more-less",
     assessment: [
       { prompt: "Riya has 2 apples and Mom gives her 2 more. How many apples now?", conceptKey: "nur10-story-add", conceptLabel: "Real-Life Addition Story", options: ["3", "4", "5", "2"], correctIndex: 1, hint: "2 + 2 = 4 apples!" },
       { prompt: "5 birds sat on a tree and 2 flew away. How many birds are left?", conceptKey: "nur10-story-sub", conceptLabel: "Real-Life Subtraction Story", options: ["2", "3", "4", "1"], correctIndex: 1, hint: "5 − 2 = 3 birds!" },

@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
+import { auth } from "@/lib/firebase";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -20,9 +21,41 @@ import {
   completeMathChapter,
   loadMathProgress,
   recordChapterVisit,
+  syncMathProgressFromCloud,
 } from "./mathProgress";
 import { ChapterPlayer } from "./ChapterPlayer";
 import { Nursery7StageChapterPlayer } from "./nursery3d/Nursery7StageChapterPlayer";
+import { NurseryCh2BerriesPlayer } from "./nursery3d/NurseryCh2BerriesPlayer";
+import { NurseryCh3MarketPlayer } from "./nursery3d/NurseryCh3MarketPlayer";
+import { NurseryCh4NumberTrainPlayer } from "./nursery3d/NurseryCh4NumberTrainPlayer";
+import { NurseryCh5ZeroPlayer } from "./nursery3d/NurseryCh5ZeroPlayer";
+import { NurseryCh6AdditionPlayer } from "./nursery3d/NurseryCh6AdditionPlayer";
+import { NurseryCh7SubtractionPlayer } from "./nursery3d/NurseryCh7SubtractionPlayer";
+import { NurseryCh8MissingNumbersPlayer } from "./nursery3d/NurseryCh8MissingNumbersPlayer";
+import { NurseryCh9MeasurementPlayer } from "./nursery3d/NurseryCh9MeasurementPlayer";
+import { NurseryCh10StoriesPlayer } from "./nursery3d/NurseryCh10StoriesPlayer";
+import { LkgCh1Numbers20Player } from "./lkg3d/LkgCh1Numbers20Player";
+import { LkgCh2CountingObjectsPlayer } from "./lkg3d/LkgCh2CountingObjectsPlayer";
+import { LkgCh3Numbers50Player } from "./lkg3d/LkgCh3Numbers50Player";
+import { LkgCh4ComparisonPlayer } from "./lkg3d/LkgCh4ComparisonPlayer";
+import { LkgCh5BeforeAfterPlayer } from "./lkg3d/LkgCh5BeforeAfterPlayer";
+import { LkgCh6AdditionPlayer } from "./lkg3d/LkgCh6AdditionPlayer";
+import { LkgCh7SubtractionPlayer } from "./lkg3d/LkgCh7SubtractionPlayer";
+import { LkgCh8ShapesPlayer } from "./lkg3d/LkgCh8ShapesPlayer";
+import { LkgCh9PatternsPlayer } from "./lkg3d/LkgCh9PatternsPlayer";
+import { LkgCh10SortingPlayer } from "./lkg3d/LkgCh10SortingPlayer";
+import { UkgCh1Numbers100Player } from "./ukg3d/UkgCh1Numbers100Player";
+import { UkgCh2NumberNamesPlayer } from "./ukg3d/UkgCh2NumberNamesPlayer";
+import { UkgCh3PlaceValuePlayer } from "./ukg3d/UkgCh3PlaceValuePlayer";
+import { UkgCh4AdditionPlayer } from "./ukg3d/UkgCh4AdditionPlayer";
+import { UkgCh5SubtractionPlayer } from "./ukg3d/UkgCh5SubtractionPlayer";
+import { UkgCh6MultiplicationPlayer } from "./ukg3d/UkgCh6MultiplicationPlayer";
+import { UkgCh7ShapesGeometryPlayer } from "./ukg3d/UkgCh7ShapesGeometryPlayer";
+import { UkgCh8MeasurementPlayer } from "./ukg3d/UkgCh8MeasurementPlayer";
+import { UkgCh9TimeCalendarPlayer } from "./ukg3d/UkgCh9TimeCalendarPlayer";
+import { UkgCh10MoneyPlayer } from "./ukg3d/UkgCh10MoneyPlayer";
+import { UkgCh11PatternsLogicPlayer } from "./ukg3d/UkgCh11PatternsLogicPlayer";
+import { UkgCh12SortingDataPlayer } from "./ukg3d/UkgCh12SortingDataPlayer";
 import { ParentAnalyticsDashboard } from "./analytics/ParentAnalyticsDashboard";
 import { MathFoundationHub } from "./MathFoundationHub";
 import { MATH_FOUNDATION_LESSONS } from "./data/foundationCurriculum";
@@ -35,8 +68,30 @@ const STAGES: SchoolStage[] = ["preschool", "primary", "middle", "secondary"];
 
 export default function MathPlatformRoot() {
   const globalProgress = useProgress();
-  const [mathProgress, setMathProgress] = useState(loadMathProgress);
+  const [mathProgress, setMathProgress] = useState(() => loadMathProgress());
   const [view, setView] = useState<ActiveView>("home");
+
+  // Reload per-child progress (local + Firestore cloud) whenever the signed-in child account changes
+  useEffect(() => {
+    if (!auth) return;
+    const unsub = auth.onAuthStateChanged((user) => {
+      const uid = user?.uid || "guest";
+      setMathProgress(loadMathProgress(uid));
+      if (user?.uid) {
+        syncMathProgressFromCloud(user.uid).then((merged) => {
+          setMathProgress(merged);
+        });
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  // Refresh progress whenever returning from a chapter view
+  useEffect(() => {
+    if (view === "class" || view === "home") {
+      setMathProgress(loadMathProgress());
+    }
+  }, [view]);
   const [activeClassId, setActiveClassId] = useState<MathClassId>("nursery");
   const [activeChapterId, setActiveChapterId] = useState<string | null>(null);
 
@@ -142,6 +197,347 @@ export default function MathPlatformRoot() {
         )
       );
     };
+
+    if (activeChapter.id === "nur-2-one-to-one-counting") {
+      return (
+        <NurseryCh2BerriesPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "nur-3-number-quantity") {
+      return (
+        <NurseryCh3MarketPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "nur-4-number-sequence") {
+      return (
+        <NurseryCh4NumberTrainPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "nur-5-understanding-zero") {
+      return (
+        <NurseryCh5ZeroPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "nur-6-intro-addition") {
+      return (
+        <NurseryCh6AdditionPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "nur-7-intro-subtraction") {
+      return (
+        <NurseryCh7SubtractionPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "nur-8-missing-numbers-patterns") {
+      return (
+        <NurseryCh8MissingNumbersPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "nur-9-intro-measurement") {
+      return (
+        <NurseryCh9MeasurementPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "nur-10-everyday-math-stories") {
+      return (
+        <NurseryCh10StoriesPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-1-numbers-1-20") {
+      return (
+        <LkgCh1Numbers20Player
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-2-counting-objects") {
+      return (
+        <LkgCh2CountingObjectsPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-3-numbers-1-50") {
+      return (
+        <LkgCh3Numbers50Player
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-4-number-comparison") {
+      return (
+        <LkgCh4ComparisonPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-5-before-after-between") {
+      return (
+        <LkgCh5BeforeAfterPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-6-basic-addition") {
+      return (
+        <LkgCh6AdditionPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-7-basic-subtraction") {
+      return (
+        <LkgCh7SubtractionPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-8-shapes-around-us") {
+      return (
+        <LkgCh8ShapesPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-9-patterns") {
+      return (
+        <LkgCh9PatternsPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "lkg-10-sorting-grouping") {
+      return (
+        <LkgCh10SortingPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-1-numbers-1-100") {
+      return (
+        <UkgCh1Numbers100Player
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-2-number-names") {
+      return (
+        <UkgCh2NumberNamesPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-3-place-value") {
+      return (
+        <UkgCh3PlaceValuePlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-4-addition") {
+      return (
+        <UkgCh4AdditionPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-5-subtraction") {
+      return (
+        <UkgCh5SubtractionPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-6-skip-counting") {
+      return (
+        <UkgCh6MultiplicationPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-7-shapes-geometry") {
+      return (
+        <UkgCh7ShapesGeometryPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-8-measurement") {
+      return (
+        <UkgCh8MeasurementPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-9-time-calendar") {
+      return (
+        <UkgCh9TimeCalendarPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-10-money") {
+      return (
+        <UkgCh10MoneyPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-11-patterns-logic") {
+      return (
+        <UkgCh11PatternsLogicPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
+
+    if (activeChapter.id === "ukg-12-sorting-data") {
+      return (
+        <UkgCh12SortingDataPlayer
+          chapter={activeChapter}
+          onBack={() => setView("class")}
+          onCompleteChapter={handleComplete}
+          onNextChapter={nextChapter ? () => openChapter(nextChapter) : undefined}
+        />
+      );
+    }
 
     if (activeChapter.classId === "nursery") {
       return (
@@ -282,8 +678,10 @@ export default function MathPlatformRoot() {
         {classChapters.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {classChapters.map((ch) => {
-              const isDone = mathProgress.completedChapterIds.includes(ch.id);
-              const bestScore = mathProgress.chapterScores[ch.id];
+              const rec = mathProgress.chapterRecords?.[ch.id];
+              const isDone = mathProgress.completedChapterIds.includes(ch.id) || Boolean(rec?.completed);
+              const earnedStars = rec?.starsEarned ?? 0;
+              const bestScore = rec?.bestScore ?? mathProgress.chapterScores[ch.id];
               return (
                 <motion.button
                   key={ch.id}
@@ -317,10 +715,25 @@ export default function MathPlatformRoot() {
                   </p>
 
                   <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-black">
-                    <span className="text-amber-600 flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      +{ch.starsReward} Stars
-                    </span>
+                    {earnedStars > 0 ? (
+                      <span className="text-amber-600 flex items-center gap-0.5">
+                        {[1, 2, 3, 4, 5].map((s) => (
+                          <Star
+                            key={s}
+                            className={`w-3.5 h-3.5 ${
+                              s <= earnedStars
+                                ? "fill-amber-400 text-amber-400"
+                                : "text-slate-200"
+                            }`}
+                          />
+                        ))}
+                        <span className="ml-1 text-[11px] text-slate-600">({earnedStars}/5)</span>
+                      </span>
+                    ) : (
+                      <span className="text-slate-400 font-bold text-[11px]">
+                        Not started
+                      </span>
+                    )}
                     <span className="text-indigo-600 flex items-center gap-1">
                       {isDone ? `Replay (${bestScore ?? 100}%)` : "Explore & Play"}
                       <ChevronRight className="w-3.5 h-3.5" />

@@ -269,15 +269,40 @@ export function logActivityAttempt(params: {
   return current;
 }
 
-export function recordAssessmentCompletion(params: {
-  chapterId: string;
-  classId: string;
-  totalQuestions: number;
-  correctAnswers: number;
-  durationSec: number;
-  starsReward: number;
-  coinsReward: number;
-}): { analytics: StudentMathAnalytics; result: StudentAssessmentResult } {
+export function recordAssessmentCompletion(
+  paramsOrChapterId:
+    | {
+        chapterId: string;
+        classId: string;
+        totalQuestions: number;
+        correctAnswers: number;
+        durationSec: number;
+        starsReward: number;
+        coinsReward: number;
+      }
+    | string,
+  classIdArg?: string,
+  correctAnswersArg?: number,
+  totalQuestionsArg?: number,
+  starsRewardArg?: number
+): { analytics: StudentMathAnalytics; result: StudentAssessmentResult } {
+  const params =
+    typeof paramsOrChapterId === "string"
+      ? {
+          chapterId: paramsOrChapterId,
+          classId: classIdArg || "lkg",
+          correctAnswers: Number(correctAnswersArg ?? 0),
+          totalQuestions: Math.max(1, Number(totalQuestionsArg ?? 10)),
+          durationSec: 60,
+          starsReward: Number(starsRewardArg ?? 3),
+          coinsReward: 15,
+        }
+      : {
+          ...paramsOrChapterId,
+          durationSec: Number(paramsOrChapterId.durationSec ?? 60),
+          starsReward: Number(paramsOrChapterId.starsReward ?? 3),
+          coinsReward: Number(paramsOrChapterId.coinsReward ?? 15),
+        };
   const current = loadMathAnalytics();
   const now = Date.now();
   const incorrectAnswers = Math.max(0, params.totalQuestions - params.correctAnswers);

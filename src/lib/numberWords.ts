@@ -67,3 +67,29 @@ export function numberToWords(n: number): string {
 
 /** Say a number aloud in words, e.g. speakNumber(23) -> "twenty-three". */
 export const sayNumber = (n: number) => numberToWords(n);
+
+/**
+ * Convert numeric ranges in spoken text into natural English words with "to".
+ * Examples:
+ * - "Numbers 1–10"  -> "Numbers one to ten"
+ * - "1–20"          -> "one to twenty"
+ * - "11–20"         -> "eleven to twenty"
+ * - "21–50"         -> "twenty-one to fifty"
+ * - "1–100"         -> "one to one hundred"
+ * - "5 - 2 = 3"     -> unchanged (subtraction has start > end)
+ * - "child-friendly"-> unchanged (non-numeric hyphen)
+ */
+export function normalizeNumberRangesForSpeech(text: string): string {
+  if (!text) return text;
+  return text.replace(
+    /\b(\d+)\s*(?:[–—-]|\bto\b)\s*(\d+)\b/gi,
+    (match, startRaw: string, endRaw: string) => {
+      const start = Number(startRaw);
+      const end = Number(endRaw);
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end) {
+        return match;
+      }
+      return `${numberToWords(start)} to ${numberToWords(end)}`;
+    }
+  );
+}

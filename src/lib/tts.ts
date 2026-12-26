@@ -5,6 +5,7 @@
 // - Global settings (voice on/off, rate) persisted via `settings.ts`
 
 import { getSettings, subscribeSettings } from "./settings";
+import { normalizeNumberRangesForSpeech } from "./numberWords";
 
 export type VoiceProfile = "girl" | "boy";
 
@@ -49,30 +50,30 @@ const pickVoice = (profile: VoiceProfile): SpeechSynthesisVoice | undefined => {
   const english = cachedVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
   const pool = english.length ? english : cachedVoices;
 
-  // Prioritize Indian English (en-IN) or clear, neutral global English voices
+  // Prioritize crisp, natural, cheerful English voices (Google / Neural / Indian / US / UK)
   const girlHints = [
-    "heera",
-    "neerja",
-    "en-in",
-    "india",
+    "google us english",
     "google uk english female",
+    "aria",
+    "jenny",
+    "neerja",
     "samantha",
-    "victoria",
     "karen",
+    "victoria",
+    "en-in",
+    "heera",
     "zira",
     "female",
-    "child",
   ];
   const boyHints = [
-    "ravi",
-    "en-in",
-    "india",
     "google uk english male",
+    "guy",
+    "prabhat",
+    "ravi",
     "daniel",
     "david",
     "mark",
     "male",
-    "boy",
   ];
 
   const hints = profile === "girl" ? girlHints : boyHints;
@@ -85,7 +86,7 @@ const pickVoice = (profile: VoiceProfile): SpeechSynthesisVoice | undefined => {
   return profile === "girl" ? pool[0] : pool[Math.min(1, pool.length - 1)];
 };
 
-const processQueue = async () => {
+const processQueue = () => {
   if (speaking) return;
   const next = queue.shift();
   if (!next) return;
@@ -98,39 +99,51 @@ const processQueue = async () => {
     return;
   }
 
-  await ensureVoices();
-  speaking = true;
+  const runUtterance = () => {
+    speaking = true;
 
-  const utter = new SpeechSynthesisUtterance(next.text);
-  const voice = pickVoice(next.profile);
-  if (voice) utter.voice = voice;
-  // Slow down slightly to offset the pitch increase
-  utter.rate = Math.min(0.8, Math.max(0.55, next.rate ?? settings.speechRate * 0.9));
-  // Pitch 1.6 hits the sweet spot for sounding young without sounding like a robot
-  utter.pitch = next.pitch ?? (next.profile === "girl" ? 1.6 : 1.3);
-  utter.volume = 1;
+    const spokenText = normalizeNumberRangesForSpeech(next.text);
+    const utter = new SpeechSynthesisUtterance(spokenText);
+    const voice = pickVoice(next.profile);
+    if (voice) utter.voice = voice;
+    // Crisp, lively, easy-to-understand cadence for young children (no sleepy slowdown or squeaky distortion)
+    utter.rate = Math.min(1.15, Math.max(0.88, next.rate ?? Math.max(0.98, settings.speechRate)));
+    utter.pitch = next.pitch ?? (next.profile === "girl" ? 1.12 : 1.02);
+    utter.volume = 1;
 
-  next.onStart?.();
-  utter.onend = () => {
-    next.onEnd?.();
-    const pause = next.pauseAfterMs ?? 150;
-    setTimeout(() => {
+    next.onStart?.();
+    utter.onend = () => {
+      next.onEnd?.();
+      const pause = next.pauseAfterMs ?? 40;
+      if (pause <= 0) {
+        speaking = false;
+        processQueue();
+      } else {
+        setTimeout(() => {
+          speaking = false;
+          processQueue();
+        }, pause);
+      }
+    };
+    utter.onerror = () => {
+      next.onEnd?.();
       speaking = false;
       processQueue();
-    }, pause);
-  };
-  utter.onerror = () => {
-    next.onEnd?.();
-    speaking = false;
-    processQueue();
+    };
+
+    try {
+      window.speechSynthesis.speak(utter);
+    } catch {
+      speaking = false;
+      next.onEnd?.();
+      processQueue();
+    }
   };
 
-  try {
-    window.speechSynthesis.speak(utter);
-  } catch {
-    speaking = false;
-    next.onEnd?.();
-    processQueue();
+  if (voicesReady) {
+    runUtterance();
+  } else {
+    ensureVoices().then(runUtterance);
   }
 };
 

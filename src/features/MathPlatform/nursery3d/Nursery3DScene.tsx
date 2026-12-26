@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import {
   create3DApple,
+  create3DBalloon,
   create3DElephant,
   create3DFruitBasket,
   create3DNumberBlock,
@@ -88,28 +89,21 @@ export const Nursery3DScene: React.FC<Nursery3DSceneProps> = ({
         interactiveGroups.push({ id: `apple-${idx + 1}`, group: apple, baseY: 0 });
       });
     } else if (lessonKind === "counting-1-10") {
-      // 10 colorful 3D balloons in a scattered two-row adventure arrangement!
+      // 10 realistic glossy 3D balloons with tied knots & hanging strings!
       const balloonColors = [
         0xef4444, 0xf59e0b, 0x10b981, 0x3b82f6, 0x8b5cf6,
         0xec4899, 0x06b6d4, 0xf97316, 0x22c55e, 0x6366f1,
       ];
       const positions: [number, number, number][] = [
-        [-3.4, 0.6, -0.7], [-1.7, 0.9, -0.9], [0, 0.7, -0.6], [1.7, 1.0, -0.8], [3.4, 0.65, -0.7],
-        [-3.1, 0.2, 0.9], [-1.5, 0.4, 1.1], [0.1, 0.25, 0.85], [1.6, 0.45, 1.05], [3.2, 0.2, 0.9],
+        [-3.2, 0.7, -0.7], [-1.6, 0.95, -0.85], [0, 0.75, -0.6], [1.6, 0.95, -0.8], [3.2, 0.7, -0.7],
+        [-3.0, 0.15, 0.85], [-1.5, 0.35, 1.0], [0.0, 0.2, 0.85], [1.5, 0.35, 1.0], [3.0, 0.15, 0.85],
       ];
       positions.forEach(([x, y, z], idx) => {
-        const g = new THREE.Group();
-        const b = new THREE.Mesh(
-          new THREE.SphereGeometry(0.46, 22, 18),
-          new THREE.MeshStandardMaterial({ color: balloonColors[idx], roughness: 0.22 })
-        );
-        b.scale.set(0.9, 1.12, 0.9);
-        b.position.y = 0.55;
-        b.castShadow = true;
-        g.add(b);
-        g.position.set(x, y, z);
-        scene.add(g);
-        interactiveGroups.push({ id: `balloon-${idx + 1}`, group: g, baseY: y });
+        const b = create3DBalloon(balloonColors[idx]);
+        b.scale.setScalar(0.85);
+        b.position.set(x, y, z);
+        scene.add(b);
+        interactiveGroups.push({ id: `balloon-${idx + 1}`, group: b, baseY: y });
       });
     } else if (lessonKind === "number-rec-1-5") {
       const colors = ["#ec4899", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6"];

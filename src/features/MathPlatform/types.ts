@@ -97,9 +97,43 @@ export interface ChapterDefinition {
   coinsReward: number;
 }
 
+export interface ChapterProgressRecord {
+  chapterId: string;
+  activitiesAttempted: number;
+  activitiesCompleted: number;
+  correctAnswers: number;
+  incorrectAnswers: number;
+  retries: number;
+  hintsUsed: number;
+  completed: boolean;
+  starsEarned: number; // 0 to 5
+  bestScore: number;   // 0 to 100
+  lastActivityDate: string;
+}
+
+export type GameCompletionStatus = "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+
+export interface GameProgressRecord {
+  childId: string;
+  classId: MathClassId;
+  subject: "mathematics";
+  chapterId: string;
+  gameId: string;
+  status: GameCompletionStatus;
+  attempts: number;
+  correctAnswers: number;
+  incorrectAnswers: number;
+  bestScore: number;   // 0 to 100
+  latestScore: number; // 0 to 100
+  completedAt: string | null;
+  updatedAt: string;
+}
+
 export interface MathPlatformProgress {
   completedChapterIds: string[];
   chapterScores: Record<string, number>;
+  chapterRecords?: Record<string, ChapterProgressRecord>;
+  gameRecords?: Record<string, GameProgressRecord>;
   lastVisited: {
     classId: MathClassId;
     chapterId: string;

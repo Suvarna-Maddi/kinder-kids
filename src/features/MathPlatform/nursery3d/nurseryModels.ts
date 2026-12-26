@@ -99,6 +99,50 @@ export function createMontessoriStage(scene: THREE.Scene) {
   return { woodTex };
 }
 
+// Realistic 3D Glossy Balloon (teardrop body + tied knot + hanging string)
+export function create3DBalloon(colorHex = 0xef4444): THREE.Group {
+  const group = new THREE.Group();
+
+  const balloonMat = new THREE.MeshPhysicalMaterial({
+    color: colorHex,
+    roughness: 0.14,
+    metalness: 0.04,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.12,
+  });
+
+  // Teardrop balloon body
+  const pts: THREE.Vector2[] = [
+    new THREE.Vector2(0.0, 0.0),
+    new THREE.Vector2(0.08, 0.06),
+    new THREE.Vector2(0.26, 0.24),
+    new THREE.Vector2(0.42, 0.52),
+    new THREE.Vector2(0.45, 0.78),
+    new THREE.Vector2(0.36, 1.02),
+    new THREE.Vector2(0.18, 1.15),
+    new THREE.Vector2(0.0, 1.18),
+  ];
+  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 28), balloonMat);
+  body.position.y = 0.65;
+  body.castShadow = true;
+  group.add(body);
+
+  // Tied rubber knot at bottom of balloon
+  const knot = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.12, 12), balloonMat);
+  knot.position.y = 0.61;
+  group.add(knot);
+
+  // Hanging string
+  const stringMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.012, 0.012, 0.62, 8),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 })
+  );
+  stringMesh.position.y = 0.3;
+  group.add(stringMesh);
+
+  return group;
+}
+
 // Sculpted 3D Glossy Red Apple (dimpled body + woody stem + green leaf)
 export function create3DApple(colorHex = 0xdc2626): THREE.Group {
   const group = new THREE.Group();

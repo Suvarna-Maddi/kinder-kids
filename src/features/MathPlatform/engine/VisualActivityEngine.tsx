@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { RotateCcw, Sparkles, Volume2, Plus, Minus, CheckCircle2 } from "lucide-react";
 import { playClick, playPop, playSuccess, playError } from "@/lib/sounds";
-import { speak } from "@/lib/tts";
+import { speak, cancelSpeech } from "@/lib/tts";
 import { numberToWords } from "@/lib/numberWords";
 import type { ChapterActivityConfig } from "../types";
 import { EverydayAndNumberLabs } from "./EverydayAndNumberLabs";
@@ -28,13 +28,15 @@ const CountingLab: React.FC<{ config: ChapterActivityConfig; onMastered?: () => 
     const next = [...tappedIndices, idx];
     setTappedIndices(next);
     playPop();
+    cancelSpeech();
     speak(numberToWords(next.length), { profile: "girl" });
     if (next.length === target) {
       setTimeout(() => {
         playSuccess();
-        speak(`Yay! ${numberToWords(target)} ${itemName}!`, { profile: "girl" });
+        cancelSpeech();
+        speak(`Great job! ${numberToWords(target)} ${itemName}!`, { profile: "girl" });
         onMastered?.();
-      }, 350);
+      }, 280);
     }
   };
 
